@@ -12,8 +12,8 @@
 
   <nav class="pagebar" aria-label="Screen navigation">
     <a class="pnav" href="history.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>28<i>/32</i></b><span>Accessibility settings</span></div>
-    <a class="pnav" href="language.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <div class="pmeta"><b>27<i>/30</i></b><span>Accessibility settings</span></div>
+    <a class="pnav" href="profile.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
@@ -57,7 +57,16 @@
             </div>
 
             <div class="card" style="padding:0;margin-top:12px;overflow:hidden">
-              <div class="srow" data-go="language"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div><b>Language</b><small>English · Bahasa · 中文 · தமிழ்</small></div><span class="right">EN ›</span></div>
+              <div class="card" style="margin-top:12px">
+              <div class="row" style="justify-content:space-between"><b style="font-size:12.5px">Language</b><span class="tiny">applies to every screen</span></div>
+              <div class="stack" style="margin-top:10px" id="langList">
+                <div class="opt on" data-lang="en"><div class="radio"><i></i></div><div class="txt">English<small>Full · interface and all four modules</small></div></div>
+                <div class="opt" data-lang="ms"><div class="radio"><i></i></div><div class="txt">Bahasa Malaysia<small>Partial · interface and the eating module</small></div></div>
+                <div class="opt" data-lang="zh"><div class="radio"><i></i></div><div class="txt">中文<small>In development · interface labels only</small></div></div>
+                <div class="opt" data-lang="ta"><div class="radio"><i></i></div><div class="txt">தமிழ்<small>In development · interface labels only</small></div></div>
+              </div>
+              <p class="tiny" style="margin-top:8px">This alpha translates the interface labels; the long articles stay in English.</p>
+            </div>
               <div class="srow" data-go="reminders"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><b>Reminders</b><small>WhatsApp and SMS</small></div><span class="right">3 ›</span></div>
               <div class="srow" data-go="profile"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><b>Your data</b><small>Export, delete, audit log</small></div><span class="right">›</span></div>
             </div>

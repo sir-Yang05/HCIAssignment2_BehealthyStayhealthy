@@ -1,4 +1,4 @@
-# Stay-Healthy — ITS63504 HCI Assignment 2 (Group 24)
+﻿# Stay-Healthy — ITS63504 HCI Assignment 2 (Group 24)
 
 High-fidelity alpha prototype for a free health service built for people the clinic queue never reaches:
 a 12-question health check, a seven-day plan, a WebGL map of nearby free clinics, guided breathing and a
@@ -22,7 +22,7 @@ Then open <http://localhost:8000>. In VS Code, "Open with Live Server" on `index
 **On the web.** The repository is ready for GitHub Pages: Settings, Pages, deploy from the `main` branch,
 root folder. The site then opens at `https://<user>.github.io/HCIAssignment2_BehealthyStayhealthy/`.
 
-## The 32 screens
+## The screens
 
 Every screen is one HTML file. Use the arrows above the phone to step through them in order, or the
 **All screens** button for the full list. The in-app buttons and the five tabs also work.
@@ -67,7 +67,7 @@ Every screen is one HTML file. Use the arrows above the phone to step through th
 ## What is in the folder
 
 ```
-index.html ... about.html        one page per screen, 32 in total
+index.html ... about.html        one page per screen, 30 in total
 assets/css/app.css               all styling, shared by every page
 assets/js/app.js                 all behaviour, shared by every page
 assets/media/CalmMusic.mp3       music bed for the calm session, 3 min 04 s

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onboarding & language · Stay-Healthy</title>
-<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 1 of 32: Onboarding & language.">
+<title>Stay-Healthy · ITS63504 HCI Assignment 2 · Group 24</title>
+<meta name="description" content="Stay-Healthy, ITS63504 HCI Assignment 2, Group 24. Interactive alpha prototype, 22 screens.">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
-<body data-screen="splash">
+<body data-screen="home">
 <div class="apppage">
 
   <nav class="pagebar" aria-label="Screen navigation">
     <a class="pnav" href="about.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>01<i>/32</i></b><span>Onboarding & language</span></div>
-    <a class="pnav" href="home.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <div class="pmeta"><b>01<i>/30</i></b><span>Home dashboard</span></div>
+    <a class="pnav" href="assess.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
   <div class="stage">
-    <div class="phone" id="phone" data-tab="off">
+    <div class="phone" id="phone" data-tab="on">
       <div class="island"></div>
       <div class="statusbg" id="statusbg"></div>
       <div class="statusbar">
@@ -29,26 +29,91 @@
         </span>
       </div>
       <div class="screens" id="screens">
-<section class="screen splash active" data-strip="#0B6E4F" data-id="splash" data-heur="P2 P6" data-name="Onboarding & language" data-tab="off">
-          <div class="wrap">
-            <div class="mark">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+<section class="screen active" data-id="home" data-heur="P1 P8" data-name="Home dashboard" data-tab="on" data-tabsel="home">
+          <div class="greet">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div class="hi">Good morning</div>
+                <h2 style="margin-top:2px">How are you today?</h2>
+              </div>
+              <button class="back" data-go="settings" aria-label="Settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 4.6h.1A1.6 1.6 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+              </button>
             </div>
-            <h1>Your healthier<br>day starts <em>here.</em></h1>
-            <p class="lead">A free health check, a daily plan and the nearest clinic — in one place. No download, no account, no ads.</p>
-            <div class="langgrid" id="langgrid">
-              <button data-lang="en" class="on">English <span style="font-size:10px;opacity:.7">EN</span></button>
-              <button data-lang="ms">Bahasa Malaysia <span style="font-size:10px;opacity:.7">BM</span></button>
-              <button data-lang="zh">中文 <span style="font-size:10px;opacity:.7">ZH</span></button>
-              <button data-lang="ta">தமிழ் <span style="font-size:10px;opacity:.7">TA</span></button>
+          </div>
+
+          <div class="hero">
+            <div class="blob"></div>
+            <div class="tag">Health snapshot · 5 Nov</div>
+            <h3>Your score is in the good range</h3>
+            <div class="ringwrap"><canvas id="heroRing" width="208" height="208"></canvas></div>
+            <div class="score"><b id="heroScore">78</b><i>of 100</i></div>
+            <div class="cta">
+              <button class="p" data-go="assess">Retake check</button>
+              <button class="s" data-go="report">See report</button>
             </div>
-            <div class="spacer"></div>
-            <button class="btn" data-go="home">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-              Start health check
+          </div>
+
+          <div class="sechead"><h3>Today's focus</h3><a>3 of 5 done</a></div>
+          <div class="pad stack">
+            <div class="task done" data-task>
+              <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><b>Drink 2 more glasses of water</b><small>1.4 L of 2 L today</small></div>
+              <div class="st">Done</div>
+            </div>
+            <div class="task" data-task>
+              <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><b>10-minute walk after lunch</b><small>Suggested by your action plan</small></div>
+              <div class="st">2 pm</div>
+            </div>
+            <div class="task" data-task>
+              <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><b>Wind down by 11 pm</b><small>Sleep goal · 7 h</small></div>
+              <div class="st">10:30 pm</div>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Quick tools</h3></div>
+          <div class="tiles">
+            <div class="tile" data-go="assess">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+              <b>Health check</b><small>12 questions · 3 min</small>
+            </div>
+            <div class="tile" data-go="plan">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+              <b>Action plan</b><small>Today · 3 tasks</small>
+            </div>
+            <div class="tile" data-go="map">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <b>Resource map</b><small>6 facilities near you</small>
+            </div>
+            <div class="tile" data-go="hub">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <b>Health library</b><small>4 modules · audio</small>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Nearby care</h3><a data-go="map">See map</a></div>
+          <div class="pad">
+            <div class="near" data-go="facility">
+              <div class="dot"></div>
+              <div style="flex:1">
+                <b style="font-size:12.5px">Klinik Kesihatan Subang Jaya</b>
+                <small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">1.2 km · Free · Open until 5:00 pm</small>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="partner">
+            <div class="plogo">KKM</div>
+            <div style="flex:1">
+              <b style="font-size:10.5px;display:block">In partnership with KKM Klang Valley</b>
+              <small style="font-size:9.5px;color:#7C8F86">Facility data verified 2 Nov 2026</small>
+            </div>
+            <button class="audio-btn" data-speak="This clinic is verified by the Ministry of Health. It is free, and it is open until five in the evening.">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Listen
             </button>
-            <button class="btn line" style="margin-top:9px" data-go="profile">I already have results</button>
-            <p class="foot">Works offline · Data stays on this device</p>
           </div>
         </section>
       </div>
