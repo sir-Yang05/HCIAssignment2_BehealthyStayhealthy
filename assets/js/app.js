@@ -10,7 +10,7 @@
 
   function fileFor(id) { return id === "home" ? "index.html" : id + ".html"; }
   function posOf(id) { for (var i = 0; i < N; i++) { if (SCREENS[i].id === id) return i; } return -1; }
-  var ALIAS = { eat: "recipes", mind: "calm" };
+  var ALIAS = { eat: "recipes", mind: "calm", exercise: "activity" };
   function go(id) {
     id = ALIAS[id] || id;
     if (posOf(id) < 0) return;
