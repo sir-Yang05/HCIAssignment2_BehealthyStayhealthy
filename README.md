@@ -70,8 +70,8 @@ Every screen is one HTML file. Use the arrows above the phone to step through th
 index.html ... about.html        one page per screen, 32 in total
 assets/css/app.css               all styling, shared by every page
 assets/js/app.js                 all behaviour, shared by every page
-StayHealthy_Alpha_Prototype.html the earlier single-file version, kept for reference
-archive/launcher.html            the old landing page, no longer used
+archive/StayHealthy_Alpha_Prototype_singlefile.html
+                                 the earlier single-file build, kept only for comparison
 ```
 
 ## What the prototype demonstrates
