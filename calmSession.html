@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,8 +12,8 @@
 
   <nav class="pagebar" aria-label="Screen navigation">
     <a class="pnav" href="calm.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>17<i>/30</i></b><span>Calm · guided session</span></div>
-    <a class="pnav" href="calmDone.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <div class="pmeta"><b>11<i>/22</i></b><span>Calm · session</span></div>
+    <a class="pnav" href="vitals.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
@@ -43,7 +43,7 @@
               <div class="calmsub">Follow the light. There is nothing to do.</div>
             </div>
             <div class="calmfoot">
-              <button class="btn" style="background:#DFF6EA;color:#07231A;box-shadow:none" data-go="calmDone">End session</button>
+              <button class="btn" style="background:#DFF6EA;color:#07231A;box-shadow:none" data-go="calm">End session</button>
               <p class="calmcredit">Breathing light rendered with WebGL</p>
             </div>
           </div>
@@ -71,7 +71,7 @@
               <span>Music: CalmMusic.mp3 · 3 min 04 s · fades in</span>
             </div>
             <div class="mmfoot">
-              <button class="btn" data-go="calmDone">End and check in</button>
+              <a class="btn" href="calm.html?done=1" style="text-decoration:none">End and check in</a>
               <p class="calmcredit">Snow footage: Mixkit (free licence) · Music: CalmMusic.mp3</p>
             </div>
             <audio id="calmAudio" loop preload="none" src="assets/media/CalmMusic.mp3"></audio>

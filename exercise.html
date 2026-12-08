@@ -12,8 +12,8 @@
 
   <nav class="pagebar" aria-label="Screen navigation">
     <a class="pnav" href="recipes.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>14<i>/30</i></b><span>Exercise · adaptive plan</span></div>
-    <a class="pnav" href="exerciseSession.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <div class="pmeta"><b>09<i>/22</i></b><span>Exercise · plan and session</span></div>
+    <a class="pnav" href="calm.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
@@ -34,6 +34,8 @@
             <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
             <div><div class="eyebrow">FR15 · adjusted this week</div><h2 class="t">Movement that fits your week</h2></div>
           </div>
+          <div id="exPlan">
+
           <div class="pad">
             <div class="card" style="background:linear-gradient(140deg,#EEF9F3,#fff)">
               <div class="row" style="justify-content:space-between">
@@ -80,9 +82,32 @@
             </div>
 
             <div class="stack" style="margin-top:12px">
-              <button class="btn" data-go="exerciseSession">Start today's session</button>
+              <button class="btn" data-show="#exSession" data-hide="#exPlan">Start today's session</button>
               <button class="btn ghost" data-toast="The plan would drop to 3 × 10 min next week.">This is too hard</button>
             </div>
+          </div>
+        
+          </div>
+          <div id="exSession" hidden>
+          <div class="hdr"><button class="back" data-show="#exPlan" data-hide="#exSession" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><div><div class="eyebrow">Session · brisk walk</div><h2 class="t">12 minutes</h2></div></div>
+
+          <div class="pad" style="text-align:center">
+            <div class="exring"><canvas id="exRing" width="360" height="360"></canvas>
+              <div class="excore"><b id="exTime">08:24</b><span>remaining</span></div>
+            </div>
+            <p class="sub" style="margin-top:6px">Moderate pace — you can talk, but you would not sing.</p>
+            <div class="card" style="margin-top:14px;text-align:left">
+              <div class="kv"><span>Pace cue</span><b>Every 4 min</b></div>
+              <div class="kv"><span>Sound</span><b>On · gentle click</b></div>
+              <div class="kv"><span>Stop if</span><b>Chest pain, dizziness</b></div>
+            </div>
+            <div class="row" style="margin-top:14px;gap:8px">
+              <button class="btn ghost" style="flex:1" data-toast="Session paused.">Pause</button>
+              <button class="btn" style="flex:1" data-go="plan" data-toast="Session saved. 12 of 36 minutes done.">Finish</button>
+            </div>
+            <p class="tiny" style="margin-top:10px">Walking outside? The screen stays on and the phone can stay in your pocket.</p>
+          </div>
+        
           </div>
         </section>
       </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recipe · scan shelf · Stay-Healthy</title>
+<title>Recipe · scan and confirm · Stay-Healthy</title>
 <meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 12 of 32: Recipe · scan shelf.">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
@@ -11,9 +11,9 @@
 <div class="apppage">
 
   <nav class="pagebar" aria-label="Screen navigation">
-    <a class="pnav" href="planDetail.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>11<i>/30</i></b><span>Recipe · scan shelf</span></div>
-    <a class="pnav" href="scanResult.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <a class="pnav" href="plan.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>07<i>/22</i></b><span>Recipe · scan and confirm</span></div>
+    <a class="pnav" href="recipes.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
@@ -34,6 +34,8 @@
             <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
             <div><div class="eyebrow">FR14 · Scan-to-Cook</div><h2 class="t">What is in your kitchen?</h2></div>
           </div>
+          <div id="scanCapture">
+
           <div class="pad">
             <div class="viewfinder">
               <div class="vf-grid"></div>
@@ -43,8 +45,8 @@
               <div class="vf-badge">Camera preview · simulated</div>
             </div>
             <div class="row" style="margin-top:12px;gap:8px">
-              <button class="btn" style="flex:1" data-go="scanResult">Capture</button>
-              <button class="btn ghost" style="flex:1" data-go="scanResult">Pick manually</button>
+              <button class="btn" style="flex:1" data-show="#scanConfirm" data-hide="#scanCapture">Capture</button>
+              <button class="btn ghost" style="flex:1" data-show="#scanConfirm" data-hide="#scanCapture">Pick manually</button>
             </div>
             <div class="note blue">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -62,6 +64,40 @@
               <div style="flex:1"><b style="font-size:12px">Last scan · 2 days ago</b><small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">6 items · 3 recipes saved</small></div>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
             </div>
+          </div>
+        
+          </div>
+          <div id="scanConfirm" hidden>
+          <div class="hdr"><button class="back" data-show="#scanCapture" data-hide="#scanConfirm" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><div><div class="eyebrow">Step 2 of 2</div><h2 class="t">Confirm the list</h2></div></div>
+          <div class="pad" style="padding-bottom:4px"><button class="btn" data-go="recipes">Generate 3 recipes</button></div>
+
+          <div class="pad">
+            <p class="sub">Tap anything we got wrong to remove it. You stay in charge of the list.</p>
+            <div class="row" style="flex-wrap:wrap;gap:7px;margin-top:14px" id="ingredients">
+              <button class="chip on">Eggs ×6</button>
+              <button class="chip on">Spinach</button>
+              <button class="chip on">Tomatoes</button>
+              <button class="chip on">Rice</button>
+              <button class="chip on">Sardines</button>
+              <button class="chip on">Cooking oil</button>
+              <button class="chip" style="border-style:dashed">+ Add item</button>
+            </div>
+            <div class="divider"></div>
+            <h3 class="t3">Who is this for?</h3>
+            <p class="tiny" style="margin-top:3px">We use these to filter the recipes. They come from your profile, not from the photo.</p>
+            <div class="row" style="flex-wrap:wrap;gap:7px;margin-top:10px">
+              <button class="chip on">Halal</button>
+              <button class="chip on">Low sodium</button>
+              <button class="chip on">RM 10 a day</button>
+              <button class="chip">Vegetarian</button>
+            </div>
+            <div class="note green" style="margin-top:14px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              <div>Two items were recognised with low confidence and are left out: <b>chilli</b> and <b>anchovies</b>.</div>
+            </div>
+            
+          </div>
+        
           </div>
         </section>
       </div>

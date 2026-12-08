@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- screen table, generated from the original single file ---------- */
-  var SCREENS = [{"id": "home", "name": "Home dashboard", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "q1", "name": "Q1–3 · Diet & water", "heur": "P5 P6 P9"}, {"id": "q2", "name": "Q4–6 · Stress & sleep", "heur": "P3 P5"}, {"id": "q3", "name": "Q7–9 · Symptoms (red flag)", "heur": "P5 P9"}, {"id": "q4", "name": "Q10–12 · Vitals", "heur": "P5 P6"}, {"id": "report", "name": "Health report (score)", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Action plan · 7 days", "heur": "P1 P6"}, {"id": "planDetail", "name": "Action detail · one tip", "heur": "P3 P8"}, {"id": "scan", "name": "Recipe · scan shelf", "heur": "P5 P6 P9"}, {"id": "scanResult", "name": "Recipe · confirm items", "heur": "P5 P6"}, {"id": "recipes", "name": "Recipe · generated meals", "heur": "P4 P6 P8"}, {"id": "exercise", "name": "Exercise · adaptive plan", "heur": "P1 P6"}, {"id": "exerciseSession", "name": "Exercise · session timer", "heur": "P1 P3"}, {"id": "calm", "name": "Calm · audio-visual entry", "heur": "P3 P8"}, {"id": "calmSession", "name": "Calm · guided session", "heur": "P1 P8"}, {"id": "calmDone", "name": "Calm · check-out", "heur": "P1 P9"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "map", "name": "Resource map (WebGL)", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Turn-by-turn route", "heur": "P1 P8"}, {"id": "hub", "name": "Health literacy hub", "heur": "P4 P6"}, {"id": "article", "name": "Module reader (audio)", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders · WhatsApp/SMS", "heur": "P3 P5"}, {"id": "history", "name": "Saved reports & data", "heur": "P3 P6"}, {"id": "settings", "name": "Accessibility settings", "heur": "P3 P7"}, {"id": "profile", "name": "Profile & data control", "heur": "P3 P10"}, {"id": "portal", "name": "Clinic partner portal (FR13)", "heur": "P3 P7"}, {"id": "about", "name": "About & impact", "heur": "P2 P8"}];
+  var SCREENS = [{"id": "home", "name": "Home dashboard", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "check", "name": "Health check · 12 items", "heur": "P3 P5 P6 P9"}, {"id": "report", "name": "Health report", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Action plan · 7 days", "heur": "P1 P6"}, {"id": "scan", "name": "Recipe · scan and confirm", "heur": "P5 P6 P9"}, {"id": "recipes", "name": "Recipe · generated meals", "heur": "P4 P6 P8"}, {"id": "exercise", "name": "Exercise · plan and session", "heur": "P1 P3 P6"}, {"id": "calm", "name": "Calm · light, video and music", "heur": "P3 P8"}, {"id": "calmSession", "name": "Calm · session", "heur": "P1 P8"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "map", "name": "Resource map (WebGL)", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Turn-by-turn route", "heur": "P1 P8"}, {"id": "hub", "name": "Health literacy hub", "heur": "P4 P6"}, {"id": "article", "name": "Module reader (audio)", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders", "heur": "P3 P5"}, {"id": "profile", "name": "Profile, reports and data", "heur": "P3 P6 P10"}, {"id": "settings", "name": "Settings and language", "heur": "P3 P7"}, {"id": "portal", "name": "Clinic partner portal", "heur": "P3 P7"}, {"id": "about", "name": "About & impact", "heur": "P2 P8"}];
   var N = SCREENS.length;
 
   function fileFor(id) { return id === "home" ? "index.html" : id + ".html"; }
@@ -22,7 +22,7 @@
   /* ---------- state that survives page changes ---------- */
   var DEF = { lang: "en", score: 78, diet: "balanced", water: 5, stress: 6, sleep: 6,
               bpSys: 118, symptoms: [], speakDefault: false, fs: 1, hc: false, reduce: false,
-              planDone: false, calmMode: "breath", calmSound: true };
+              planDone: false, calmMode: "breath", calmSound: true, qStep: 1 };
   var state = loadState();
   function loadState() {
     var s = {};
@@ -311,6 +311,18 @@
 
     if (speakBtn) { speak(speakBtn.dataset.speak, speakBtn); return; }
     if (langEl) { setLang(langEl.dataset.lang); return; }
+    var showBtn = e.target.closest("[data-show]");
+    if (showBtn) {
+      var shw = document.querySelector(showBtn.dataset.show);
+      var hid = document.querySelector(showBtn.dataset.hide || "");
+      if (shw) shw.hidden = false;
+      if (hid) hid.hidden = true;
+      if (shw && shw.querySelector("#exRing")) drawRing("#exRing", 0.32, [11, 110, 79]);
+      cue("tap");
+      return;
+    }
+    var stepBtn = e.target.closest("[data-goto-step]");
+    if (stepBtn) { showStep(parseInt(stepBtn.dataset.gotoStep, 10)); cue("tap"); return; }
     if (sw) { sw.classList.toggle("on"); cue("tap"); return; }
     var chip = e.target.closest(".chip");
     if (chip && !chip.closest(".maptop") && !chip.hasAttribute("data-ask")) { chip.classList.toggle("on"); cue("tap"); return; }
@@ -553,7 +565,7 @@
       }
       if (cn) cn.textContent = count;
       calmClock();
-      if (calmLeft <= 0) { stopCalm(); go("calmDone"); }
+      if (calmLeft <= 0) { stopCalm(); location.href = "calm.html?done=1"; }
     }, 1000);
 
     var t0 = performance.now();
@@ -772,6 +784,18 @@
     cue("tap");
   });
 
+  function showStep(n) {
+    if (!document.querySelector(".qstep")) return;
+    n = Math.max(1, Math.min(4, n || 1));
+    state.qStep = n; saveState();
+    $$(".qstep").forEach(function (s) { s.classList.toggle("active", parseInt(s.dataset.step, 10) === n); });
+    $$("#qDots i").forEach(function (d, i) { d.className = (i < n - 1) ? "on" : (i === n - 1 ? "now" : ""); });
+    var counts = { 1: "4 / 12", 2: "7 / 12", 3: "9 / 12", 4: "12 / 12" };
+    var qc = $("#qCount"); if (qc) qc.textContent = counts[n];
+    var qn = $("#qStepNo"); if (qn) qn.textContent = n;
+    var sc = $(".screen"); if (sc) sc.scrollTop = 0;
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     if (!screenEl) return;
@@ -790,18 +814,22 @@
     if (state.lang !== "en") setLang(state.lang, true);
 
     /* restore any control that belongs to this page */
-    if (current === "q1") { var wv = $("#waterVal"); if (wv) wv.textContent = state.water; }
-    if (current === "q2") {
+    if (current === "check") {
+      var wv = $("#waterVal"); if (wv) wv.textContent = state.water;
       var sl = $("#sleepVal"); if (sl) sl.textContent = state.sleep;
-      var rb = $("#stressRange"); if (rb) rb.value = state.stress;
+      var rb = $("#stressRange"); if (rb) { rb.value = state.stress; }
       var sv = $("#stressVal"); if (sv) sv.textContent = state.stress;
       var slab = $("#stressLabel"); if (slab) slab.textContent = STRESS_LABELS[state.stress];
-    }
-    if (current === "q3") {
       $$("[data-sym] input").forEach(function (i) {
         i.checked = state.symptoms.indexOf(i.value) > -1;
         i.closest(".check").classList.toggle("on", i.checked);
       });
+      showStep(state.qStep || 1);
+    }
+    if (current === "calm" && location.search.indexOf("done=1") > -1) {
+      var setup = $("#calmSetup"), out = $("#calmDone");
+      if (setup) setup.hidden = true;
+      if (out) out.hidden = false;
     }
     if (current === "calm" && $("#calmModes")) {
       $$("#calmModes .opt").forEach(function (o) {
@@ -810,7 +838,7 @@
       var dw0 = $("#calmDurWrap");
       if (dw0) dw0.hidden = state.calmMode === "media";
     }
-    if (current === "q4") { var b4 = $("#bpSys"); if (b4) b4.value = state.bpSys; }
+    if (current === "check") { var b4 = $("#bpSys"); if (b4) b4.value = state.bpSys; }
     if (current === "settings") {
       if (fsR) fsR.value = state.fs;
       if (sc) sc.classList.toggle("on", !!state.hc);

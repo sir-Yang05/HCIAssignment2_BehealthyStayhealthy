@@ -11,9 +11,9 @@
 <div class="apppage">
 
   <nav class="pagebar" aria-label="Screen navigation">
-    <a class="pnav" href="settings.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>28<i>/30</i></b><span>Profile & data control</span></div>
-    <a class="pnav" href="portal.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <a class="pnav" href="reminders.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>19<i>/22</i></b><span>Profile, reports and data</span></div>
+    <a class="pnav" href="settings.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
@@ -56,7 +56,36 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               <div>In this alpha the answers live in this browser tab only, so closing the tab clears them. The shipped service would encrypt readings with AES‑256 at rest and TLS 1.3 in transit, under Malaysia's PDPA 2010.</div>
             </div>
+          
+            <div class="sechead" style="padding-left:0;padding-right:0"><h3>My reports</h3><span class="tiny">saved on this device</span></div>
+
+          <div class="pad">
+            <div class="stack">
+              <div class="card row" style="gap:12px">
+                <div style="width:40px;height:40px;border-radius:12px;background:#E3F6EC;display:grid;place-items:center;flex:0 0 auto"><b style="color:#0B6E4F;font-size:13px">78</b></div>
+                <div style="flex:1"><b style="font-size:12.5px">Health report · 5 Nov 2026</b><div class="tiny" style="margin-top:2px">3 findings · saved as PDF</div></div>
+                <span class="pill green">Good</span>
+              </div>
+              <div class="card row" style="gap:12px">
+                <div style="width:40px;height:40px;border-radius:12px;background:#FEF3DE;display:grid;place-items:center;flex:0 0 auto"><b style="color:#9A6207;font-size:13px">71</b></div>
+                <div style="flex:1"><b style="font-size:12.5px">Health report · 22 Oct 2026</b><div class="tiny" style="margin-top:2px">4 findings · only on device</div></div>
+                <span class="pill amber">Fair</span>
+              </div>
+              <div class="card row" style="gap:12px">
+                <div style="width:40px;height:40px;border-radius:12px;background:#E3F6EC;display:grid;place-items:center;flex:0 0 auto"><b style="color:#0B6E4F;font-size:13px">74</b></div>
+                <div style="flex:1"><b style="font-size:12.5px">Health report · 8 Oct 2026</b><div class="tiny" style="margin-top:2px">3 findings · shared with clinic</div></div>
+                <span class="pill green">Good</span>
+              </div>
+            </div>
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              <div>Reports are deleted automatically after 90 days unless you export them.</div>
+            </div>
+            <button class="btn ghost" style="margin-top:12px" data-toast="Every saved report would be exported as a PDF.">Export all as PDF</button>
           </div>
+        
+          </div>
+        
         </section>
       </div>
       <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
