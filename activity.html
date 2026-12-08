@@ -12,8 +12,8 @@
 
   <nav class="pagebar" aria-label="Screen navigation">
     <a class="pnav" href="vitals.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>08<i>/24</i></b><span>Activity · calories, time, pace</span></div>
-    <a class="pnav" href="exercise.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <div class="pmeta"><b>08<i>/25</i></b><span>Exercise · Run & Walk</span></div>
+    <a class="pnav" href="walk.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
@@ -41,12 +41,8 @@
                 <div><b style="font-size:30px;letter-spacing:-.03em">320</b><span class="tiny"> kcal</span><div class="tiny">burned today</div></div>
                 <div style="text-align:right"><b style="font-size:15px">24 min</b><div class="tiny">2 walks</div></div>
               </div>
-              <div class="row" style="justify-content:space-between;margin-top:10px;font-size:11.5px;color:#5D6E67">
-                <span>Pace <b style="color:#0E1B16">5.2 km/h</b></span>
-                <span>Distance <b style="color:#0E1B16">2.1 km</b></span>
-                <span>Steps <b style="color:#0E1B16">3,140</b></span>
-              </div>
-              <button class="btn" style="margin-top:12px" data-go="exercise">Start a walk</button>
+              
+              <button class="btn" style="margin-top:12px" data-go="walk">Start a walk</button>
             </div>
 
             <div class="grid2" style="margin-top:10px">
@@ -82,22 +78,7 @@
               <p class="tiny" style="margin-top:2px">44 minutes so far. Rest days are drawn as dashed bars, not as failures.</p>
             </div>
 
-            <div class="card" style="margin-top:10px;padding:0;overflow:hidden">
-              <div class="minimap"><canvas id="actMap" width="700" height="320"></canvas>
-                <svg viewBox="0 0 350 160" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
-                  <path d="M60 140 L60 92 Q60 78 76 78 L214 78 Q230 78 230 62 L230 26" fill="none" stroke="#0B6E4F" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
-                  <circle cx="60" cy="140" r="5" fill="#0B6E4F" stroke="#fff" stroke-width="2.5"/>
-                  <circle cx="230" cy="26" r="6" fill="#F5A524" stroke="#fff" stroke-width="2.5"/>
-                </svg>
-              </div>
-              <div style="padding:10px 12px" class="row"><div style="flex:1"><b style="font-size:12px">Last walk · 08:10</b>
-                <div class="tiny" style="margin-top:2px">1.2 km · 14 min · 5.1 km/h · 180 kcal</div></div>
-                <button class="btn ghost sm" data-go="nav">Route</button></div>
-            </div>
-
-            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Today's sessions</h3><a data-go="exercise">Plan</a></div>
-            <div class="stack">
-              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12px">08:10 · brisk walk</b><div class="tiny">1.2 km · 5.1 km/h</div></div><div style="text-align:right"><b style="font-size:12px">14 min</b><div class="tiny">180 kcal</div></div></div>
+            
               <div class="card row" style="justify-content:space-between"><div><b style="font-size:12px">18:40 · evening walk</b><div class="tiny">0.9 km · 5.4 km/h</div></div><div style="text-align:right"><b style="font-size:12px">10 min</b><div class="tiny">140 kcal</div></div></div>
             </div>
 

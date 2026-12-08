@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- screen table, generated from the original single file ---------- */
-  var SCREENS = [{"id": "home", "name": "Home", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "check", "name": "Health check · 12 items", "heur": "P3 P5 P6 P9"}, {"id": "report", "name": "Health report", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Today's plan", "heur": "P1 P6"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "activity", "name": "Activity · calories, time, pace", "heur": "P1 P6"}, {"id": "exercise", "name": "Exercise · plan and session", "heur": "P1 P3 P6"}, {"id": "map", "name": "Resource map", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Route", "heur": "P1 P8"}, {"id": "scan", "name": "Food · scan and confirm", "heur": "P5 P6 P9"}, {"id": "recipes", "name": "Food · generated meals", "heur": "P4 P6 P8"}, {"id": "calm", "name": "Mind · breathe or watch", "heur": "P3 P8"}, {"id": "calmSession", "name": "Mind · session", "heur": "P1 P8"}, {"id": "mindChat", "name": "Mind · talk it through", "heur": "P3 P8 P10"}, {"id": "hub", "name": "Library", "heur": "P4 P6"}, {"id": "article", "name": "Reader", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders", "heur": "P3 P5"}, {"id": "profile", "name": "Profile and reports", "heur": "P3 P6 P10"}, {"id": "settings", "name": "Settings and language", "heur": "P3 P7"}, {"id": "portal", "name": "Clinic portal", "heur": "P3 P7"}, {"id": "about", "name": "About and impact", "heur": "P2 P8"}];
+  var SCREENS = [{"id": "home", "name": "Home", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "check", "name": "Health check · 12 items", "heur": "P3 P5 P6 P9"}, {"id": "report", "name": "Health report", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Today's plan", "heur": "P1 P6"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "activity", "name": "Exercise · Run & Walk", "heur": "P1 P6"}, {"id": "walk", "name": "Exercise · walk in progress", "heur": "P1 P3"}, {"id": "exercise", "name": "Exercise · adaptive plan", "heur": "P1 P3 P6"}, {"id": "map", "name": "Resource map", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Route", "heur": "P1 P8"}, {"id": "scan", "name": "Food · scan and confirm", "heur": "P5 P6 P9"}, {"id": "recipes", "name": "Food · generated meals", "heur": "P4 P6 P8"}, {"id": "calm", "name": "Mind · breathe or watch", "heur": "P3 P8"}, {"id": "calmSession", "name": "Mind · session", "heur": "P1 P8"}, {"id": "mindChat", "name": "Mind · talk it through", "heur": "P3 P8 P10"}, {"id": "hub", "name": "Library", "heur": "P4 P6"}, {"id": "article", "name": "Reader", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders", "heur": "P3 P5"}, {"id": "profile", "name": "Profile and reports", "heur": "P3 P6 P10"}, {"id": "settings", "name": "Settings and language", "heur": "P3 P7"}, {"id": "portal", "name": "Clinic portal", "heur": "P3 P7"}, {"id": "about", "name": "About and impact", "heur": "P2 P8"}];
   var N = SCREENS.length;
 
   function fileFor(id) { return id === "home" ? "index.html" : id + ".html"; }
@@ -825,6 +825,24 @@
     cue("tap");
   });
 
+  /* ---------- live walk ---------- */
+  function startWalk() {
+    if (!$("#walkMap")) return;
+    drawMap($("#walkMap"));
+    var t = 0;
+    var tick = setInterval(function () {
+      if (!$("#walkTimer")) { clearInterval(tick); return; }
+      t += 1;
+      var m = Math.floor(t / 60), s = t % 60;
+      $("#walkTimer").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      var km = t * 1.35 / 1000;                 // 4.9 km/h average pace
+      var pace = km > 0.01 ? (t / 60) / km : 0;
+      $("#walkDist").textContent = km.toFixed(2);
+      $("#walkPace").textContent = pace.toFixed(1);
+      $("#walkKcal").textContent = Math.round(t * 0.12);
+    }, 1000);
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     if (!screenEl) return;
@@ -855,7 +873,7 @@
       });
       showStep(state.qStep || 1);
     }
-    if ($("#actMap")) drawMap($("#actMap"));
+    if (current === "walk") startWalk();
     if (current === "map") {
       var mf = (location.search.match(/[?&]filter=(clinic|park|gym|free)/) || [])[1];
       if (mf) { var chip = document.querySelector('[data-filter="' + mf + '"]'); if (chip) chip.click(); }
