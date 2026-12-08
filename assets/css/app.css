@@ -65,7 +65,7 @@ button{font:inherit}
 .screen::-webkit-scrollbar{display:none}
 .screen.active{display:block;animation:pop .26s cubic-bezier(.22,.7,.3,1)}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.998)}to{opacity:1;transform:none}}
-.phone[data-tab="on"] .screen{padding-bottom:84px}
+.phone[data-tab="on"] .screen{padding-bottom:96px}
 
 /* ---------------- tabbar ---------------- */
 .tabbar{
@@ -486,3 +486,7 @@ body.shot .screen{padding-bottom:0}
 .msg.bot .bubble{background:#fff;border:1px solid #DCE7E1;border-bottom-left-radius:4px;color:#3B5049}
 .msg .bubble small{display:block;margin-top:6px;font-size:9.5px;line-height:1.45;color:#7C8F86}
 
+
+/* mini map inside the activity card */
+.minimap{position:relative;height:150px;background:#EAF3ED}
+.minimap canvas{position:absolute;inset:0;width:100%;height:100%}

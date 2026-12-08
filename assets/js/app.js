@@ -10,7 +10,12 @@
 
   function fileFor(id) { return id === "home" ? "index.html" : id + ".html"; }
   function posOf(id) { for (var i = 0; i < N; i++) { if (SCREENS[i].id === id) return i; } return -1; }
-  function go(id) { if (posOf(id) < 0) return; location.href = fileFor(id); }
+  var ALIAS = { eat: "recipes", mind: "calm" };
+  function go(id) {
+    id = ALIAS[id] || id;
+    if (posOf(id) < 0) return;
+    location.href = fileFor(id);
+  }
   function goNext() { location.href = fileFor(SCREENS[(posOf(current) + 1) % N].id); }
   function goPrev() { location.href = fileFor(SCREENS[(posOf(current) - 1 + N) % N].id); }
 
@@ -849,6 +854,11 @@
         i.closest(".check").classList.toggle("on", i.checked);
       });
       showStep(state.qStep || 1);
+    }
+    if ($("#actMap")) drawMap($("#actMap"));
+    if (current === "map") {
+      var mf = (location.search.match(/[?&]filter=(clinic|park|gym|free)/) || [])[1];
+      if (mf) { var chip = document.querySelector('[data-filter="' + mf + '"]'); if (chip) chip.click(); }
     }
     if (current === "calm" && location.search.indexOf("done=1") > -1) {
       var setup = $("#calmSetup"), out = $("#calmDone");
