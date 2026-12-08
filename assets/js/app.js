@@ -15,10 +15,13 @@
   }
   function posOf(id) { for (var i = 0; i < N; i++) { if (SCREENS[i].id === id) return i; } return -1; }
   var ALIAS = { eat: "recipes", mind: "calm", exercise: "activity" };
-  function go(id) {
+  function go(id, from, filter) {
     id = ALIAS[id] || id;
     if (posOf(id) < 0) return;
-    location.href = fileFor(id);
+    var q = [];
+    if (from) q.push("from=" + from);
+    if (filter) q.push("filter=" + filter);
+    location.href = fileFor(id) + (q.length ? "?" + q.join("&") : "");
   }
   function goNext() { location.href = fileFor(SCREENS[(posOf(current) + 1) % N].id); }
   function goPrev() { location.href = fileFor(SCREENS[(posOf(current) - 1 + N) % N].id); }
@@ -335,7 +338,7 @@
     if (sw) { sw.classList.toggle("on"); cue("tap"); return; }
     var chip = e.target.closest(".chip");
     if (chip && !chip.closest(".maptop") && !chip.hasAttribute("data-ask")) { chip.classList.toggle("on"); cue("tap"); return; }
-    if (goBtn) { cue("tap"); go(goBtn.dataset.go); return; }
+    if (goBtn) { cue("tap"); go(goBtn.dataset.go, goBtn.dataset.from, goBtn.dataset.filter); return; }
     if (toastBtn) { toast(toastBtn.dataset.toast); cue("tap"); return; }
     if (task) {
       task.classList.toggle("done");
@@ -859,6 +862,8 @@
       phone.classList.toggle("dark", !!strip);
     }
     var sel = screenEl.dataset.tabsel || "";
+    var fromTab = (location.search.match(/[?&]from=(home|check|exercise|eat|mind)/) || [])[1];
+    if (fromTab) sel = fromTab;
     $$("#tabbar button").forEach(function (b) { b.classList.toggle("on", b.dataset.tabbtn === sel); });
 
     applyPrefs();
