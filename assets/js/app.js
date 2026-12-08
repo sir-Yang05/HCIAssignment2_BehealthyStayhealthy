@@ -22,7 +22,7 @@
   /* ---------- state that survives page changes ---------- */
   var DEF = { lang: "en", score: 78, diet: "balanced", water: 5, stress: 6, sleep: 6,
               bpSys: 118, symptoms: [], speakDefault: false, fs: 1, hc: false, reduce: false,
-              planDone: false };
+              planDone: false, calmMode: "breath", calmSound: true };
   var state = loadState();
   function loadState() {
     var s = {};
@@ -572,7 +572,13 @@
   var csBtn = $("#calmSound");
   if (csBtn) csBtn.addEventListener("click", function () {
     calmSoundOn = !calmSoundOn;
+    state.calmSound = calmSoundOn; saveState();
     csBtn.textContent = calmSoundOn ? "Sound on" : "Sound off";
+    var a = $("#calmAudio");
+    if (a) {
+      if (calmSoundOn) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); fadeAudio(a, 0.55); }
+      else { a.pause(); }
+    }
   });
   $$("#calmDur button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -582,6 +588,59 @@
       cue("tap");
     });
   });
+
+  /* which layer guides the session: light only, light + music, light + video */
+  var calmModes = $("#calmModes");
+  if (calmModes) calmModes.addEventListener("click", function (e) {
+    var o = e.target.closest(".opt");
+    if (!o) return;
+    state.calmMode = o.dataset.mode || "breath";
+    saveState();
+  });
+
+  function fadeAudio(a, target) {
+    var start = a.volume, t0 = Date.now();
+    if (a._fade) clearInterval(a._fade);
+    a._fade = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / 1200);
+      a.volume = start + (target - start) * k;
+      if (k >= 1) { clearInterval(a._fade); a._fade = null; }
+    }, 70);
+  }
+
+  function initCalmMedia() {
+    var mode = state.calmMode || "breath";
+    var ph = $("#phone"), v = $("#calmVideo"), a = $("#calmAudio");
+
+    if (mode === "video" && v) {
+      v.addEventListener("error", function () {
+        if (ph) ph.classList.remove("playvideo");
+        toast("Snow video not added yet - light only.");
+      });
+      var pv = v.play();
+      if (pv && pv.then) {
+        pv.then(function () { if (ph) ph.classList.add("playvideo"); })
+          .catch(function () { if (ph) ph.classList.remove("playvideo"); });
+      }
+    }
+
+    if ((mode === "sound" || mode === "video") && a) {
+      a.volume = 0;
+      var startAudio = function () {
+        var p = a.play();
+        if (p && p.catch) p.catch(function () {});
+        fadeAudio(a, 0.55);
+        document.removeEventListener("pointerdown", startAudio);
+      };
+      var p0 = a.play();
+      if (p0 && p0.catch) {
+        p0.catch(function () {
+          toast("Tap once to allow music.");
+          document.addEventListener("pointerdown", startAudio, { once: true });
+        });
+      }
+    }
+  }
 
   /* ---------- Nielsen coverage panel ---------- */
   var PRINCIPLES = [
@@ -694,6 +753,11 @@
         i.closest(".check").classList.toggle("on", i.checked);
       });
     }
+    if (current === "calm" && $("#calmModes")) {
+      $$("#calmModes .opt").forEach(function (o) {
+        o.classList.toggle("on", o.dataset.mode === (state.calmMode || "breath"));
+      });
+    }
     if (current === "q4") { var b4 = $("#bpSys"); if (b4) b4.value = state.bpSys; }
     if (current === "settings") {
       if (fsR) fsR.value = state.fs;
@@ -723,7 +787,7 @@
     }
     if (current === "exerciseSession") drawRing("#exRing", 0.32, [11, 110, 79]);
 
-    if (current === "calmSession") startCalm();
+    if (current === "calmSession") { startCalm(); initCalmMedia(); }
     drawMap($("#mapgl"));
   }
 

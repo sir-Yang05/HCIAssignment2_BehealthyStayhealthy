@@ -70,8 +70,26 @@ Every screen is one HTML file. Use the arrows above the phone to step through th
 index.html ... about.html        one page per screen, 32 in total
 assets/css/app.css               all styling, shared by every page
 assets/js/app.js                 all behaviour, shared by every page
+assets/media/CalmMusic.mp3       music bed for the calm session, 3 min 04 s
+assets/media/calm-loop.mp4       snow footage for the calm session - see the note below
 archive/StayHealthy_Alpha_Prototype_singlefile.html
                                  the earlier single-file build, kept only for comparison
+
+## The calm session has three layers
+
+On the calm screen the user chooses how the session is guided:
+
+- **Light only** - the WebGL breathing ring, no media, works offline and costs nothing
+- **Light + music** - adds `assets/media/CalmMusic.mp3`, faded in over two seconds
+- **Light + video** - adds snow footage behind the ring, muted and looping
+
+The video file is **not in the repository yet**. Download the 720p version from the Pixabay
+page, trim it to 15-20 seconds, remove the audio track and save it as
+`assets/media/calm-loop.mp4`. Until then the app falls back to light only and shows a short
+notice, so nothing breaks. Specs and the licence note are in `assets/media/README.md`.
+
+Credits, shown on the session screen: snow footage from Pixabay (Pixabay Content License),
+music file `CalmMusic.mp3` supplied by the group.
 ```
 
 ## What the prototype demonstrates
