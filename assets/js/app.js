@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -638,7 +638,7 @@
       if (a) {
         var pa = a.play();
         if (pa && pa.catch) pa.catch(function () {});
-        fadeAudio(a, 0.55);
+        fadeAudio(a, 0.28);
       }
       if (box) box.classList.add("playing");
       var sb = $("#mediaSound");
@@ -652,7 +652,7 @@
       if (a.paused) {
         var p = a.play();
         if (p && p.catch) p.catch(function () {});
-        fadeAudio(a, 0.55);
+        fadeAudio(a, 0.28);
         mb.textContent = "Music on";
       } else {
         a.pause();
