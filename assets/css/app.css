@@ -490,3 +490,6 @@ body.shot .screen{padding-bottom:0}
 /* mini map inside the activity card */
 .minimap{position:relative;height:150px;background:#EAF3ED}
 .minimap canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+

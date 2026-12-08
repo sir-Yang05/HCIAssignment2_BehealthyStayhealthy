@@ -29,32 +29,57 @@
         </span>
       </div>
       <div class="screens" id="screens">
-<section class="screen active" data-id="activity" data-heur="P1 P6" data-name="Activity · calories, time, pace" data-tab="on" data-tabsel="exercise">
+<section class="screen active" data-id="activity" data-heur="P1 P6" data-name="Exercise · Run & Walk" data-tab="on" data-tabsel="exercise">
           <div class="hdr">
             <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <div><div class="eyebrow">Exercise · FR15</div><h2 class="t">Run &amp; Walk</h2></div>
+            <div><div class="eyebrow">Exercise · today</div><h2 class="t">Run &amp; Walk</h2></div>
             <span class="demo" style="margin-left:auto">Demo data</span>
           </div>
           <div class="pad">
             <div class="card" style="background:linear-gradient(140deg,#EEF9F3,#fff)">
-              <div class="row" style="justify-content:space-between">
-                <div><b style="font-size:26px;letter-spacing:-.03em">320</b><span class="tiny"> kcal</span><div class="tiny">active energy today</div></div>
-                <div style="text-align:right"><b style="font-size:16px">24 min</b><div class="tiny">2 walks</div></div>
+              <div class="row" style="justify-content:space-between;align-items:flex-end">
+                <div><b style="font-size:30px;letter-spacing:-.03em">320</b><span class="tiny"> kcal</span><div class="tiny">burned today</div></div>
+                <div style="text-align:right"><b style="font-size:15px">24 min</b><div class="tiny">2 walks</div></div>
               </div>
-              <div class="divider"></div>
-              <div class="row" style="justify-content:space-between;font-size:11.5px;color:#5D6E67">
-                <span>Average pace <b style="color:#0E1B16">5.2 km/h</b></span>
+              <div class="row" style="justify-content:space-between;margin-top:10px;font-size:11.5px;color:#5D6E67">
+                <span>Pace <b style="color:#0E1B16">5.2 km/h</b></span>
                 <span>Distance <b style="color:#0E1B16">2.1 km</b></span>
+                <span>Steps <b style="color:#0E1B16">3,140</b></span>
+              </div>
+              <button class="btn" style="margin-top:12px" data-go="exercise">Start a walk</button>
+            </div>
+
+            <div class="grid2" style="margin-top:10px">
+              <div class="tile" data-go="exercise">
+                <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h7l-1 8 11-13h-7z"/></svg></div>
+                <b>Adaptive plan</b><small>3 × 12 min this week</small>
+              </div>
+              <div class="tile" data-go="map">
+                <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <b>Parks &amp; tracks</b><small>Map of nearby places</small>
               </div>
             </div>
 
             <div class="card" style="margin-top:10px">
-              <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:12.5px">This week</b><span class="tiny">target 36 min</span></div>
-              <div class="sublist">
-                <div class="subrow"><span>Minutes</span><div class="subbar"><i style="width:67%"></i></div><b>24</b></div>
-                <div class="subrow"><span>Calories</span><div class="subbar"><i style="width:52%"></i></div><b>320</b></div>
-                <div class="subrow"><span>Pace</span><div class="subbar"><i style="width:71%"></i></div><b>5.2</b></div>
-              </div>
+              <div class="row" style="justify-content:space-between"><b style="font-size:12.5px">This week</b><span class="tiny">44 of 60 min</span></div>
+              <svg viewBox="0 0 300 84" style="width:100%;height:84px;margin-top:8px" role="img" aria-label="Minutes per day">
+                <line x1="0" y1="64" x2="300" y2="64" stroke="#DCE7E1"/>
+                <rect x="10" y="44" width="24" height="20" rx="4" fill="#BFE6D3"/>
+                <rect x="52" y="30" width="24" height="34" rx="4" fill="#8FD2B6"/>
+                <rect x="94" y="64" width="24" height="6" rx="3" fill="#E8F6EF" stroke="#BFE6D3" stroke-dasharray="3 3"/>
+                <rect x="136" y="22" width="24" height="42" rx="4" fill="#8FD2B6"/>
+                <rect x="178" y="64" width="24" height="6" rx="3" fill="#E8F6EF" stroke="#BFE6D3" stroke-dasharray="3 3"/>
+                <rect x="220" y="38" width="24" height="26" rx="4" fill="#BFE6D3"/>
+                <rect x="262" y="64" width="24" height="6" rx="3" fill="#E8F6EF" stroke="#BFE6D3" stroke-dasharray="3 3"/>
+                <text x="22" y="78" font-size="8" fill="#7C8F86" text-anchor="middle">M</text>
+                <text x="64" y="78" font-size="8" fill="#7C8F86" text-anchor="middle">T</text>
+                <text x="106" y="78" font-size="8" fill="#7C8F86" text-anchor="middle">W</text>
+                <text x="148" y="78" font-size="8" fill="#7C8F86" text-anchor="middle">T</text>
+                <text x="190" y="78" font-size="8" fill="#7C8F86" text-anchor="middle">F</text>
+                <text x="232" y="78" font-size="8" fill="#7C8F86" text-anchor="middle">S</text>
+                <text x="274" y="78" font-size="8" fill="#7C8F86" text-anchor="middle">S</text>
+              </svg>
+              <p class="tiny" style="margin-top:2px">44 minutes so far. Rest days are drawn as dashed bars, not as failures.</p>
             </div>
 
             <div class="card" style="margin-top:10px;padding:0;overflow:hidden">
@@ -65,25 +90,21 @@
                   <circle cx="230" cy="26" r="6" fill="#F5A524" stroke="#fff" stroke-width="2.5"/>
                 </svg>
               </div>
-              <div style="padding:10px 12px"><b style="font-size:12px">Route of the 08:10 walk</b>
+              <div style="padding:10px 12px" class="row"><div style="flex:1"><b style="font-size:12px">Last walk · 08:10</b>
                 <div class="tiny" style="margin-top:2px">1.2 km · 14 min · 5.1 km/h · 180 kcal</div></div>
+                <button class="btn ghost sm" data-go="nav">Route</button></div>
             </div>
+
             <div class="sechead" style="padding-left:0;padding-right:0"><h3>Today's sessions</h3><a data-go="exercise">Plan</a></div>
             <div class="stack">
-              <div class="card"><div class="kv"><span><b>08:10 · brisk walk</b><br><span class="tiny">1.2 km · 5.1 km/h</span></span><b>14 min</b></div>
-                <div class="kv"><span>Calories</span><b>180 kcal</b></div></div>
-              <div class="card"><div class="kv"><span><b>18:40 · evening walk</b><br><span class="tiny">0.9 km · 5.4 km/h</span></span><b>10 min</b></div>
-                <div class="kv"><span>Calories</span><b>140 kcal</b></div></div>
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12px">08:10 · brisk walk</b><div class="tiny">1.2 km · 5.1 km/h</div></div><div style="text-align:right"><b style="font-size:12px">14 min</b><div class="tiny">180 kcal</div></div></div>
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12px">18:40 · evening walk</b><div class="tiny">0.9 km · 5.4 km/h</div></div><div style="text-align:right"><b style="font-size:12px">10 min</b><div class="tiny">140 kcal</div></div></div>
             </div>
 
             <div class="note" style="margin-top:12px">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-              <div>These are example readings. Calories are estimated from time and pace, not measured, and the app never turns them into a diagnosis.</div>
+              <div>Example readings. Calories are estimated from time and pace, not measured, and never turned into a diagnosis.</div>
             </div>
-
-            <button class="btn ghost" style="margin-top:8px" data-go="nav">View the route of the 08:10 walk</button>
-            <button class="btn" style="margin-top:12px" data-go="exercise">Start a walk</button>
-            <button class="btn ghost" style="margin-top:8px" data-go="exercise">Open the adaptive plan</button>
           </div>
         </section>
       </div>
