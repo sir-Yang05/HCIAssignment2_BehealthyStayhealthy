@@ -338,6 +338,13 @@
     if (sw) { sw.classList.toggle("on"); cue("tap"); return; }
     var chip = e.target.closest(".chip");
     if (chip && !chip.closest(".maptop") && !chip.hasAttribute("data-ask")) { chip.classList.toggle("on"); cue("tap"); return; }
+    var histBtn = e.target.closest("[data-histback]");
+    if (histBtn) {
+      cue("tap");
+      if (history.length > 1) history.back();
+      else location.href = fileFor("home");
+      return;
+    }
     if (goBtn) { cue("tap"); go(goBtn.dataset.go, goBtn.dataset.from, goBtn.dataset.filter); return; }
     if (toastBtn) { toast(toastBtn.dataset.toast); cue("tap"); return; }
     if (task) {
