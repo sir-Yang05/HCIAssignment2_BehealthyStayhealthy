@@ -55,10 +55,16 @@
               <button class="audio-btn" id="mediaSound" style="border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#DFF6EA">Music on</button>
             </div>
             <div class="mmstage">
-              <video id="calmVideo" class="mmvideo" muted loop playsinline preload="none" poster="">
+              <video id="calmVideo" class="mmvideo" muted loop playsinline preload="metadata">
                 <source src="assets/media/calm-loop.mp4" type="video/mp4">
               </video>
-              <div class="mmfallback" id="mmFallback">Video file not available — showing a still frame</div>
+              <button class="mmplay" id="mmPlay" type="button">
+                <span class="mmplaybtn">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#0B3B2C"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <span class="mmplaytxt">Play video and music</span>
+              </button>
+              <div class="mmfallback" id="mmFallback">Video file not available — music only</div>
             </div>
             <div class="mmmeta">
               <b>Snowfall, 19 seconds, on a loop</b>

@@ -624,36 +624,41 @@
   }
 
   function playMedia() {
-    var v = $("#calmVideo"), a = $("#calmAudio"), box = $("#calmMedia");
-    if (v) {
-      v.addEventListener("error", function () {
-        if (box) box.classList.add("novideo");
-      });
-      var pv = v.play();
-      if (pv && pv.catch) pv.catch(function () { if (box) box.classList.add("novideo"); });
+    var v = $("#calmVideo"), a = $("#calmAudio"), box = $("#calmMedia"), btn = $("#mmPlay");
+    if (v) v.addEventListener("error", function () { if (box) box.classList.add("novideo"); });
+    if (a) a.volume = 0;
+
+    /* one tap starts the picture and the music together, which is also the gesture
+       browsers require before audio is allowed to play */
+    function start() {
+      if (v) {
+        var pv = v.play();
+        if (pv && pv.catch) pv.catch(function () { if (box) box.classList.add("novideo"); });
+      }
+      if (a) {
+        var pa = a.play();
+        if (pa && pa.catch) pa.catch(function () {});
+        fadeAudio(a, 0.55);
+      }
+      if (box) box.classList.add("playing");
+      var sb = $("#mediaSound");
+      if (sb) sb.textContent = "Music on";
     }
-    if (a) {
-      a.volume = 0;
-      var startAudio = function () {
+
+    if (btn) btn.addEventListener("click", start);
+
+    var mb = $("#mediaSound");
+    if (mb && a) mb.addEventListener("click", function () {
+      if (a.paused) {
         var p = a.play();
         if (p && p.catch) p.catch(function () {});
         fadeAudio(a, 0.55);
-      };
-      var p0 = a.play();
-      if (p0 && p0.catch) {
-        p0.catch(function () {
-          toast("Tap once to allow music.");
-          document.addEventListener("pointerdown", startAudio, { once: true });
-        });
+        mb.textContent = "Music on";
       } else {
-        fadeAudio(a, 0.55);
+        a.pause();
+        mb.textContent = "Music off";
       }
-      var mb = $("#mediaSound");
-      if (mb) mb.addEventListener("click", function () {
-        if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); fadeAudio(a, 0.55); mb.textContent = "Music on"; }
-        else { a.pause(); mb.textContent = "Music off"; }
-      });
-    }
+    });
   }
 
   /* ---------- Nielsen coverage panel ---------- */

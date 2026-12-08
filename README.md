@@ -83,10 +83,16 @@ archive/StayHealthy_Alpha_Prototype_singlefile.html
   no breathing cues, nothing to follow
 
 They are separate modes. The breathing mode loads no media; the player mode draws no ring.
-Both media files are committed. If the video cannot be decoded the player shows a still
-notice and keeps the music going; if the browser blocks audio, it asks for one tap. Specs
-and licence: `assets/media/README.md`. Add `?calm=media` or `?calm=breath` to the session
-URL to open a specific mode directly.
+
+The player opens paused on its first frame with one button, **Play video and music**. That
+tap starts the video and the music together. It exists because every current browser blocks
+audible playback until the page has received a user gesture, so an autoplaying player would
+either be silent or be blocked outright. One button is clearer than a hidden audio prompt,
+and it is the pattern people already know from every video player.
+
+If the video cannot be decoded the player shows a still notice and keeps the music going.
+Specs and licence: `assets/media/README.md`. Add `?calm=media` or `?calm=breath` to the
+session URL to open a specific mode directly.
 
 Credits, shown on both screens: snow footage from Mixkit (Mixkit Free License), music file
 `CalmMusic.mp3` supplied by the group.

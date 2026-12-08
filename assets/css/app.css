@@ -1,4 +1,4 @@
-﻿
+
 :root{
   --green:#0B6E4F; --green2:#12946A; --green3:#19B37B;
   --mint:#E8F6EF; --mint2:#D6EFE3;
@@ -381,6 +381,14 @@ body.reduce .vf-scan{display:none}
   background:linear-gradient(160deg,#0B2A20,#06110D);border:1px dashed rgba(143,240,196,.28)}
 .calmmedia.novideo .mmfallback{display:grid}
 .calmmedia.novideo .mmvideo{opacity:0}
+.mmplay{position:absolute;inset:8px 16px 4px;display:grid;place-content:center;justify-items:center;gap:10px;
+  border:0;border-radius:14px;cursor:pointer;color:#EAFBF2;font:inherit;
+  background:linear-gradient(180deg,rgba(3,12,9,.25),rgba(3,12,9,.55))}
+.mmplay:hover{background:linear-gradient(180deg,rgba(3,12,9,.18),rgba(3,12,9,.48))}
+.calmmedia.playing .mmplay{display:none}
+.mmplaybtn{width:62px;height:62px;border-radius:50%;background:#DFF6EA;display:grid;place-items:center;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.85)}
+.mmplaytxt{font-size:11.5px;font-weight:700;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .mmmeta{padding:6px 20px 12px;display:flex;flex-direction:column;gap:3px}
 .mmmeta b{font-size:12.5px;color:#DFF6EA}
 .mmmeta span{font-size:10.5px;color:#7FB29B}
