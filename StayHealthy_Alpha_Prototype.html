@@ -1,0 +1,2385 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay-Healthy — High-Fidelity Alpha Prototype (Group 24)</title>
+<meta name="description" content="ITS63504 HCI Assignment 2 - Stay-Healthy PWA alpha prototype">
+<style>
+:root{
+  --green:#0B6E4F; --green2:#12946A; --green3:#19B37B;
+  --mint:#E8F6EF; --mint2:#D6EFE3;
+  --amber:#F5A524; --red:#D64545;
+  --ink:#0E1B16; --muted:#5D6E67; --line:#DCE7E1;
+  --fs:1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1100px 620px at 18% -8%,#143d2e 0%,#0a1712 55%,#08120e 100%);
+  color:#EAF3EE; -webkit-font-smoothing:antialiased;
+}
+button{font:inherit}
+.shell{display:grid;grid-template-columns:312px 1fr;min-height:100vh}
+
+/* ---------------- gallery dock ---------------- */
+.dock{
+  padding:20px 16px 14px;height:100vh;position:sticky;top:0;
+  border-right:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01) 40%,transparent);
+  display:flex;flex-direction:column;gap:12px;min-height:0;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#22c98b,#0b6e4f);display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(25,179,123,.8)}
+.brand h1{font-size:15px;margin:0;color:#fff;letter-spacing:-.01em}
+.brand p{margin:3px 0 0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#82ab99;font-weight:700}
+.dock-note{font-size:11px;line-height:1.55;color:#8fb3a4;margin:0}
+.dock-note b{color:#cfe6da;font-weight:600}
+.dock-scroll{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:1px;padding-right:6px;scrollbar-width:thin}
+.dock-scroll::-webkit-scrollbar{width:6px}
+.dock-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px}
+.dock-scroll button{
+  all:unset;display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;
+  font-size:12px;color:#a9c6b8;cursor:pointer;border:1px solid transparent;
+}
+.dock-scroll button:hover{background:rgba(255,255,255,.06);color:#fff}
+.dock-scroll button.on{background:rgba(25,179,123,.16);border-color:rgba(25,179,123,.38);color:#fff}
+.dock-scroll b{width:15px;text-align:right;font-size:9.5px;color:#6f9a88;font-weight:700}
+.dock-scroll button.on b{color:#4fdcaa}
+.dock-scroll span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-scroll i{font-size:9px;font-style:normal;color:#5f8b79;letter-spacing:.03em}
+.dock-foot{font-size:10px;color:#5f8b79;line-height:1.5;border-top:1px solid rgba(255,255,255,.07);padding-top:9px}
+
+/* ---------------- phone ---------------- */
+.stage{display:grid;place-items:center;padding:26px}
+.phone{
+  position:relative;width:390px;height:844px;background:#F5FAF7;color:var(--ink);
+  border-radius:46px;border:9px solid #0d1a15;overflow:hidden;
+  box-shadow:0 50px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 1px rgba(0,0,0,.35);
+}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:21px;background:#0d1a15;border-radius:12px;z-index:40}
+.statusbg{position:absolute;top:0;left:0;right:0;height:44px;background:#F5FAF7;z-index:34;transition:background .2s}
+.phone.dark .statusbar{filter:invert(1)}
+.statusbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:11px;font-weight:800;color:#0E1B16;z-index:35;pointer-events:none;letter-spacing:.02em}
+.statusbar svg{display:block}
+.screens{position:absolute;top:44px;left:0;right:0;bottom:0;overflow:hidden}
+.screen{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;
+  background:#F5FAF7;padding-bottom:26px;scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:pop .26s cubic-bezier(.22,.7,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.998)}to{opacity:1;transform:none}}
+.phone[data-tab="on"] .screen{padding-bottom:84px}
+
+/* ---------------- tabbar ---------------- */
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;height:64px;display:none;
+  grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.95);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;
+}
+.phone[data-tab="on"] .tabbar{display:grid}
+.tabbar button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:8px;font-size:9px;font-weight:600;letter-spacing:.02em;color:#8A9A93;cursor:pointer}
+.tabbar button.on{color:var(--green)}
+.tabbar svg{width:21px;height:21px}
+
+/* ---------------- shared ui ---------------- */
+.pad{padding:0 18px}
+.hdr{display:flex;align-items:center;gap:11px;padding:6px 18px 12px}
+.back{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:#324741}
+.back svg{width:16px;height:16px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7C8F86}
+h2.t{font-size:20px;line-height:1.25;margin:3px 0 0;letter-spacing:-.015em}
+h3.t3{font-size:14px;margin:0;letter-spacing:-.01em}
+.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+.tiny{font-size:10.5px;color:#7C8F86;line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(14,27,22,.03)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:13px;background:var(--green);color:#fff;font-size:14px;font-weight:700;padding:14px;cursor:pointer;box-shadow:0 10px 20px -12px rgba(11,110,79,.95);transition:transform .12s,background .12s}
+.btn:hover{background:#0a6146}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--green);border:1.4px solid #B9DDCB;box-shadow:none}
+.btn.ghost:hover{background:#F2FBF6}
+.btn.danger{background:var(--red);box-shadow:0 10px 20px -12px rgba(214,69,69,.9)}
+.btn.sm{width:auto;padding:9px 13px;font-size:11.5px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;color:#324741;cursor:pointer;white-space:nowrap}
+.chip.on{background:#E7F7EF;border-color:#8FD2B6;color:#0B6E4F;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pill.green{background:#E3F6EC;color:#0B6E4F}
+.pill.amber{background:#FEF3DE;color:#9A6207}
+.pill.red{background:#FDECEC;color:#B23232}
+.pill.grey{background:#EEF3F0;color:#5D6E67}
+.field label{display:block;font-size:11.5px;font-weight:700;color:#3B5049;margin-bottom:6px}
+select,input[type=number],input[type=text],input[type=email]{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;color:#12241E}
+select:focus,input:focus{outline:2px solid #9BD9BE;outline-offset:1px}
+input[type=range]{width:100%;accent-color:#0B6E4F;height:26px}
+.progress{height:6px;border-radius:999px;background:#E3EDE8;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#22C98B,#0B6E4F);border-radius:999px;width:0;transition:width .35s ease}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:12.5px;border-bottom:1px solid #EDF3F0}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:700}
+.kv span{color:var(--muted)}
+.check{display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:12.5px}
+.check input{width:17px;height:17px;accent-color:#0B6E4F;margin:0}
+.check.on{border-color:#8FD2B6;background:#F1FBF6}
+
+/* ---------------- splash ---------------- */
+.splash{background:linear-gradient(170deg,#0B6E4F 0%,#0A5741 42%,#083D2F 100%);color:#fff;padding:0}
+.splash .wrap{padding:18px 24px 26px;min-height:100%;display:flex;flex-direction:column}
+.splash .mark{width:54px;height:54px;border-radius:17px;background:rgba(255,255,255,.14);display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);margin-top:34px}
+.splash h1{font-size:29px;line-height:1.12;margin:20px 0 0;letter-spacing:-.03em}
+.splash h1 em{font-style:normal;color:#8FF0C4}
+.splash .lead{font-size:12.5px;line-height:1.65;color:#C9E9D9;margin:12px 0 0;max-width:290px}
+.langgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.langgrid button{all:unset;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#E8F6EF;font-size:12.5px;cursor:pointer}
+.langgrid button.on{background:#fff;color:#0B6E4F;font-weight:800;border-color:#fff}
+.spacer{flex:1}
+.splash .btn{background:#fff;color:#0B6E4F;box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.splash .btn.line{background:transparent;color:#E8F6EF;border:1.4px solid rgba(255,255,255,.35);box-shadow:none}
+.splash .foot{font-size:10px;color:#9FD0BA;line-height:1.6;margin-top:14px;text-align:center}
+
+/* ---------------- home ---------------- */
+.greet{padding:6px 18px 0}
+.greet .hi{font-size:11px;color:#7C8F86;letter-spacing:.02em}
+.greet h2{font-size:21px;margin:3px 0 0;letter-spacing:-.02em}
+.greet .hi b{color:#0B6E4F}
+.hero{margin:14px 18px 0;border-radius:20px;padding:16px;background:linear-gradient(150deg,#0E7E5B,#0A5A43 70%);color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 30px -20px rgba(10,90,67,.9)}
+.hero .blob{position:absolute;width:170px;height:170px;border-radius:50%;right:-60px;top:-70px;background:radial-gradient(circle at 40% 40%,rgba(143,240,196,.45),transparent 65%)}
+.hero .tag{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9FE4C6}
+.hero h3{font-size:15.5px;margin:6px 0 0;line-height:1.3;max-width:190px;position:relative}
+.hero .ringwrap{position:absolute;right:8px;bottom:2px;width:104px;height:104px}
+.hero canvas{width:100%;height:100%;display:block}
+.hero .score{position:absolute;right:8px;bottom:2px;width:104px;height:104px;display:grid;place-items:center;text-align:center;pointer-events:none}
+.hero .score b{display:block;font-size:23px;line-height:1;letter-spacing:-.03em}
+.hero .score i{font-size:8.5px;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#A9E3C9}
+.hero .cta{margin-top:14px;display:flex;gap:8px;position:relative}
+.hero .cta button{border:0;border-radius:10px;padding:9px 12px;font-size:11.5px;font-weight:800;cursor:pointer}
+.hero .cta .p{background:#fff;color:#0B6E4F}
+.hero .cta .s{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;padding:20px 18px 9px}
+.sechead h3{font-size:13.5px;margin:0;letter-spacing:-.01em}
+.sechead a{font-size:11px;color:#0B6E4F;font-weight:700;text-decoration:none;cursor:pointer}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;cursor:pointer;position:relative}
+.tile:hover{border-color:#AEDDC7;background:#FBFEFC}
+.tile .ic{width:29px;height:29px;border-radius:9px;background:#E8F6EF;display:grid;place-items:center;margin-bottom:9px}
+.tile b{font-size:12px;display:block;line-height:1.3}
+.tile small{font-size:10px;color:#7C8F86;display:block;margin-top:3px;line-height:1.35}
+.task{display:flex;align-items:center;gap:11px;padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.task.done{background:#F2FBF6;border-color:#BFE6D3}
+.task .box{width:20px;height:20px;border-radius:7px;border:1.6px solid #C6D8CF;display:grid;place-items:center;flex:0 0 auto}
+.task.done .box{background:var(--green);border-color:var(--green);color:#fff}
+.task .box svg{width:12px;height:12px;opacity:0}
+.task.done .box svg{opacity:1}
+.task b{font-size:12px;font-weight:600;display:block}
+.task small{font-size:10px;color:#7C8F86}
+.task .st{margin-left:auto;font-size:9.5px;color:#7C8F86;font-weight:700}
+.near{display:flex;gap:11px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;align-items:center;cursor:pointer}
+.near .dot{width:8px;height:8px;border-radius:50%;background:#22C98B;box-shadow:0 0 0 4px rgba(34,201,139,.18);flex:0 0 auto}
+.partner{display:flex;align-items:center;gap:10px;margin:12px 18px 0;padding:10px 12px;border:1px dashed #C3DED2;border-radius:13px;background:#F7FCF9}
+.partner .plogo{width:26px;height:26px;border-radius:8px;background:#0B6E4F;color:#fff;display:grid;place-items:center;font-size:9px;font-weight:800;letter-spacing:-.02em}
+.audio-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #B9DDCB;background:#fff;color:#0B6E4F;border-radius:999px;padding:5px 9px;font-size:9.5px;font-weight:800;cursor:pointer}
+.audio-btn.playing{background:#0B6E4F;color:#fff;border-color:#0B6E4F}
+
+/* ---------------- assessment ---------------- */
+.stepbar{display:flex;align-items:center;gap:8px;padding:0 18px 4px}
+.stepbar .dots{display:flex;gap:5px}
+.stepbar .dots i{width:22px;height:4px;border-radius:99px;background:#DCE7E1}
+.stepbar .dots i.on{background:#0B6E4F}
+.stepbar .dots i.now{background:#22C98B}
+.stepbar small{font-size:10px;color:#7C8F86;margin-left:auto;font-weight:700}
+.bigq{font-size:18px;line-height:1.3;margin:10px 0 0;letter-spacing:-.02em}
+.optgrid{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;cursor:pointer;font-size:12.5px}
+.opt .radio{width:18px;height:18px;border-radius:50%;border:1.6px solid #C6D8CF;flex:0 0 auto;display:grid;place-items:center}
+.opt .radio i{width:8px;height:8px;border-radius:50%;background:var(--green);opacity:0;transition:.15s}
+.opt.on{border-color:#8FD2B6;background:#F1FBF6}
+.opt.on .radio{border-color:var(--green)}
+.opt.on .radio i{opacity:1}
+.opt .txt small{display:block;font-size:10px;color:#7C8F86;margin-top:2px}
+.sliderbox{margin-top:16px;text-align:center}
+.sliderbox .val{font-size:38px;font-weight:800;letter-spacing:-.04em;color:#0B6E4F;line-height:1}
+.sliderbox .val small{font-size:12px;color:#7C8F86;font-weight:600;letter-spacing:0}
+.scale{display:flex;justify-content:space-between;font-size:9.5px;color:#8A9A93;margin-top:6px;font-weight:600}
+.note{display:flex;gap:9px;padding:11px 12px;border-radius:12px;background:#FFF8E9;border:1px solid #F2DFB4;font-size:11px;line-height:1.55;color:#7A5A12}
+.note.blue{background:#EFF7FB;border-color:#C9E2EF;color:#245A72}
+.note.green{background:#F1FBF6;border-color:#C6E8D7;color:#0B6E4F}
+.note svg{flex:0 0 auto;margin-top:1px}
+.actionbar{position:sticky;bottom:0;padding:10px 18px 14px;background:linear-gradient(180deg,rgba(245,250,247,0),#F5FAF7 40%)}
+
+/* ---------------- report ---------------- */
+.report-hero{background:linear-gradient(165deg,#0E7E5B,#0A5741);color:#fff;padding:14px 18px 20px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.report-hero .rmark{position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(143,240,196,.35),transparent 62%)}
+.bigring{position:relative;width:168px;height:168px;margin:6px auto 0}
+.bigring canvas{width:100%;height:100%;display:block}
+.bigring .core{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.bigring .core b{display:block;font-size:44px;letter-spacing:-.05em;line-height:1}
+.bigring .core i{display:block;font-style:normal;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#A9E3C9;margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);font-size:11px;font-weight:800}
+.find{display:flex;gap:11px;padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.find .n{width:22px;height:22px;border-radius:50%;background:#E8F6EF;color:#0B6E4F;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:0 0 auto}
+.find b{font-size:12.5px;display:block;margin-bottom:2px}
+.find p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
+
+/* ---------------- red flag ---------------- */
+.redflag{background:#B63232;color:#fff;padding:0}
+.redflag .wrap{padding:16px 22px 30px;min-height:100%}
+.redflag .ic{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;margin-top:26px}
+.redflag h2{font-size:24px;margin:16px 0 0;letter-spacing:-.02em;line-height:1.2}
+.redflag p{font-size:12.5px;line-height:1.65;color:#FFE2E2;margin:10px 0 0}
+.redcard{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:13px;margin-top:14px;font-size:12px;line-height:1.6}
+.redflag .btn{background:#fff;color:#B63232}
+.redflag .btn.line{background:transparent;color:#fff;border:1.4px solid rgba(255,255,255,.45)}
+
+/* ---------------- plan ---------------- */
+.planhead{margin:0 18px;padding:14px;border-radius:16px;background:linear-gradient(140deg,#EEF9F3,#FFFFFF);border:1px solid #D6EDE1}
+.planhead .ring{position:relative;width:56px;height:56px;flex:0 0 auto}
+.planhead .ring canvas{width:100%;height:100%;display:block}
+.planhead .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;gap:11px;align-items:flex-start}
+.pcard .ic{width:34px;height:34px;border-radius:10px;background:#E8F6EF;display:grid;place-items:center;flex:0 0 auto}
+.pcard b{font-size:12.5px}
+.pcard p{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+.pcard .meta{display:flex;gap:6px;margin-top:8px}
+.mini{font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:#F1F6F3;color:#5D6E67}
+.mini.done{background:#E3F6EC;color:#0B6E4F}
+
+/* ---------------- map ---------------- */
+.mapwrap{position:relative;height:352px;margin:0;background:#E9F2EC;overflow:hidden}
+.mapwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.marker{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;z-index:5}
+.marker .pin{width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#0B6E4F;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25);display:grid;place-items:center}
+.marker .pin span{transform:rotate(45deg);font-size:9px;font-weight:800;color:#fff}
+.marker[data-kind="park"] .pin{background:#2C8DB8}
+.marker[data-kind="gym"] .pin{background:#8A5AC2}
+.marker.on .pin{background:#F5A524;transform:rotate(-45deg) scale(1.14)}
+.maptop{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:7px;z-index:6;overflow-x:auto;scrollbar-width:none}
+.maptop::-webkit-scrollbar{display:none}
+.maptop button{flex:0 0 auto;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;padding:7px 11px;font-size:10.5px;font-weight:700;color:#324741;cursor:pointer}
+.maptop button.on{background:#0B6E4F;color:#fff;border-color:#0B6E4F}
+.maplocate{position:absolute;right:12px;bottom:12px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.sheet{background:#fff;border-radius:20px 20px 0 0;margin-top:-18px;position:relative;z-index:7;padding:14px 16px 20px;box-shadow:0 -12px 30px -18px rgba(0,0,0,.28)}
+.grab{width:36px;height:4px;border-radius:99px;background:#DCE7E1;margin:0 auto 11px}
+
+/* ---------------- hub ---------------- */
+.mod{display:flex;gap:11px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:15px;cursor:pointer}
+.mod .thumb{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+.mod b{font-size:12.5px;display:block}
+.mod small{font-size:10.5px;color:#7C8F86;display:block;margin-top:2px}
+.mod .bar{height:4px;border-radius:99px;background:#E9F1ED;margin-top:7px;overflow:hidden;width:100px}
+.mod .bar i{display:block;height:100%;background:#22C98B}
+.reader{font-size:13.5px;line-height:1.75;color:#22332C}
+.reader h4{font-size:14px;margin:18px 0 6px;color:#0E1B16}
+.reader p{margin:0 0 12px}
+.reader li{margin-bottom:6px}
+.readbar{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;background:#F1FBF6;border:1px solid #C6E8D7;font-size:11px;color:#0B6E4F;font-weight:700}
+.wave{display:flex;align-items:flex-end;gap:2px;height:14px}
+.wave i{width:2.5px;background:#0B6E4F;border-radius:2px;height:5px}
+.wave.on i{animation:w .9s ease-in-out infinite}
+.wave.on i:nth-child(2){animation-delay:.1s}
+.wave.on i:nth-child(3){animation-delay:.2s}
+.wave.on i:nth-child(4){animation-delay:.3s}
+.wave.on i:nth-child(5){animation-delay:.15s}
+@keyframes w{0%,100%{height:4px}50%{height:14px}}
+
+/* ---------------- settings ---------------- */
+.srow{display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fff;border-bottom:1px solid #EDF3F0;cursor:pointer}
+.srow:first-child{border-radius:15px 15px 0 0}
+.srow:last-child{border-radius:0 0 15px 15px;border-bottom:0}
+.srow .ic{width:30px;height:30px;border-radius:9px;background:#EEF6F2;display:grid;place-items:center;flex:0 0 auto}
+.srow b{font-size:12.5px;display:block}
+.srow small{font-size:10.5px;color:#7C8F86}
+.srow .right{margin-left:auto;color:#8A9A93;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600}
+.sw{width:42px;height:25px;border-radius:99px;background:#D8E5DF;position:relative;transition:.2s;flex:0 0 auto;border:0;cursor:pointer}
+.sw i{position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:#0B6E4F}
+.sw.on i{left:20px}
+.seg{display:flex;background:#EEF4F1;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:700;color:#5D6E67;cursor:pointer}
+.seg button.on{background:#fff;color:#0B6E4F;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* ---------------- misc ---------------- */
+.toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,20px);background:#0E1B16;color:#fff;font-size:11.5px;font-weight:600;padding:10px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:300px;text-align:center;line-height:1.4}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sheetnote{position:absolute;left:0;right:0;bottom:0;background:#0E1B16;color:#C9E9D9;font-size:9.5px;padding:5px 12px;text-align:center;letter-spacing:.02em;z-index:50;display:none}
+body.shot .sheetnote{display:block}
+.ic svg{width:16px;height:16px;display:block}
+.hc{filter:contrast(1.12) saturate(1.1)}
+body.bigtext{--fs:1.1}
+body.bigtext .sub,body.bigtext .pcard p,body.bigtext .find p{font-size:13px}
+body.hc{background:#000}
+body.hc .phone{background:#0B0B0B;color:#FFF;border-color:#000}
+body.hc .card,body.hc .tile,body.hc .task,body.hc .near,body.hc .opt,body.hc .mod,body.hc .srow,body.hc .find,body.hc .pcard{background:#111;border-color:#3A3A3A;color:#fff}
+body.hc .sub,body.hc .tiny,body.hc .srow small{color:#B9C6C0}
+body.hc .btn.ghost{background:#111;color:#7BE3B4;border-color:#2E6B52}
+body.reduce *{animation:none!important;transition:none!important}
+
+/* heuristic coverage panel */
+.dock-scroll em{font-style:normal;font-size:8px;color:#5f8b79;letter-spacing:.02em;white-space:nowrap;font-weight:700}
+.heurbtn{all:unset;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid rgba(25,179,123,.45);background:rgba(25,179,123,.13);color:#bff0d8;font-size:11.5px;font-weight:700;cursor:pointer}
+.heurbtn:hover{background:rgba(25,179,123,.22);color:#fff}
+.heurbtn span{font-size:10px;color:#8fd8b8}
+.heurpanel{position:fixed;inset:0;background:rgba(6,16,12,.74);backdrop-filter:blur(6px);z-index:200;display:none;padding:34px 24px;overflow:auto}
+.heurpanel.open{display:block}
+.hp-card{max-width:880px;margin:0 auto;background:#fff;border-radius:18px;padding:24px 26px;color:#0E1B16;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.hp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #E3EDE8;padding-bottom:13px;margin-bottom:6px}
+.hp-head h3{margin:4px 0 0;font-size:19px;letter-spacing:-.02em}
+.hp-head p{margin:6px 0 0;font-size:11.5px;color:#5D6E67;line-height:1.5}
+.hp-close{all:unset;width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid #DCE7E1;display:grid;place-items:center;font-size:17px;cursor:pointer;color:#324741}
+.hp-close:hover{background:#F1F6F3}
+.hp-row{display:grid;grid-template-columns:160px 1fr;gap:14px;padding:11px 0;border-bottom:1px dashed #E9F1ED}
+.hp-row:last-child{border-bottom:0}
+.hp-row b{font-size:12.5px;color:#0B6E4F;display:block}
+.hp-row small{font-size:10px;color:#7C8F86;display:block;margin-top:3px;line-height:1.45}
+.hp-row p{margin:0;font-size:11.5px;line-height:1.6;color:#3B5049}
+.hp-row .scr{display:block;margin-top:5px;font-size:10.5px;font-weight:700;color:#2C6E8F}
+.hp-foot{font-size:10.5px;color:#7C8F86;margin-top:12px;line-height:1.5}
+
+/* ---------------- scan / recipes ---------------- */
+.viewfinder{position:relative;height:288px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#12241E,#08120E)}
+.vf-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:30px 30px}
+.vf-frame{position:absolute;inset:42px;border:2px dashed rgba(143,240,196,.5);border-radius:14px}
+.vf-hint{position:absolute;left:14px;right:14px;bottom:20px;text-align:center;color:#C9E9D9;font-size:11px;line-height:1.4}
+.vf-scan{position:absolute;left:42px;right:42px;height:2px;background:linear-gradient(90deg,transparent,#8FF0C4,transparent);top:42px;animation:scanmove 2.8s ease-in-out infinite}
+@keyframes scanmove{0%{top:44px;opacity:.2}25%{opacity:1}50%{top:calc(100% - 46px);opacity:1}75%{opacity:.6}100%{top:44px;opacity:.2}}
+.vf-badge{position:absolute;left:12px;top:12px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#9FE4C6;border:1px solid rgba(255,255,255,.22);padding:4px 8px;border-radius:999px}
+body.reduce .vf-scan{display:none}
+.recipe{display:flex;gap:11px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.rthumb{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto}
+.recipe b{display:block}
+.recipe p{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+.recipe .why{margin:8px 0 0;padding:7px 9px;border-radius:9px;background:#F4FAF7;color:#3B5049;font-size:10.5px;line-height:1.45;border-left:3px solid #8FD2B6}
+
+/* ---------------- exercise ---------------- */
+.exring{position:relative;width:176px;height:176px;margin:8px auto 0}
+.exring canvas{width:100%;height:100%;display:block}
+.excore{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.excore b{display:block;font-size:29px;letter-spacing:-.03em;line-height:1}
+.excore span{display:block;margin-top:5px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7C8F86}
+.pcard.adv{cursor:pointer}
+.pcard.adv:hover{border-color:#AEDDC7;background:#FBFEFC}
+.pcard .chev{width:14px;height:14px;flex:0 0 auto;align-self:center}
+
+/* ---------------- calm session ---------------- */
+.screen.calm{background:#07231A;padding-bottom:0}
+.calmwrap{position:absolute;inset:0;top:-2px;overflow:hidden}
+.calmwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.calmtop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;z-index:5;color:#DFF6EA;font-size:12px;font-weight:700}
+.calmtop .audio-btn{margin:0}
+.calmcore{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;z-index:4;color:#EAFBF2;pointer-events:none;padding-bottom:40px}
+.calmphase{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9FE4C6}
+.calmcount{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.calmsub{font-size:11px;color:#8FBFA9;margin-top:12px;max-width:210px;line-height:1.55}
+.calmfoot{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 22px;z-index:5}
+
+/* shot mode for PNG export: phone pinned to 0,0 at exact CSS size */
+body.shot{background:#fff;overflow:hidden}
+body.shot .dock,body.shot .dock-foot{display:none}
+body.shot .shell{display:block;min-height:0}
+body.shot .stage{padding:0;display:block;margin:0}
+body.shot .phone{position:absolute;top:0;left:0;width:390px;height:844px;border:0;border-radius:0;box-shadow:none;margin:0}
+body.shot .island{display:none}
+body.shot .sheetnote{display:none}
+body.shot .screen{padding-bottom:0}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.dock{display:none}.stage{padding:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="dock">
+    <div class="brand">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>
+      </div>
+      <div>
+        <h1>Stay-Healthy</h1>
+        <p>Alpha prototype · Group 24</p>
+      </div>
+    </div>
+    <p class="dock-note"><b>24 screens.</b> Click any screen to jump. The prototype is one self-contained file — no install, no network.</p>
+    <button class="heurbtn" id="heurBtn">Nielsen's 10 principles <span>open</span></button>
+    <div class="dock-scroll" id="docklist" role="navigation" aria-label="Prototype screens"></div>
+    <div class="dock-foot">ITS63504 HCI · Assignment 2<br>Fan Linxiang · Yang ShuRui · Yang ShuHao · Joanna Jeba Rani</div>
+  </aside>
+
+  <main class="stage">
+    <div class="phone" id="phone" data-tab="off">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+
+      <div class="screens" id="screens">
+
+        <!-- 01 · splash -->
+        <section class="screen splash active" data-strip="#0B6E4F" data-id="splash" data-heur="P2 P6" data-name="Onboarding & language" data-tab="off">
+          <div class="wrap">
+            <div class="mark">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/><path d="M9 11.5l2 2 4-4"/></svg>
+            </div>
+            <h1>Your healthier<br>day starts <em>here.</em></h1>
+            <p class="lead">A free health check, a daily plan and the nearest clinic — in one place. No download, no account, no ads.</p>
+            <div class="langgrid" id="langgrid">
+              <button data-lang="en" class="on">English <span style="font-size:10px;opacity:.7">EN</span></button>
+              <button data-lang="ms">Bahasa Malaysia <span style="font-size:10px;opacity:.7">BM</span></button>
+              <button data-lang="zh">中文 <span style="font-size:10px;opacity:.7">ZH</span></button>
+              <button data-lang="ta">தமிழ் <span style="font-size:10px;opacity:.7">TA</span></button>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn" data-go="home">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Start health check
+            </button>
+            <button class="btn line" style="margin-top:9px" data-go="profile">I already have results</button>
+            <p class="foot">Works offline after the first visit · Data stays on your device until you save it</p>
+          </div>
+        </section>
+
+        <!-- 02 · home -->
+        <section class="screen" data-id="home" data-heur="P1 P8" data-name="Home dashboard" data-tab="on" data-tabsel="home">
+          <div class="greet">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <div class="hi">Good morning, <b>Aina</b></div>
+                <h2 style="margin-top:2px">How are you today?</h2>
+              </div>
+              <button class="back" data-go="settings" aria-label="Settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 4.6h.1A1.6 1.6 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero">
+            <div class="blob"></div>
+            <div class="tag">Health snapshot · 5 Nov</div>
+            <h3>Your score is in the good range</h3>
+            <div class="ringwrap"><canvas id="heroRing" width="208" height="208"></canvas></div>
+            <div class="score"><b id="heroScore">78</b><i>of 100</i></div>
+            <div class="cta">
+              <button class="p" data-go="assess">Retake check</button>
+              <button class="s" data-go="report">See report</button>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Today's focus</h3><a>3 of 5 done</a></div>
+          <div class="pad stack">
+            <div class="task done" data-task>
+              <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><b>Drink 2 more glasses of water</b><small>1.4 L of 2 L today</small></div>
+              <div class="st">Done</div>
+            </div>
+            <div class="task" data-task>
+              <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><b>10-minute walk after lunch</b><small>Suggested by your action plan</small></div>
+              <div class="st">2 pm</div>
+            </div>
+            <div class="task" data-task>
+              <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div><b>Wind down by 11 pm</b><small>Sleep goal · 7 h</small></div>
+              <div class="st">10:30 pm</div>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Quick tools</h3></div>
+          <div class="tiles">
+            <div class="tile" data-go="assess">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+              <b>Health check</b><small>12 questions · 3 min</small>
+            </div>
+            <div class="tile" data-go="plan">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+              <b>Action plan</b><small>Today · 3 tasks</small>
+            </div>
+            <div class="tile" data-go="map">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <b>Resource map</b><small>6 facilities near you</small>
+            </div>
+            <div class="tile" data-go="hub">
+              <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <b>Health library</b><small>4 modules · audio</small>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Nearby care</h3><a data-go="map">See map</a></div>
+          <div class="pad">
+            <div class="near" data-go="facility">
+              <div class="dot"></div>
+              <div style="flex:1">
+                <b style="font-size:12.5px">Klinik Kesihatan Subang Jaya</b>
+                <small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">1.2 km · Free · Open until 5:00 pm</small>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="partner">
+            <div class="plogo">KKM</div>
+            <div style="flex:1">
+              <b style="font-size:10.5px;display:block">In partnership with KKM Klang Valley</b>
+              <small style="font-size:9.5px;color:#7C8F86">Facility data verified 2 Nov 2026</small>
+            </div>
+            <button class="audio-btn" data-speak="This clinic is verified by the Ministry of Health. It is free, and it is open until five in the evening.">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Listen
+            </button>
+          </div>
+        </section>
+
+        <!-- 03 · assessment intro -->
+        <section class="screen" data-id="assess" data-heur="P5 P10" data-name="Health check · intro" data-tab="on" data-tabsel="assess">
+          <div class="hdr">
+            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Step 1 of 4</div><h2 class="t">Before we start</h2></div>
+          </div>
+          <div class="pad stack">
+            <div class="card" style="background:linear-gradient(140deg,#F2FBF6,#fff)">
+              <div class="row" style="gap:12px">
+                <div style="width:44px;height:44px;border-radius:13px;background:#E3F6EC;display:grid;place-items:center">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                </div>
+                <div>
+                  <b style="font-size:13px">12 short questions · about 3 minutes</b>
+                  <p class="tiny" style="margin-top:3px">Diet, sleep, stress, symptoms and one optional blood-pressure reading.</p>
+                </div>
+              </div>
+            </div>
+            <div class="note green">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div><b>No account needed.</b> Answers stay on this device. Nothing is uploaded until you choose to save your report.</div>
+            </div>
+            <div class="note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div><b>This is not a diagnosis.</b> Stay-Healthy gives general guidance and red-flag warnings. It never prescribes medicine.</div>
+            </div>
+            <div class="card">
+              <div class="kv"><span>Questions answered</span><b>0 / 12</b></div>
+              <div class="kv"><span>Can be paused and resumed</span><b>Yes</b></div>
+              <div class="kv"><span>Estimated time</span><b>3 min</b></div>
+            </div>
+            <div class="actionbar" style="padding:6px 0 0">
+              <button class="btn" data-go="q1">Begin <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <button class="btn ghost" style="margin-top:8px" data-go="home">Not now</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 · q1 diet -->
+        <section class="screen" data-id="q1" data-heur="P5 P6 P9" data-name="Q1–3 · Diet & water" data-tab="on" data-tabsel="assess">
+          <div class="hdr">
+            <button class="back" data-go="assess" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div style="flex:1"><div class="eyebrow">Step 2 of 4 · Food</div></div>
+            <button class="btn ghost sm" data-go="home" style="padding:7px 10px">Save &amp; exit</button>
+          </div>
+          <div class="stepbar"><div class="dots"><i class="on"></i><i class="now"></i><i></i><i></i></div><small>4 / 12</small></div>
+          <div class="pad">
+            <h3 class="bigq">How would you describe what you ate yesterday?</h3>
+            <p class="sub">Pick the closest match — you can change it later.</p>
+            <div class="optgrid" data-group="diet">
+              <div class="opt on" data-val="balanced"><div class="radio"><i></i></div><div class="txt">Balanced<small>Rice, vegetables and protein at most meals</small></div></div>
+              <div class="opt" data-val="carb"><div class="radio"><i></i></div><div class="txt">Mostly rice or noodles<small>Little vegetables or fruit</small></div></div>
+              <div class="opt" data-val="fried"><div class="radio"><i></i></div><div class="txt">Mostly fried or packaged food<small>Fast food, snacks, sugary drinks</small></div></div>
+              <div class="opt" data-val="skip"><div class="radio"><i></i></div><div class="txt">I skipped meals<small>One meal or none</small></div></div>
+              <div class="opt" data-val="unsure"><div class="radio"><i></i></div><div class="txt">Not sure<small>Skip this question</small></div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <label>Glasses of plain water yesterday</label>
+              <div class="row" style="justify-content:space-between;margin-top:6px">
+                <span style="font-size:22px;font-weight:800;letter-spacing:-.03em" id="waterVal">5</span>
+                <div class="row" style="gap:8px">
+                  <button class="back" data-water="-1" aria-label="Less water">−</button>
+                  <button class="back" data-water="1" aria-label="More water">+</button>
+                </div>
+              </div>
+              <div class="scale"><span>0</span><span>8+</span></div>
+            </div>
+            <div class="actionbar">
+              <button class="btn" data-go="q2">Next question</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 · q2 stress -->
+        <section class="screen" data-id="q2" data-heur="P3 P5" data-name="Q4–6 · Stress & sleep" data-tab="on" data-tabsel="assess">
+          <div class="hdr">
+            <button class="back" data-go="q1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div style="flex:1"><div class="eyebrow">Step 3 of 4 · Mind &amp; rest</div></div>
+            <button class="btn ghost sm" data-go="home" style="padding:7px 10px">Save &amp; exit</button>
+          </div>
+          <div class="stepbar"><div class="dots"><i class="on"></i><i class="on"></i><i class="now"></i><i></i></div><small>7 / 12</small></div>
+          <div class="pad">
+            <h3 class="bigq">How stressed have you felt this week?</h3>
+            <p class="sub">Slide to the number that fits. There is no wrong answer.</p>
+            <div class="sliderbox">
+              <div class="val"><span id="stressVal">6</span><small> / 10</small></div>
+              <div style="font-size:11px;color:#5D6E67;font-weight:700;margin-top:6px" id="stressLabel">Fairly stressed</div>
+              <input type="range" id="stressRange" min="0" max="10" step="1" value="6" aria-label="Stress level">
+              <div class="scale"><span>Calm</span><span>Overwhelmed</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <label>Hours of sleep on a normal night</label>
+              <div class="row" style="justify-content:space-between;margin-top:4px">
+                <span style="font-size:22px;font-weight:800;letter-spacing:-.03em"><span id="sleepVal">6</span> h</span>
+                <div class="row" style="gap:8px">
+                  <button class="back" data-sleep="-1" aria-label="Less sleep">−</button>
+                  <button class="back" data-sleep="1" aria-label="More sleep">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="note blue">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <div>Sleep below 7 hours is linked to higher stress scores. We will suggest one small change, not a full routine.</div>
+            </div>
+            <div class="actionbar">
+              <button class="btn" data-go="q3">Next question</button>
+              <button class="btn ghost" style="margin-top:8px" data-go="q1">Back</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 · q3 symptoms -->
+        <section class="screen" data-id="q3" data-heur="P5 P9" data-name="Q7–9 · Symptoms (red flag)" data-tab="on" data-tabsel="assess">
+          <div class="hdr">
+            <button class="back" data-go="q2" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div style="flex:1"><div class="eyebrow">Step 3 of 4 · Body</div></div>
+            <button class="btn ghost sm" data-go="home" style="padding:7px 10px">Save &amp; exit</button>
+          </div>
+          <div class="stepbar"><div class="dots"><i class="on"></i><i class="on"></i><i class="now"></i><i></i></div><small>9 / 12</small></div>
+          <div class="pad">
+            <h3 class="bigq">Have you had any of these in the last 24 hours?</h3>
+            <p class="sub">Tick everything that applies. Tick nothing if none apply.</p>
+            <div class="stack" style="margin-top:14px">
+              <label class="check" data-sym="chest"><input type="checkbox" value="chest"><span>Chest pain or tightness</span></label>
+              <label class="check" data-sym="breath"><input type="checkbox" value="breath"><span>Severe breathlessness at rest</span></label>
+              <label class="check" data-sym="faint"><input type="checkbox" value="faint"><span>Fainting or near-fainting</span></label>
+              <label class="check" data-sym="cough"><input type="checkbox" value="cough"><span>Persistent cough for more than 3 weeks</span></label>
+              <label class="check" data-sym="tired"><input type="checkbox" value="tired"><span>Unusual tiredness</span></label>
+            </div>
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div>The first three answers open an emergency screen with the nearest hospital. The app will not score you first.</div>
+            </div>
+            <div class="actionbar">
+              <button class="btn" data-go="q4">Next question</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 · q4 vitals -->
+        <section class="screen" data-id="q4" data-heur="P5 P6" data-name="Q10–12 · Vitals" data-tab="on" data-tabsel="assess">
+          <div class="hdr">
+            <button class="back" data-go="q3" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div style="flex:1"><div class="eyebrow">Step 4 of 4 · Numbers</div></div>
+          </div>
+          <div class="stepbar"><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></div><small>12 / 12</small></div>
+          <div class="pad">
+            <h3 class="bigq">Two optional readings</h3>
+            <p class="sub">Skip anything you do not know. Missing data changes the wording, not the safety advice.</p>
+            <div class="field" style="margin-top:16px">
+              <label>Blood pressure (mmHg)</label>
+              <div class="row">
+                <input type="number" id="bpSys" value="128" inputmode="numeric" aria-label="Systolic">
+                <span style="color:#8A9A93;font-weight:700">/</span>
+                <input type="number" id="bpDia" value="82" inputmode="numeric" aria-label="Diastolic">
+              </div>
+              <p class="tiny" style="margin-top:6px">From a home monitor or your last clinic visit.</p>
+            </div>
+            <div class="field" style="margin-top:14px">
+              <label>Weight (kg)</label>
+              <input type="number" id="weight" value="64" inputmode="decimal">
+            </div>
+            <div class="note green" style="margin-top:14px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              <div><b>Nearly done.</b> Your report is generated on this device and can be saved as a one-page PDF for a doctor.</div>
+            </div>
+            <div class="actionbar">
+              <button class="btn" id="genReport">Generate my report</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 · report -->
+        <section class="screen" data-strip="#0E7E5B" data-id="report" data-heur="P1 P4 P6" data-name="Health report (score)" data-tab="off">
+          <div class="report-hero">
+            <div class="rmark"></div>
+            <div class="row" style="justify-content:space-between">
+              <button class="back" data-go="home" aria-label="Back" style="border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <span class="badge">Saved on device</span>
+            </div>
+            <div class="bigring">
+              <canvas id="bigRing" width="336" height="336"></canvas>
+              <div class="core"><div><b id="bigScore">78</b><i>out of 100</i></div></div>
+            </div>
+            <div style="text-align:center;margin-top:6px">
+              <span class="badge" id="scoreBadge">Good · keep going</span>
+            </div>
+            <p style="text-align:center;font-size:11px;color:#BFE6D3;margin:10px 24px 0;line-height:1.55">Based on 12 answers from 5 November 2026. Your answers are kept for 90 days unless you save them.</p>
+          </div>
+
+          <div class="pad" style="margin-top:14px">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px">
+              <h3 class="t3">What raised your score</h3>
+              <span class="tiny">3 findings</span>
+            </div>
+            <div class="stack">
+              <div class="find"><div class="n">1</div><div><b>Sleep is short at 6 hours</b><p>Sleeping under 7 hours adds about 6 points. A fixed wind-down time is the single easiest change.</p></div></div>
+              <div class="find"><div class="n">2</div><div><b>Stress sits at 6 of 10</b><p>Work or study stress was reported as a barrier. Three short breathing breaks beat one long session.</p></div></div>
+              <div class="find"><div class="n">3</div><div><b>Blood pressure 128/82</b><p>Within the normal range but on the higher side. Recheck in 2 weeks at the same time of day.</p></div></div>
+            </div>
+
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <div><b>This is not a diagnosis.</b> If a symptom worries you, book a clinic visit — the summary below can be handed to the doctor.</div>
+            </div>
+
+            <div class="stack" style="margin-top:14px">
+              <button class="btn" data-go="plan">See my 7-day plan</button>
+              <div class="row">
+                <button class="btn ghost" data-toast="A one-page PDF would be saved to your phone.">Save as PDF</button>
+                <button class="btn ghost" data-go="facility">Book a visit</button>
+              </div>
+              <button class="btn ghost" data-speak="Your score is 78 out of 100. The main finding is short sleep. Your blood pressure is within the normal range." data-speaklabel>Listen to this summary</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 · red flag -->
+        <section class="screen redflag" data-strip="#B63232" data-id="redflag" data-heur="P1 P5" data-name="Red-flag escalation" data-tab="off">
+          <div class="wrap">
+            <div class="ic">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            </div>
+            <h2>Please get urgent care now</h2>
+            <p>Chest pain and severe breathlessness cannot be scored by this app. Do not wait for a report.</p>
+            <div class="redcard">
+              <b style="display:block;font-size:12.5px">Call 999</b>
+              <span style="font-size:11.5px;color:#FFE2E2;line-height:1.6;display:block;margin-top:3px">Malaysian emergency services. Free from any phone.</span>
+            </div>
+            <div class="redcard">
+              <b style="display:block;font-size:12.5px">Nearest emergency department</b>
+              <span style="font-size:11.5px;color:#FFE2E2;line-height:1.6;display:block;margin-top:3px">Hospital Subang Jaya · 6.4 km · 11 min by car</span>
+            </div>
+            <div style="margin-top:18px">
+              <button class="btn" data-toast="Dialling 999 would start on a real phone.">Call 999</button>
+              <button class="btn line" style="margin-top:9px" data-go="nav">Get directions</button>
+              <button class="btn line" style="margin-top:9px;border-color:rgba(255,255,255,.28);color:#FFE2E2" data-go="q3">I am safe — go back</button>
+            </div>
+            <p style="font-size:10px;color:#F5C4C4;margin-top:18px;line-height:1.6">Your other answers are kept until you choose what to do next. Nothing is shared automatically.</p>
+          </div>
+        </section>
+
+        <!-- 10 · plan -->
+        <section class="screen" data-id="plan" data-heur="P1 P6" data-name="Action plan · 7 days" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <div><div class="eyebrow">Your plan · week of 5 Nov</div><h2 class="t">Three small changes</h2></div>
+            <button class="btn ghost sm" style="margin-left:auto;padding:7px 10px" data-go="settings">Edit</button>
+          </div>
+          <div class="planhead">
+            <div class="row" style="gap:12px">
+              <div class="ring"><canvas id="planRing" width="112" height="112"></canvas><b id="planPct">2/3</b></div>
+              <div style="flex:1">
+                <b style="font-size:12.5px">You are 2 of 3 through today</b>
+                <p class="tiny" style="margin-top:3px">Keep going — the plan resets at midnight, and nothing is lost if you miss a day.</p>
+                <div class="progress" style="margin-top:8px"><i id="planBar" style="width:66%"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pad stack" style="margin-top:12px">
+            <div class="pcard adv" data-go="recipes">
+              <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.3 2 7.7L12 16.8 5.5 21l2-7.7L2 9h7z"/></svg></div>
+              <div style="flex:1">
+                <div class="row" style="gap:6px"><b>Meals from what you already have</b><span class="pill green" style="font-size:8px;padding:2px 6px;letter-spacing:.08em">AI</span></div>
+                <p>Photograph the shelf, get three recipes that fit RM10, halal and low sodium.</p>
+                <div class="meta"><span class="mini">FR14</span><span class="mini">3 recipes</span><span class="mini done">2 of 7 done</span></div>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="pcard adv" data-go="exercise">
+              <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h7l-1 8 11-13h-7z"/></svg></div>
+              <div style="flex:1">
+                <div class="row" style="gap:6px"><b>Movement that adjusts to you</b><span class="pill green" style="font-size:8px;padding:2px 6px;letter-spacing:.08em">AI</span></div>
+                <p>Last week you did 5 of 7, so this week adds two minutes. Any pain and it steps back.</p>
+                <div class="meta"><span class="mini">FR15</span><span class="mini">12 min</span><span class="mini">Adjusted weekly</span></div>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="pcard adv" data-go="calm">
+              <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></div>
+              <div style="flex:1">
+                <div class="row" style="gap:6px"><b>Two minutes to settle</b><span class="pill green" style="font-size:8px;padding:2px 6px;letter-spacing:.08em">AI</span></div>
+                <p>Breathing, light and sound that follow your pace — no video to sit through.</p>
+                <div class="meta"><span class="mini">FR16</span><span class="mini">3 / 5 / 10 min</span><span class="mini">Sound on</span></div>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <button class="btn ghost" data-go="planDetail">Open today's tip</button>
+            <div class="card" style="background:#F7FCF9">
+              <h3 class="t3">Why only three?</h3>
+              <p class="sub">Plans with more than three daily actions are abandoned within a week in the pilot data. These three cover food, stress and movement — the three things the health check scored.</p>
+              <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">
+                <span class="mini">7-day review</span><span class="mini">Editable</span><span class="mini">No streaks</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11 · plan detail -->
+        <section class="screen" data-id="planDetail" data-heur="P3 P8" data-name="Action detail · one tip" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Nutrition · day 3</div><h2 class="t">Swap one snack</h2></div>
+          </div>
+          <div class="pad">
+            <div class="readbar" style="margin-bottom:12px">
+              <button class="audio-btn" style="margin:0;border:0;background:none;padding:0" data-speak="Replace one fried snack with fruit or a handful of peanuts. Same calories, more fibre, and you will not feel hungry an hour later.">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Listen
+              </button>
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+              <span style="margin-left:auto;font-weight:600;color:#5D6E67">0:22</span>
+            </div>
+            <div class="card">
+              <h3 class="t3">Why this one</h3>
+              <p class="sub">Fried snacks add oil without fibre, so hunger returns quickly. Swapping one a day is a change most people keep for a month.</p>
+              <div class="divider"></div>
+              <h3 class="t3">How to do it today</h3>
+              <ol class="reader" style="padding-left:18px;margin:8px 0 0;font-size:12.5px">
+                <li>Pick the snack you buy most often.</li>
+                <li>Buy fruit or peanuts before you get hungry.</li>
+                <li>Keep it where you can see it — desk or bag.</li>
+              </ol>
+            </div>
+            <div class="note green" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              <div>Tip from the KKM healthy-plate guide, written for a RM10 daily food budget.</div>
+            </div>
+            <button class="btn" id="markDone" style="margin-top:14px">Mark as done</button>
+            <button class="btn ghost" style="margin-top:8px" data-go="plan">Back to plan</button>
+          </div>
+        </section>
+
+        <!-- 12 · recipe scan -->
+        <section class="screen" data-id="scan" data-heur="P5 P6 P9" data-name="Recipe · scan shelf" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">FR14 · Scan-to-Cook</div><h2 class="t">What is in your kitchen?</h2></div>
+          </div>
+          <div class="pad">
+            <div class="viewfinder">
+              <div class="vf-grid"></div>
+              <div class="vf-frame"></div>
+              <div class="vf-hint">Point at a shelf, a fridge drawer or a plate</div>
+              <div class="vf-scan"></div>
+              <div class="vf-badge">Camera preview</div>
+            </div>
+            <div class="row" style="margin-top:12px;gap:8px">
+              <button class="btn" style="flex:1" data-go="scanResult">Capture</button>
+              <button class="btn ghost" style="flex:1" data-go="scanResult">Pick manually</button>
+            </div>
+            <div class="note blue">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div>The photo is read on the phone and discarded once you confirm the list. Nothing is uploaded.</div>
+            </div>
+            <div class="card" style="margin-top:12px">
+              <h3 class="t3">What it can read</h3>
+              <p class="sub">Packaged food labels, raw ingredients and a plated meal. It does not estimate portions of mixed dishes — you confirm every item before anything is used.</p>
+              <div class="row" style="gap:6px;margin-top:9px;flex-wrap:wrap">
+                <span class="mini">Labels</span><span class="mini">Raw ingredients</span><span class="mini">Plated meals</span>
+              </div>
+            </div>
+            <div class="near" style="margin-top:10px" data-go="recipes">
+              <div class="dot"></div>
+              <div style="flex:1"><b style="font-size:12px">Last scan · 2 days ago</b><small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">6 items · 3 recipes saved</small></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13 · recipe confirm -->
+        <section class="screen" data-id="scanResult" data-heur="P5 P6" data-name="Recipe · confirm items" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="scan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Step 2 of 3</div><h2 class="t">We found six items</h2></div>
+          </div>
+          <div class="pad">
+            <p class="sub">Tap anything we got wrong to remove it. You stay in charge of the list.</p>
+            <div class="row" style="flex-wrap:wrap;gap:7px;margin-top:14px" id="ingredients">
+              <button class="chip on">Eggs ×6</button>
+              <button class="chip on">Spinach</button>
+              <button class="chip on">Tomatoes</button>
+              <button class="chip on">Rice</button>
+              <button class="chip on">Sardines</button>
+              <button class="chip on">Cooking oil</button>
+              <button class="chip" style="border-style:dashed">+ Add item</button>
+            </div>
+            <div class="divider"></div>
+            <h3 class="t3">Who is this for?</h3>
+            <p class="tiny" style="margin-top:3px">We use these to filter the recipes. They come from your profile, not from the photo.</p>
+            <div class="row" style="flex-wrap:wrap;gap:7px;margin-top:10px">
+              <button class="chip on">Halal</button>
+              <button class="chip on">Low sodium</button>
+              <button class="chip on">RM 10 a day</button>
+              <button class="chip">Vegetarian</button>
+            </div>
+            <div class="note green" style="margin-top:14px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              <div>Two items were recognised with low confidence and are left out: <b>chilli</b> and <b>anchovies</b>.</div>
+            </div>
+            <div class="actionbar">
+              <button class="btn" data-go="recipes">Generate 3 recipes</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14 · recipes -->
+        <section class="screen" data-id="recipes" data-heur="P4 P6 P8" data-name="Recipe · generated meals" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="scanResult" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">FR14 · generated from 6 items</div><h2 class="t">Three meals for today</h2></div>
+          </div>
+          <div class="pad">
+            <p class="sub">Built from what you already have, within RM 10, halal and low sodium. Every recipe says why it was chosen.</p>
+            <div class="stack" style="margin-top:12px">
+              <div class="recipe">
+                <div class="rthumb" style="background:linear-gradient(140deg,#22C98B,#0B6E4F)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M8 6c0-1 1-2 1-2"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b style="font-size:12.5px">Egg and spinach rice bowl</b>
+                  <p>Uses your eggs and spinach. 410 kcal, 6 g fibre.</p>
+                  <div class="meta"><span class="mini">12 min</span><span class="mini">RM 3.10</span><span class="mini done">Low sodium</span></div>
+                  <p class="why">Chosen because your last reading was 128/82 — no added salt, and the spinach adds potassium.</p>
+                </div>
+              </div>
+              <div class="recipe">
+                <div class="rthumb" style="background:linear-gradient(140deg,#F5A524,#C77A05)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b style="font-size:12.5px">Sardine tomato stew</b>
+                  <p>One pan, uses the sardines and tomatoes. 380 kcal.</p>
+                  <div class="meta"><span class="mini">15 min</span><span class="mini">RM 4.20</span><span class="mini">Batch cook</span></div>
+                  <p class="why">Sardines are the cheapest protein in the list, so it keeps the day under budget.</p>
+                </div>
+              </div>
+              <div class="recipe">
+                <div class="rthumb" style="background:linear-gradient(140deg,#8A5AC2,#5B3A82)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 20h8"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b style="font-size:12.5px">Tomato egg drop soup</b>
+                  <p>Light dinner for a late shift. 240 kcal.</p>
+                  <div class="meta"><span class="mini">8 min</span><span class="mini">RM 2.40</span><span class="mini">Low effort</span></div>
+                  <p class="why">You said evenings are when you skip meals, so this is the shortest one.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:12px">
+              <div class="row" style="justify-content:space-between"><b style="font-size:12.5px">Shopping list</b><span class="pill green">RM 4.20</span></div>
+              <div class="kv" style="margin-top:6px"><span>Anchovies, small tin</span><b>RM 2.10</b></div>
+              <div class="kv"><span>Spring onion</span><b>RM 1.10</b></div>
+              <div class="kv"><span>Lime</span><b>RM 1.00</b></div>
+            </div>
+            <div class="stack" style="margin-top:12px">
+              <button class="btn" data-go="plan" data-toast="Three meals added to today's plan.">Add meals to my plan</button>
+              <button class="btn ghost" data-go="scan">Scan something else</button>
+            </div>
+            <p class="tiny" style="margin-top:10px">Recipes are generated from the Ministry of Health healthy-plate guide. They are suggestions, not a prescribed diet.</p>
+          </div>
+        </section>
+
+        <!-- 15 · adaptive exercise -->
+        <section class="screen" data-id="exercise" data-heur="P1 P6" data-name="Exercise · adaptive plan" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">FR15 · adjusted this week</div><h2 class="t">Movement that fits your week</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:linear-gradient(140deg,#EEF9F3,#fff)">
+              <div class="row" style="justify-content:space-between">
+                <div><b style="font-size:22px;letter-spacing:-.03em">3 × 12 min</b><div class="tiny">brisk walk · moderate pace</div></div>
+                <span class="pill amber">+2 min</span>
+              </div>
+              <div class="progress" style="margin-top:10px"><i style="width:71%"></i></div>
+              <p class="tiny" style="margin-top:6px">5 of 7 sessions done last week · 71% of the weekly target</p>
+            </div>
+
+            <div class="card" style="margin-top:10px">
+              <h3 class="t3">Why it changed</h3>
+              <p class="sub">You completed five sessions, rested two days, and your blood pressure stayed at 128/82. The model added two minutes rather than a harder pace, because intensity is the part that carries risk.</p>
+              <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+                <span class="mini">5 of 7 done</span><span class="mini">BP 128/82</span><span class="mini">No pain reported</span>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:10px">
+              <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 class="t3">This week</h3><span class="tiny">target 36 min</span></div>
+              <svg viewBox="0 0 300 96" style="width:100%;height:96px" role="img" aria-label="Weekly minutes">
+                <line x1="0" y1="76" x2="300" y2="76" stroke="#DCE7E1"/>
+                <rect x="14" y="46" width="26" height="30" rx="5" fill="#BFE6D3"/>
+                <rect x="54" y="34" width="26" height="42" rx="5" fill="#8FD2B6"/>
+                <rect x="94" y="58" width="26" height="18" rx="5" fill="#D6EFE3"/>
+                <rect x="134" y="28" width="26" height="48" rx="5" fill="#8FD2B6"/>
+                <rect x="174" y="52" width="26" height="24" rx="5" fill="#BFE6D3"/>
+                <rect x="214" y="40" width="26" height="36" rx="5" fill="#8FD2B6"/>
+                <rect x="254" y="60" width="26" height="16" rx="5" fill="#E8F6EF" stroke="#BFE6D3" stroke-dasharray="3 3"/>
+                <text x="27" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Mon</text>
+                <text x="67" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Tue</text>
+                <text x="107" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Wed</text>
+                <text x="147" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Thu</text>
+                <text x="187" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Fri</text>
+                <text x="227" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Sat</text>
+                <text x="267" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Sun</text>
+              </svg>
+              <p class="tiny" style="margin-top:4px">Sunday is left open. The plan never fills all seven days.</p>
+            </div>
+
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div>Report chest pain, dizziness or breathlessness and the plan stops and asks you to call 999. It never pushes through a warning sign.</div>
+            </div>
+
+            <div class="stack" style="margin-top:12px">
+              <button class="btn" data-go="exerciseSession">Start today's session</button>
+              <button class="btn ghost" data-toast="The plan would drop to 3 × 10 min next week.">This is too hard</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 16 · exercise session -->
+        <section class="screen" data-id="exerciseSession" data-heur="P1 P3" data-name="Exercise · session timer" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="exercise" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Session · brisk walk</div><h2 class="t">12 minutes</h2></div>
+          </div>
+          <div class="pad" style="text-align:center">
+            <div class="exring"><canvas id="exRing" width="360" height="360"></canvas>
+              <div class="excore"><b id="exTime">08:24</b><span>remaining</span></div>
+            </div>
+            <p class="sub" style="margin-top:6px">Moderate pace — you can talk, but you would not sing.</p>
+            <div class="card" style="margin-top:14px;text-align:left">
+              <div class="kv"><span>Pace cue</span><b>Every 4 min</b></div>
+              <div class="kv"><span>Sound</span><b>On · gentle click</b></div>
+              <div class="kv"><span>Stop if</span><b>Chest pain, dizziness</b></div>
+            </div>
+            <div class="row" style="margin-top:14px;gap:8px">
+              <button class="btn ghost" style="flex:1" data-toast="Session paused.">Pause</button>
+              <button class="btn" style="flex:1" data-go="plan" data-toast="Session saved. 12 of 36 minutes done.">Finish</button>
+            </div>
+            <p class="tiny" style="margin-top:10px">Walking outside? The screen stays on and the phone can stay in your pocket.</p>
+          </div>
+        </section>
+
+        <!-- 17 · calm entry -->
+        <section class="screen" data-id="calm" data-heur="P3 P8" data-name="Calm · audio-visual entry" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">FR16 · light and sound</div><h2 class="t">A quieter three minutes</h2></div>
+          </div>
+          <div class="pad">
+            <p class="sub">A slow breath, a soft light and a low tone. No video to watch, no streak to keep.</p>
+
+            <h3 class="t3" style="margin-top:16px">How do you feel right now?</h3>
+            <div class="row" style="gap:7px;margin-top:8px;flex-wrap:wrap">
+              <button class="chip on" data-mood="tense">Tense</button>
+              <button class="chip" data-mood="low">Low</button>
+              <button class="chip" data-mood="okay">Okay</button>
+            </div>
+
+            <h3 class="t3" style="margin-top:18px">For how long?</h3>
+            <div class="seg" id="calmDur" style="margin-top:8px;width:fit-content">
+              <button class="on" data-min="3">3 min</button>
+              <button data-min="5">5 min</button>
+              <button data-min="10">10 min</button>
+            </div>
+
+            <h3 class="t3" style="margin-top:18px">What should guide you?</h3>
+            <div class="stack" style="margin-top:8px">
+              <div class="opt on" data-mode="breath">
+                <div class="radio"><i></i></div>
+                <div class="txt">Breathing and light<small>A ring opens as you breathe in, closes as you breathe out</small></div>
+              </div>
+              <div class="opt" data-mode="sound">
+                <div class="radio"><i></i></div>
+                <div class="txt">Sound only<small>Low tone and a slow pulse, screen dimmed</small></div>
+              </div>
+            </div>
+
+            <div class="note" style="margin-top:14px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div>This is a self-regulation exercise, not treatment. If you feel unsafe or think about harming yourself, call 999 or Befrienders KL at 03-7627 2929.</div>
+            </div>
+
+            <button class="btn" style="margin-top:14px" data-go="calmSession">Begin</button>
+          </div>
+        </section>
+
+        <!-- 18 · calm session -->
+        <section class="screen calm" data-id="calmSession" data-strip="#07231A" data-heur="P1 P8" data-name="Calm · guided session" data-tab="off">
+          <div class="calmwrap">
+            <canvas id="calmGl" width="780" height="1690"></canvas>
+            <div class="calmtop">
+              <button class="back" data-go="calm" aria-label="End" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.30);color:#DFF6EA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <span id="calmTime">3:00</span>
+              <button class="audio-btn" id="calmSound" style="border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#DFF6EA">Sound on</button>
+            </div>
+            <div class="calmcore">
+              <div class="calmphase" id="calmPhase">Breathe in</div>
+              <div class="calmcount" id="calmCount">4</div>
+              <div class="calmsub">Follow the light. There is nothing to do.</div>
+            </div>
+            <div class="calmfoot">
+              <button class="btn" style="background:#DFF6EA;color:#07231A;box-shadow:none" data-go="calmDone">End session</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 19 · calm check-out -->
+        <section class="screen" data-id="calmDone" data-heur="P1 P9" data-name="Calm · check-out" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Session complete · 3 min</div><h2 class="t">How do you feel now?</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:linear-gradient(140deg,#EEF9F3,#fff)">
+              <div class="row" style="justify-content:space-between">
+                <div style="text-align:center;flex:1"><div class="tiny">Before</div><b style="font-size:20px">7/10</b><div class="tiny">tense</div></div>
+                <svg width="40" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <div style="text-align:center;flex:1"><div class="tiny">Now</div><b style="font-size:20px;color:#0B6E4F">4/10</b><div class="tiny">calmer</div></div>
+              </div>
+              <p class="tiny" style="margin-top:10px;text-align:center">Your own rating before and after — not a clinical measure.</p>
+            </div>
+
+            <div class="row" style="gap:7px;margin-top:14px;flex-wrap:wrap">
+              <button class="chip on">Calmer</button>
+              <button class="chip">About the same</button>
+              <button class="chip">Worse</button>
+            </div>
+
+            <div class="stack" style="margin-top:14px">
+              <button class="btn" data-go="plan" data-toast="Saved to your log. Your plan stays the same.">Save to my log</button>
+              <button class="btn ghost" data-go="calmSession">Go again</button>
+            </div>
+
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <div>If it is getting worse, or you have felt low for more than two weeks, talk to someone today. Befrienders KL 03-7627 2929 · Talian HEAL 15555.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 20 · vitals -->
+        <section class="screen" data-id="vitals" data-heur="P1 P6" data-name="Vitals log & trends" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Last 30 days</div><h2 class="t">Blood pressure trend</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card">
+              <div class="row" style="justify-content:space-between">
+                <div><b style="font-size:26px;letter-spacing:-.03em">128/82</b><span style="font-size:10px;color:#7C8F86;margin-left:6px">mmHg · today</span></div>
+                <span class="pill amber">Slightly high</span>
+              </div>
+              <svg viewBox="0 0 320 120" style="width:100%;height:120px;margin-top:10px" role="img" aria-label="Blood pressure trend chart">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#19B37B" stop-opacity=".28"/>
+                    <stop offset="1" stop-color="#19B37B" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="30" x2="320" y2="30" stroke="#DCE7E1" stroke-dasharray="3 4"/>
+                <line x1="0" y1="70" x2="320" y2="70" stroke="#DCE7E1" stroke-dasharray="3 4"/>
+                <path d="M0 78 C30 74 45 60 70 62 S110 46 140 50 S180 40 210 44 S260 34 320 36 L320 120 L0 120 Z" fill="url(#g1)"/>
+                <path d="M0 78 C30 74 45 60 70 62 S110 46 140 50 S180 40 210 44 S260 34 320 36" fill="none" stroke="#0B6E4F" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="320" cy="36" r="4" fill="#0B6E4F" stroke="#fff" stroke-width="2"/>
+              </svg>
+              <div class="scale" style="padding:0 2px"><span>6 Oct</span><span>21 Oct</span><span>5 Nov</span></div>
+              <div class="note" style="margin-top:10px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+                <div>Recheck in 3 days at the same time. If it stays above 140/90, the app will suggest a clinic visit.</div>
+              </div>
+            </div>
+
+            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Recent readings</h3><a data-toast="A new reading would be added here.">Add reading</a></div>
+            <div class="stack">
+              <div class="card"><div class="kv"><span><b>5 Nov · 08:10</b></span><b>128/82</b></div><div class="kv"><span>3 Nov · 08:05</span><b>131/84</b></div><div class="kv"><span>30 Oct · 07:55</span><b>126/80</b></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13 · map -->
+        <section class="screen" data-id="map" data-heur="P1 P6" data-name="Resource map (WebGL)" data-tab="on" data-tabsel="map">
+          <div class="hdr">
+            <div><div class="eyebrow">Klang Valley · 6 results</div><h2 class="t">Free care near you</h2></div>
+            <button class="btn ghost sm" style="margin-left:auto;padding:7px 10px" data-go="hub">Library</button>
+          </div>
+          <div class="mapwrap" id="mapwrap">
+            <canvas id="mapgl" width="780" height="704"></canvas>
+            <div class="maptop">
+              <button class="on" data-filter="all">All</button>
+              <button data-filter="clinic">Clinics</button>
+              <button data-filter="park">Parks</button>
+              <button data-filter="gym">Activity</button>
+              <button data-filter="free">Free only</button>
+            </div>
+            <button class="marker" style="left:34%;top:44%" data-fac="0" data-kind="clinic" aria-label="Klinik Kesihatan Subang Jaya"><span class="pin"><span>K</span></span></button>
+            <button class="marker" style="left:58%;top:30%" data-fac="1" data-kind="park" aria-label="Subang Community Sports Park"><span class="pin"><span>P</span></span></button>
+            <button class="marker" style="left:70%;top:58%" data-fac="2" data-kind="gym" aria-label="Arena Fitness"><span class="pin"><span>A</span></span></button>
+            <button class="marker" style="left:22%;top:66%" data-fac="3" data-kind="clinic" aria-label="Klinik Desa Puchong"><span class="pin"><span>D</span></span></button>
+            <button class="maplocate" data-toast="Centred on your location." aria-label="Centre on me">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            </button>
+          </div>
+
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="row" style="justify-content:space-between">
+              <div style="flex:1">
+                <b id="facName" style="font-size:14px">Klinik Kesihatan Subang Jaya</b>
+                <div class="tiny" style="margin-top:3px" id="facMeta">1.2 km · Free · Open until 5:00 pm · Malay, English, Tamil</div>
+              </div>
+              <span class="pill green" id="facTag">Verified</span>
+            </div>
+            <div class="row" style="margin-top:10px;gap:8px">
+              <button class="btn" style="flex:1" data-go="nav">Start navigation</button>
+              <button class="btn ghost" style="flex:1" data-go="facility">Details</button>
+            </div>
+            <p class="tiny" style="margin-top:9px">Data from KKM open data, last checked 2 Nov 2026. Marker positions are approximate.</p>
+          </div>
+
+          <div class="pad" style="margin-top:14px">
+            <div class="sechead" style="padding:4px 0 6px"><h3>All facilities</h3><a data-go="facility">Filters</a></div>
+            <div class="stack">
+              <div class="near" data-go="facility"><div class="dot"></div><div style="flex:1"><b style="font-size:12px">Klinik Kesihatan Subang Jaya</b><small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">1.2 km · Free · 8 am – 5 pm</small></div></div>
+              <div class="near" data-go="facility"><div class="dot" style="background:#2C8DB8;box-shadow:0 0 0 4px rgba(44,141,184,.16)"></div><div style="flex:1"><b style="font-size:12px">Subang Community Sports Park</b><small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">2.8 km · Free · Open 6 am – 10 pm</small></div></div>
+              <div class="near" data-go="facility"><div class="dot" style="background:#8A5AC2;box-shadow:0 0 0 4px rgba(138,90,194,.16)"></div><div style="flex:1"><b style="font-size:12px">Arena Fitness SS15</b><small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">4.1 km · RM 12 / visit · 7 am – 11 pm</small></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14 · facility -->
+        <section class="screen" data-id="facility" data-heur="P2 P6" data-name="Facility detail" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="map" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Facility record</div><h2 class="t" id="facTitle">Klinik Kesihatan Subang Jaya</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card">
+              <div class="row" style="justify-content:space-between">
+                <span class="pill green">Verified by KKM</span>
+                <span class="tiny">Updated 2 Nov 2026</span>
+              </div>
+              <div class="kv" style="margin-top:8px"><span>Distance</span><b>1.2 km · 14 min walk</b></div>
+              <div class="kv"><span>Cost</span><b>Free for citizens</b></div>
+              <div class="kv"><span>Opening hours</span><b>Mon–Fri 8:00–17:00</b></div>
+              <div class="kv"><span>Languages spoken</span><b>Malay, English, Tamil</b></div>
+              <div class="kv"><span>Services</span><b>General, maternal, dental</b></div>
+            </div>
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div>Phone lines are often busy before 9 am. Walking in before 8:30 avoids the longest queue.</div>
+            </div>
+            <div class="stack" style="margin-top:14px">
+              <button class="btn" data-go="nav">Directions · 14 min walk</button>
+              <button class="btn ghost" data-toast="Calling the clinic would start on a real phone.">Call clinic</button>
+              <button class="btn ghost" data-go="portal">Report wrong information</button>
+            </div>
+            <p class="tiny" style="margin-top:12px">This record is maintained by the clinic through the partner portal. Changes go live after admin review.</p>
+          </div>
+        </section>
+
+        <!-- 15 · navigation -->
+        <section class="screen" data-id="nav" data-heur="P1 P8" data-name="Turn-by-turn route" data-tab="off">
+          <div class="mapwrap" style="height:300px">
+            <canvas id="navgl" width="780" height="600"></canvas>
+            <div style="position:absolute;left:16px;right:16px;top:12px;background:#0B6E4F;color:#fff;border-radius:14px;padding:12px 14px;z-index:6;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)">
+              <div class="row" style="justify-content:space-between">
+                <div>
+                  <div style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9FE4C6;font-weight:800">Walking · 14 min</div>
+                  <div style="font-size:15px;font-weight:800;margin-top:3px">Turn right onto Jalan SS15/4</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:17px;font-weight:800">1.2</div>
+                  <div style="font-size:9px;color:#9FE4C6">km</div>
+                </div>
+              </div>
+            </div>
+            <button class="maplocate" style="bottom:14px" data-toast="Route recalculated." aria-label="Recalculate">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+            </button>
+          </div>
+          <div class="pad" style="margin-top:12px">
+            <div class="card">
+              <div class="kv"><span>1. Head south on Jalan SS15/4</span><b>350 m</b></div>
+              <div class="kv"><span>2. Turn left at the mosque</span><b>500 m</b></div>
+              <div class="kv"><span>3. Clinic is on your left, blue gate</span><b>350 m</b></div>
+            </div>
+            <div class="row" style="margin-top:12px;gap:8px">
+              <button class="btn" style="flex:1" data-toast="Voice guidance is on. Turn right in 40 metres.">Start voice guidance</button>
+              <button class="btn ghost" style="flex:1" data-go="facility">Clinic details</button>
+            </div>
+            <p class="tiny" style="margin-top:10px">Walking time assumes a normal pace. If you are in pain or short of breath, call 999 instead of walking.</p>
+            <div class="card" style="margin-top:10px;background:#F7FCF9">
+              <div class="kv"><span>Arrive around</span><b>10:04 am</b></div>
+              <div class="kv"><span>Clinic closes</span><b>5:00 pm today</b></div>
+              <div class="kv"><span>Queue at this hour</span><b>Usually under 20 min</b></div>
+            </div>
+            <button class="btn ghost" style="margin-top:10px" data-toast="Calling the clinic would start on a real phone.">Call the clinic</button>
+          </div>
+        </section>
+
+        <!-- 16 · hub -->
+        <section class="screen" data-id="hub" data-heur="P4 P6" data-name="Health literacy hub" data-tab="on" data-tabsel="hub">
+          <div class="hdr">
+            <div><div class="eyebrow">4 modules · audio on every page</div><h2 class="t">Health library</h2></div>
+            <button class="btn ghost sm" style="margin-left:auto;padding:7px 10px" data-go="settings">A‑A</button>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:linear-gradient(140deg,#EEF9F3,#FFF);display:flex;gap:11px;align-items:center">
+              <div style="width:38px;height:38px;border-radius:11px;background:#0B6E4F;display:grid;place-items:center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+              </div>
+              <div style="flex:1">
+                <b style="font-size:12px">Listen to any page</b>
+                <p class="tiny" style="margin-top:2px">Every module has a read-aloud button and plain-language captions.</p>
+              </div>
+            </div>
+
+            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Start where it matters</h3><span class="tiny">2 of 4 started</span></div>
+            <div class="stack">
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#22C98B,#0B6E4F)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.3 2 7.7L12 16.8 5.5 21l2-7.7L2 9h7z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Healthy eating on a budget</b>
+                  <small>3 min read · Bahasa, English</small>
+                  <div class="bar"><i style="width:66%"></i></div>
+                </div>
+                <span class="pill grey">2/3</span>
+              </div>
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#4FB3D9,#2C6E8F)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h7l-1 8 11-13h-7z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Exercise in 10-minute blocks</b>
+                  <small>4 min read · audio</small>
+                  <div class="bar"><i style="width:0%"></i></div>
+                </div>
+                <span class="pill grey">New</span>
+              </div>
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#8A5AC2,#5B3A82)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Sleep: what six hours costs</b>
+                  <small>5 min read · audio</small>
+                  <div class="bar"><i style="width:33%"></i></div>
+                </div>
+                <span class="pill grey">1/3</span>
+              </div>
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#F5A524,#C77A05)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Stress at work: 3 quick resets</b>
+                  <small>4 min read · audio</small>
+                  <div class="bar"><i style="width:0%"></i></div>
+                </div>
+                <span class="pill grey">New</span>
+              </div>
+            </div>
+            <div class="note blue" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/><circle cx="12" cy="12" r="10"/></svg>
+              <div>Modules are reviewed by KKM health educators and rewritten at a reading age of 12.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 17 · article -->
+        <section class="screen" data-id="article" data-heur="P3 P7 P8" data-name="Module reader (audio)" data-tab="on" data-tabsel="hub">
+          <div class="hdr">
+            <button class="back" data-go="hub" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div style="flex:1"><div class="eyebrow">Module 1 of 4 · 3 min</div></div>
+            <div class="seg" id="textSize"><button data-size="0.95">A</button><button class="on" data-size="1">A</button><button data-size="1.12">A</button></div>
+          </div>
+          <div class="pad">
+            <h2 class="t" style="font-size:22px">Healthy eating on a budget</h2>
+            <p class="sub">Rice, vegetables and protein — the KKM healthy plate, priced for a student.</p>
+
+            <div class="readbar" style="margin:12px 0">
+              <button class="audio-btn" style="margin:0;border:0;background:none;padding:0" data-speak="Half your plate vegetables, a quarter rice, a quarter protein. Frozen vegetables and eggs are cheap and just as good.">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play audio
+              </button>
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+              <span style="margin-left:auto;font-weight:600;color:#5D6E67">2:41 · EN</span>
+            </div>
+
+            <div class="reader" id="readerBody">
+              <h4>1. Start with the plate, not the calories</h4>
+              <p>Half the plate vegetables, a quarter rice, a quarter protein. This is the same guidance a clinic gives, without needing to weigh anything.</p>
+              <h4>2. Cheap does not mean fried</h4>
+              <p>Eggs, tofu, sardines and frozen vegetables cost less per serving than most packaged snacks. They also keep you full for longer, because they contain fibre and protein.</p>
+              <h4>3. Watch the drinks</h4>
+              <p>A sweetened drink with every meal adds up quietly. Water, or tea with less sugar, is the easiest swap and needs no planning.</p>
+              <h4>4. What to do tomorrow</h4>
+              <ul>
+                <li>Buy one bag of frozen vegetables for the week.</li>
+                <li>Keep eggs at home for a fast meal.</li>
+                <li>Choose water once a day instead of a sweet drink.</li>
+              </ul>
+            </div>
+
+            <div class="note green" style="margin-top:14px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              <div>Reading age 12 · reviewed by KKM health educators · updated 1 Oct 2026</div>
+            </div>
+            <div class="row" style="margin-top:12px;gap:8px">
+              <button class="btn" style="flex:1" data-toast="Module marked complete.">Mark complete</button>
+              <button class="btn ghost" style="flex:1" data-go="plan">Add to plan</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 18 · reminders -->
+        <section class="screen" data-id="reminders" data-heur="P3 P5" data-name="Reminders · WhatsApp/SMS" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">No app install needed</div><h2 class="t">Reminders</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="srow"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-9A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><b>WhatsApp messages</b><small>Main channel</small></div><button class="sw on" style="margin-left:auto" data-sw aria-label="WhatsApp reminders"><i></i></button></div>
+              <div class="srow"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>SMS fallback</b><small>If WhatsApp is not installed</small></div><span class="pill grey">On</span></div>
+              <div class="srow"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><div><b>Quiet hours</b><small>Nothing between these times</small></div><span class="right">10 pm – 7 am</span></div>
+            </div>
+
+            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Scheduled</h3><a data-toast="Reminder added for 8:00 pm.">Add</a></div>
+            <div class="stack">
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12.5px">Drink water</b><div class="tiny">Daily · 9:00 am, 1 pm, 4 pm</div></div><button class="sw on" data-sw aria-label="Water reminder"><i></i></button></div>
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12.5px">Post-lunch walk</b><div class="tiny">Mon–Fri · 1:30 pm</div></div><button class="sw on" data-sw aria-label="Walk reminder"><i></i></button></div>
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12.5px">Wind down</b><div class="tiny">Daily · 10:30 pm</div></div><button class="sw" data-sw aria-label="Sleep reminder"><i></i></button></div>
+            </div>
+            <button class="btn ghost" style="margin-top:12px" data-toast="Test message sent to WhatsApp.">Send a test message</button>
+            <p class="tiny" style="margin-top:10px">Messages never contain your score. They only remind you, so a shared phone does not leak health data.</p>
+          </div>
+        </section>
+
+        <!-- 19 · history -->
+        <section class="screen" data-id="history" data-heur="P3 P6" data-name="Saved reports & data" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="profile" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Stored on this device</div><h2 class="t">My reports</h2></div>
+          </div>
+          <div class="pad">
+            <div class="stack">
+              <div class="card row" style="gap:12px">
+                <div style="width:40px;height:40px;border-radius:12px;background:#E3F6EC;display:grid;place-items:center;flex:0 0 auto"><b style="color:#0B6E4F;font-size:13px">78</b></div>
+                <div style="flex:1"><b style="font-size:12.5px">Health report · 5 Nov 2026</b><div class="tiny" style="margin-top:2px">3 findings · saved as PDF</div></div>
+                <span class="pill green">Good</span>
+              </div>
+              <div class="card row" style="gap:12px">
+                <div style="width:40px;height:40px;border-radius:12px;background:#FEF3DE;display:grid;place-items:center;flex:0 0 auto"><b style="color:#9A6207;font-size:13px">71</b></div>
+                <div style="flex:1"><b style="font-size:12.5px">Health report · 22 Oct 2026</b><div class="tiny" style="margin-top:2px">4 findings · only on device</div></div>
+                <span class="pill amber">Fair</span>
+              </div>
+              <div class="card row" style="gap:12px">
+                <div style="width:40px;height:40px;border-radius:12px;background:#E3F6EC;display:grid;place-items:center;flex:0 0 auto"><b style="color:#0B6E4F;font-size:13px">74</b></div>
+                <div style="flex:1"><b style="font-size:12.5px">Health report · 8 Oct 2026</b><div class="tiny" style="margin-top:2px">3 findings · shared with clinic</div></div>
+                <span class="pill green">Good</span>
+              </div>
+            </div>
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              <div>Reports are deleted automatically after 90 days unless you export them.</div>
+            </div>
+            <button class="btn ghost" style="margin-top:12px" data-toast="Every saved report would be exported as a PDF.">Export all as PDF</button>
+          </div>
+        </section>
+
+        <!-- 20 · settings / accessibility -->
+        <section class="screen" data-id="settings" data-heur="P3 P7" data-name="Accessibility settings" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Settings</div><h2 class="t">Make it easier to read</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card">
+              <label style="font-size:11.5px;font-weight:700;color:#3B5049">Text size</label>
+              <input type="range" id="fsRange" min="1" max="1.25" step="0.05" value="1" aria-label="Text size">
+              <div class="scale"><span>A</span><span style="font-size:16px;font-weight:700">A</span></div>
+              <div class="divider"></div>
+              <div class="row" style="justify-content:space-between">
+                <div><b style="font-size:12.5px">High contrast</b><div class="tiny">Stronger borders and darker text</div></div>
+                <button class="sw" id="swContrast" aria-label="High contrast"><i></i></button>
+              </div>
+              <div class="divider"></div>
+              <div class="row" style="justify-content:space-between">
+                <div><b style="font-size:12.5px">Reduce motion</b><div class="tiny">Stops sliding and pulsing</div></div>
+                <button class="sw" id="swMotion" aria-label="Reduce motion"><i></i></button>
+              </div>
+              <div class="divider"></div>
+              <div class="row" style="justify-content:space-between">
+                <div><b style="font-size:12.5px">Read aloud by default</b><div class="tiny">Opens each page with audio</div></div>
+                <button class="sw" id="swSpeak" aria-label="Read aloud"><i></i></button>
+              </div>
+            </div>
+
+            <div class="card" style="padding:0;margin-top:12px;overflow:hidden">
+              <div class="srow" data-go="language"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div><b>Language</b><small>English · Bahasa · 中文 · தமிழ்</small></div><span class="right">EN ›</span></div>
+              <div class="srow" data-go="reminders"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><b>Reminders</b><small>WhatsApp and SMS</small></div><span class="right">3 ›</span></div>
+              <div class="srow" data-go="profile"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><b>Your data</b><small>Export, delete, audit log</small></div><span class="right">›</span></div>
+            </div>
+            <p class="tiny" style="margin-top:12px">Large text, high contrast and read-aloud follow WCAG 2.2 AA contrast and resize requirements. Nothing is hidden behind a gesture.</p>
+          </div>
+        </section>
+
+        <!-- 21 · language -->
+        <section class="screen" data-id="language" data-heur="P2 P3" data-name="Language selection" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="settings" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">NFR06 · localisation</div><h2 class="t">Choose a language</h2></div>
+          </div>
+          <div class="pad">
+            <p class="sub">Interface labels change immediately. Long-form articles are translated by health educators, not machine translation.</p>
+            <div class="stack" style="margin-top:14px" id="langList">
+              <div class="opt on" data-lang="en"><div class="radio"><i></i></div><div class="txt">English<small>Default · all content available</small></div><span class="pill green" style="margin-left:auto">Active</span></div>
+              <div class="opt" data-lang="ms"><div class="radio"><i></i></div><div class="txt">Bahasa Malaysia<small>All four modules available</small></div></div>
+              <div class="opt" data-lang="zh"><div class="radio"><i></i></div><div class="txt">中文<small>Interface only in this alpha</small></div></div>
+              <div class="opt" data-lang="ta"><div class="radio"><i></i></div><div class="txt">தமிழ்<small>Interface only in this alpha</small></div></div>
+            </div>
+            <div class="note blue" style="margin-top:14px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+              <div>A new language can be added in under 10 days without a new app release — the copy lives in a translation file.</div>
+            </div>
+            <button class="btn" style="margin-top:14px" data-go="home">Done</button>
+          </div>
+        </section>
+
+        <!-- 22 · profile -->
+        <section class="screen" data-id="profile" data-heur="P3 P10" data-name="Profile & data control" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Guest mode</div><h2 class="t">Your data, your call</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:linear-gradient(140deg,#F2FBF6,#fff)">
+              <div class="row" style="gap:12px">
+                <div style="width:44px;height:44px;border-radius:50%;background:#0B6E4F;color:#fff;display:grid;place-items:center;font-weight:800">A</div>
+                <div><b style="font-size:13px">Aina · guest</b><div class="tiny" style="margin-top:2px">No account · results stored on this device</div></div>
+              </div>
+              <button class="btn ghost" style="margin-top:12px" data-toast="A sign-in link would be sent to your phone.">Save my results across devices</button>
+            </div>
+
+            <div class="stack" style="margin-top:12px">
+              <div class="card" style="padding:0;overflow:hidden">
+                <div class="srow" data-go="history"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><b>My reports</b><small>3 saved · auto-delete after 90 days</small></div><span class="right">›</span></div>
+                <div class="srow" data-toast="A download would start here."><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></div><div><b>Export my data</b><small>One file, 24-hour link</small></div><span class="right">›</span></div>
+                <div class="srow" data-toast="Audit log: 4 views, 1 export in the last 30 days."><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Who viewed my data</b><small>Audit log · last 30 days</small></div><span class="right">›</span></div>
+                <div class="srow" data-toast="Deletion needs a second confirmation — kept for safety."><div class="ic" style="background:#FDECEC"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B23232" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div><div><b style="color:#B23232">Delete everything</b><small>Also removes saved reports</small></div><span class="right">›</span></div>
+              </div>
+            </div>
+
+            <div class="note green" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div>Readings are encrypted with AES‑256 at rest and TLS 1.3 in transit, under Malaysia's PDPA 2010.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 23 · partner portal -->
+        <section class="screen" data-id="portal" data-heur="P3 P7" data-name="Clinic partner portal (FR13)" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="facility" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Verified organisation</div><h2 class="t">Update clinic record</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:#FFF8E9;border-color:#F2DFB4">
+              <div class="row" style="justify-content:space-between">
+                <b style="font-size:12px;color:#7A5A12">Pending admin review</b>
+                <span class="pill amber">Draft</span>
+              </div>
+              <p class="tiny" style="margin-top:5px;color:#7A5A12">Changes appear in the app only after KKM district office approval.</p>
+            </div>
+            <div class="field" style="margin-top:14px"><label>Facility name</label><input type="text" value="Klinik Kesihatan Subang Jaya"></div>
+            <div class="row" style="gap:10px;margin-top:12px">
+              <div class="field" style="flex:1"><label>Opens</label><input type="text" value="08:00"></div>
+              <div class="field" style="flex:1"><label>Closes</label><input type="text" value="17:00"></div>
+            </div>
+            <div class="field" style="margin-top:12px"><label>Cost band</label>
+              <select><option>Free for citizens</option><option>RM 1 – 10</option><option>RM 11 – 30</option><option>Above RM 30</option></select>
+            </div>
+            <div class="field" style="margin-top:12px"><label>Services offered</label>
+              <select><option>General, maternal, dental</option><option>General only</option><option>General, maternal</option></select>
+            </div>
+            <div class="field" style="margin-top:12px"><label>Languages spoken</label>
+              <select><option>Malay, English, Tamil</option><option>Malay, English</option><option>Malay, English, Mandarin</option></select>
+            </div>
+            <div class="note blue" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+              <div>Every field has a "last verified" date. Unverified records are hidden from the map after 90 days.</div>
+            </div>
+            <div class="stack" style="margin-top:14px">
+              <button class="btn" data-toast="Submitted for district-office review.">Submit for approval</button>
+              <button class="btn ghost" data-go="facility">Discard changes</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 24 · about -->
+        <section class="screen" data-id="about" data-heur="P2 P8" data-name="About & impact" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Why this exists</div><h2 class="t">Health for everyone</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:linear-gradient(150deg,#0E7E5B,#0A5741);color:#fff;border:0">
+              <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#9FE4C6;font-weight:800">SDG 3 · Good health</div>
+              <h3 style="font-size:16px;margin:6px 0 0;line-height:1.35">Built for the people the clinic queue never reaches.</h3>
+              <p style="font-size:11.5px;line-height:1.6;color:#C9E9D9;margin:8px 0 0">Free, no install, 4 languages, works on a RM 500 phone with 4G.</p>
+            </div>
+            <div class="stack" style="margin-top:12px">
+              <div class="card"><div class="kv"><span>Pilot coverage</span><b>Klang Valley · 18+</b></div><div class="kv"><span>Partner</span><b>KKM district office</b></div><div class="kv"><span>Data sources</span><b>data.gov.my, KKM</b></div><div class="kv"><span>Cost to the user</span><b>Free</b></div></div>
+            </div>
+            <div class="card" style="margin-top:12px">
+              <h3 class="t3">What is inside this build</h3>
+              <p class="sub">A progressive web app with an offline cache, a WebGL facility layer, synthesised audio cues and browser speech for read-aloud. No tracker, no advertising, no third-party analytics.</p>
+              <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">
+                <span class="mini">WebGL / OpenGL ES 2.0</span><span class="mini">Web Audio API</span><span class="mini">Speech Synthesis</span><span class="mini">PWA offline</span>
+              </div>
+            </div>
+            <p class="tiny" style="margin-top:14px">ITS63504 HCI · Assignment 2 · Group 24<br>Alpha prototype, version 2.0 · November 2026</p>
+          </div>
+        </section>
+
+<!-- SCREENS_A -->
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+      <div class="sheetnote">Stay-Healthy · ITS63504 HCI Assignment 2 · Group 24 high-fidelity alpha prototype</div>
+    </div>
+  </main>
+  <div class="heurpanel" id="heurPanel">
+    <div class="hp-card">
+      <div class="hp-head">
+        <div>
+          <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+          <h3>How the ten principles appear in this prototype</h3>
+          <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+        </div>
+        <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+      </div>
+      <div id="heurBody"></div>
+      <p class="hp-foot">Open any screen from the list on the left to check the evidence directly. Screen numbers match the PNG renders and Appendix A.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  const $  = (s,r)=> (r||document).querySelector(s);
+  const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
+
+  const screensEl = $$('.screen');
+  const phone  = $('#phone');
+  const tabbar = $('#tabbar');
+  const dock   = $('#docklist');
+  const state  = {screen:'home', lang:'en', score:78, diet:'balanced', water:5, stress:6, sleep:6, speakDefault:false};
+  const params = new URLSearchParams(location.search);
+  const SHOT   = params.get('shot') === '1';
+  if (SHOT) document.body.classList.add('shot');
+
+  /* ---------- tabs ---------- */
+  const TABS = [
+    {id:'home',  label:'Home'},
+    {id:'assess',label:'Check'},
+    {id:'plan',  label:'Plan'},
+    {id:'map',   label:'Map'},
+    {id:'hub',   label:'Library'}
+  ];
+  const ICON = {
+    home:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+    assess:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    plan:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    map:'<path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    hub:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+  };
+  tabbar.innerHTML = TABS.map(function(t){
+    return '<button data-go="'+t.id+'" data-tabbtn="'+t.id+'" aria-label="'+t.label+'">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICON[t.id]+'</svg>'
+      + '<span data-tablabel>'+t.label+'</span></button>';
+  }).join('');
+
+  /* ---------- dock ---------- */
+  screensEl.forEach(function(s,i){
+    var b = document.createElement('button');
+    b.dataset.go = s.dataset.id;
+    var h = (s.dataset.heur || '').split(' ').filter(Boolean).slice(0,2).join(' ');
+    b.innerHTML = '<b>'+String(i+1).padStart(2,'0')+'</b><span>'+s.dataset.name+'</span>'
+                + (h ? '<em>'+h+'</em>' : '');
+    dock.appendChild(b);
+  });
+
+  /* ---------- audio ---------- */
+  var actx = null;
+  function ctx(){
+    if (!actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+    }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function tone(freq, dur, type, gain){
+    var c = ctx(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'triangle';
+    o.frequency.value = freq;
+    g.gain.value = 0;
+    o.connect(g); g.connect(c.destination);
+    var t = c.currentTime;
+    g.gain.linearRampToValueAtTime(gain || .045, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + (dur || .09));
+    o.start(t); o.stop(t + (dur || .09) + .02);
+  }
+  function cue(kind){
+    if (document.body.classList.contains('reduce')) return;
+    if (kind === 'ok') { tone(660,.08,'sine',.05); setTimeout(function(){tone(880,.12,'sine',.045);}, 80); }
+    else if (kind === 'warn') { tone(240,.16,'sawtooth',.035); }
+    else { tone(520,.05,'triangle',.03); }
+  }
+  function speak(text, el){
+    if (!('speechSynthesis' in window)) { toast('Read-aloud is not available in this browser.'); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = state.lang === 'ms' ? 'ms-MY' : (state.lang === 'zh' ? 'zh-CN' : 'en-MY');
+    u.rate = .98; u.pitch = 1;
+    var wrap = el ? el.closest('.readbar, .partner') : null;
+    var wave = wrap ? wrap.querySelector('.wave') : null;
+    if (wave) wave.classList.add('on');
+    if (el) el.classList.add('playing');
+    u.onend = u.onerror = function(){ if (wave) wave.classList.remove('on'); if (el) el.classList.remove('playing'); };
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast'), toastT = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
+  }
+
+  /* ---------- webgl ---------- */
+  var GLSTORE = new WeakMap();
+  var VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+  function glInit(canvas, frag){
+    if (GLSTORE.has(canvas)) return GLSTORE.get(canvas);
+    var gl = null;
+    try { gl = canvas.getContext('webgl', {alpha:true, antialias:true, premultipliedAlpha:false}); } catch(e){ gl = null; }
+    if (!gl) { GLSTORE.set(canvas, null); return null; }
+    function sh(type, src){
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+      return s;
+    }
+    var vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, frag);
+    if (!vs || !fs) { GLSTORE.set(canvas, null); return null; }
+    var p = gl.createProgram();
+    gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { GLSTORE.set(canvas, null); return null; }
+    gl.useProgram(p);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(p, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    var o = {gl:gl, p:p, u:function(n){ return gl.getUniformLocation(p, n); }};
+    GLSTORE.set(canvas, o);
+    return o;
+  }
+
+  var RING_FRAG = [
+    'precision highp float;',
+    'uniform vec2 uRes;uniform float uP;uniform vec3 uCol;',
+    'void main(){',
+    ' vec2 uv=(gl_FragCoord.xy-uRes*0.5)/(min(uRes.x,uRes.y)*0.5);',
+    ' float d=length(uv);float r=0.78;',
+    ' float a=mod(atan(uv.y,uv.x)+1.5707963+6.2831853,6.2831853);',
+    ' float p=clamp(uP,0.0,1.0);',
+    ' float on=step(a,p*6.2831853)*step(0.0005,p);',
+    ' float ring=smoothstep(0.20,0.13,abs(d-r));',
+    ' float glow=smoothstep(0.42,0.0,abs(d-r))*0.40*on;',
+    ' float track=smoothstep(0.16,0.11,abs(d-r))*0.16;',
+    ' float al=ring*on+glow+track;',
+    ' gl_FragColor=vec4(uCol,al);',
+    '}'
+  ].join('\n');
+
+  function ring2D(cv, p, col){
+    var c = cv.getContext('2d'); if (!c) return;
+    var w = cv.width, h = cv.height, r = Math.min(w,h)/2*0.78, cx = w/2, cy = h/2;
+    c.clearRect(0,0,w,h);
+    c.lineCap = 'round';
+    c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.strokeStyle = col.replace('rgb','rgba').replace(')',',0.14)'); c.lineWidth = Math.max(6, w*0.032); c.stroke();
+    c.beginPath(); c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2 + Math.PI*2*Math.max(0,Math.min(1,p)));
+    c.strokeStyle = col; c.lineWidth = Math.max(7, w*0.036); c.stroke();
+  }
+  function drawRing(sel, p, rgb){
+    var cv = typeof sel === 'string' ? $(sel) : sel;
+    if (!cv) return;
+    var w = cv.width, h = cv.height;
+    var o = glInit(cv, RING_FRAG);
+    if (!o) { ring2D(cv, p, 'rgb('+rgb.join(',')+')'); return; }
+    var gl = o.gl;
+    gl.viewport(0,0,w,h);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(o.p);
+    gl.uniform2f(o.u('uRes'), w, h);
+    gl.uniform1f(o.u('uP'), p);
+    gl.uniform3f(o.u('uCol'), rgb[0]/255, rgb[1]/255, rgb[2]/255);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  var MAP_FRAG = [
+    'precision highp float;',
+    'uniform vec2 uRes;uniform float uT;',
+    'float ln(float x,float c,float w){return smoothstep(w,0.0,abs(x-c));}',
+    'void main(){',
+    ' vec2 uv=gl_FragCoord.xy/uRes;',
+    ' vec3 bg=mix(vec3(0.918,0.953,0.929),vec3(0.867,0.922,0.894),uv.y);',
+    ' vec2 g=abs(fract(uv*vec2(9.0,14.0))-0.5);',
+    ' float blocks=smoothstep(0.42,0.5,max(g.x,g.y))*0.05;',
+    ' float r1=ln(uv.y,0.30,0.013)+ln(uv.y,0.71,0.009);',
+    ' float r2=ln(uv.x,0.26,0.011)+ln(uv.x,0.64,0.013);',
+    ' float r3=ln(uv.y-0.52*uv.x,0.16,0.009);',
+    ' float roads=clamp(r1+r2+r3,0.0,1.0);',
+    ' vec3 col=bg+blocks*vec3(0.0,0.05,0.03);',
+    ' col=mix(col,vec3(0.80,0.87,0.84),roads*0.35);',
+    ' col=mix(col,vec3(1.0),roads*0.72);',
+    ' float park=step(length((uv-vec2(0.60,0.34))*vec2(1.0,1.45)),0.11);',
+    ' col=mix(col,vec3(0.78,0.92,0.82),park*0.95);',
+    ' float water=step(length((uv-vec2(0.16,0.86))*vec2(1.0,1.6)),0.09);',
+    ' col=mix(col,vec3(0.80,0.90,0.95),water*0.9);',
+    ' gl_FragColor=vec4(col,1.0);',
+    '}'
+  ].join('\n');
+
+  function map2D(cv){
+    var c = cv.getContext('2d'); if (!c) return;
+    var w = cv.width, h = cv.height;
+    var grd = c.createLinearGradient(0,0,0,h);
+    grd.addColorStop(0,'#EAF3ED'); grd.addColorStop(1,'#DDECE4');
+    c.fillStyle = grd; c.fillRect(0,0,w,h);
+    c.fillStyle = 'rgba(199,229,211,.85)';
+    c.beginPath(); c.ellipse(w*.60,h*.34,w*.16,h*.16*1.45,0,0,7); c.fill();
+    c.strokeStyle = '#F7FBF9'; c.lineWidth = Math.max(6,w*0.028);
+    [[.30],[.71]].forEach(function(y){ c.beginPath(); c.moveTo(0,h*y[0]); c.lineTo(w,h*y[0]); c.stroke(); });
+    [[.26],[.64]].forEach(function(x){ c.beginPath(); c.moveTo(w*x[0],0); c.lineTo(w*x[0],h); c.stroke(); });
+    c.strokeStyle = 'rgba(214,232,222,.9)'; c.lineWidth = Math.max(3,w*0.012);
+    [[0,h],[w,0]].forEach(function(){}); 
+    c.beginPath(); c.moveTo(0,h*.8); c.lineTo(w,h*.32); c.stroke();
+  }
+  function drawMap(cv){
+    if (!cv) return;
+    var o = glInit(cv, MAP_FRAG);
+    if (!o) { map2D(cv); return; }
+    var gl = o.gl;
+    gl.viewport(0,0,cv.width,cv.height);
+    gl.useProgram(o.p);
+    gl.uniform2f(o.u('uRes'), cv.width, cv.height);
+    gl.uniform1f(o.u('uT'), 0.0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  var CALM_FRAG = [
+    'precision mediump float;',
+    'uniform vec2 uRes;uniform float uB;',
+    'void main(){',
+    ' vec2 uv=(gl_FragCoord.xy-uRes*0.5)/min(uRes.x,uRes.y);',
+    ' float d=length(uv);',
+    ' float r=mix(0.16,0.40,uB);',
+    ' float body=1.0-smoothstep(r*0.16,r,d);',
+    ' vec3 col=mix(vec3(0.027,0.137,0.102),vec3(0.118,0.620,0.443),body);',
+    ' float halo=(1.0-smoothstep(r*0.92,r*1.65,d))*0.34;',
+    ' col+=vec3(0.25,0.90,0.62)*halo;',
+    ' float vig=1.0-smoothstep(0.30,1.05,length(uv));',
+    ' vec3 base=vec3(0.027,0.137,0.102);',
+    ' gl_FragColor=vec4(mix(base,col,vig),1.0);',
+    '}'
+  ].join('\n');
+
+  function drawCalm(b){
+    var cv = $('#calmGl'); if (!cv) return;
+    var w = cv.width, h = cv.height;
+    var o = glInit(cv, CALM_FRAG);
+    if (!o) {
+      var c = cv.getContext('2d'); if (!c) return;
+      c.fillStyle = '#07231A'; c.fillRect(0, 0, w, h);
+      var rr = Math.min(w, h) * (0.16 + 0.24 * b) * 1.6;
+      var g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, rr);
+      g.addColorStop(0, 'rgba(30,158,113,.95)');
+      g.addColorStop(.55, 'rgba(18,110,79,.50)');
+      g.addColorStop(1, 'rgba(7,35,26,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(w / 2, h / 2, rr, 0, 7); c.fill();
+      return;
+    }
+    var gl = o.gl;
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(o.p);
+    gl.uniform2f(o.u('uRes'), w, h);
+    gl.uniform1f(o.u('uB'), b);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- score ---------- */
+  function computeScore(){
+    var dietPen = {balanced:0, carb:6, fried:11, skip:9, unsure:2}[state.diet] || 0;
+    var sleepPen = state.sleep < 7 ? (7 - state.sleep) * 4 : 0;
+    var stressPen = state.stress * 2;
+    var waterPen  = Math.max(0, 8 - state.water) * 2;
+    var sys = parseFloat(($('#bpSys')||{}).value || 0);
+    var bpPen = sys >= 140 ? 8 : (sys >= 130 ? 4 : 0);
+    var s = 100 - dietPen - sleepPen - stressPen - waterPen - bpPen;
+    return Math.max(28, Math.min(99, Math.round(s)));
+  }
+  function badgeFor(s){
+    if (s >= 85) return 'Excellent · keep it up';
+    if (s >= 70) return 'Good · keep going';
+    if (s >= 55) return 'Fair · one change helps';
+    return 'Needs attention · see a clinic';
+  }
+
+  /* ---------- router ---------- */
+  function screenEl(id){ for (var i=0;i<screensEl.length;i++){ if (screensEl[i].dataset.id === id) return screensEl[i]; } return null; }
+  function go(id){
+    var el = screenEl(id); if (!el) return;
+    screensEl.forEach(function(s){ s.classList.remove('active'); });
+    el.classList.add('active');
+    el.scrollTop = 0;
+    state.screen = id;
+    var showTab = el.dataset.tab === 'on';
+    var strip = el.dataset.strip || '';
+    var sb = document.getElementById('statusbg');
+    if (sb) sb.style.background = strip || '#F5FAF7';
+    phone.classList.toggle('dark', !!strip);
+    phone.dataset.tab = showTab ? 'on' : 'off';
+    var sel = el.dataset.tabsel || '';
+    $$('#tabbar button').forEach(function(b){ b.classList.toggle('on', b.dataset.tabbtn === sel); });
+    $$('#docklist button').forEach(function(b){ b.classList.toggle('on', b.dataset.go === id); });
+    if (id === 'home' || id === 'report' || id === 'plan') paint();
+    if (id === 'exerciseSession') drawRing('#exRing', 0.32, [11,110,79]);
+    if (id === 'calmSession') { startCalm(); } else { stopCalm(); }
+    cue('tap');
+    try { history.replaceState(null, '', '?screen=' + id + (SHOT ? '&shot=1' : '')); } catch(e){}
+  }
+  function paint(){
+    var p = state.score / 100;
+    drawRing('#heroRing', p, [143,240,196]);
+    drawRing('#planRing', 2/3, [11,110,79]);
+    if (state.screen === 'report') drawRing('#bigRing', p, [143,240,196]);
+  }
+
+  /* ---------- delegated clicks ---------- */
+  document.addEventListener('click', function(e){
+    var goBtn = e.target.closest('[data-go]');
+    var toastBtn = e.target.closest('[data-toast]');
+    var speakBtn = e.target.closest('[data-speak]');
+    var task = e.target.closest('[data-task]');
+    var sw = e.target.closest('.sw');
+    var opt = e.target.closest('.opt');
+    var langEl = e.target.closest('[data-lang]');
+
+    if (speakBtn) { speak(speakBtn.dataset.speak, speakBtn); return; }
+    if (langEl) { setLang(langEl.dataset.lang); return; }
+    if (sw) { sw.classList.toggle('on'); cue('tap'); return; }
+    var chip = e.target.closest('.chip');
+    if (chip && !chip.closest('.maptop')) { chip.classList.toggle('on'); cue('tap'); return; }
+    if (goBtn) { go(goBtn.dataset.go); return; }
+    if (toastBtn) { toast(toastBtn.dataset.toast); cue('tap'); return; }
+    if (task) {
+      task.classList.toggle('done');
+      task.querySelector('.st').textContent = task.classList.contains('done') ? 'Done' : '2 pm';
+      cue('ok');
+      return;
+    }
+    if (opt && opt.hasAttribute('data-lang')) { setLang(opt.dataset.lang); }
+    else if (opt && opt.hasAttribute('data-val')) {
+      $$('.opt', opt.parentNode).forEach(function(o){ o.classList.remove('on'); });
+      opt.classList.add('on');
+      state.diet = opt.dataset.val;
+      cue('tap');
+      return;
+    }
+    else if (opt) { $$('.opt', opt.parentNode).forEach(function(o){ o.classList.remove('on'); }); opt.classList.add('on'); cue('tap'); }
+  });
+
+  /* ---------- diet / water / sleep / stress / symptoms ---------- */
+  $$('[data-water]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = parseInt(b.dataset.water,10);
+      state.water = Math.max(0, Math.min(12, state.water + d));
+      $('#waterVal').textContent = state.water;
+      cue('tap');
+    });
+  });
+  $$('[data-sleep]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = parseInt(b.dataset.sleep,10);
+      state.sleep = Math.max(3, Math.min(12, state.sleep + d));
+      $('#sleepVal').textContent = state.sleep;
+      cue('tap');
+    });
+  });
+  var sr = $('#stressRange');
+  if (sr) sr.addEventListener('input', function(){
+    state.stress = parseInt(sr.value,10);
+    $('#stressVal').textContent = state.stress;
+    var labels = ['Calm','Calm','Mild','Mild','Moderate','Moderate','Fairly stressed','High','High','Very high','Overwhelmed'];
+    $('#stressLabel').textContent = labels[state.stress];
+  });
+  $$('[data-sym] input').forEach(function(i){
+    i.addEventListener('change', function(){
+      i.closest('.check').classList.toggle('on', i.checked);
+      cue('tap');
+    });
+  });
+
+  /* ---------- generate report ---------- */
+  var gen = $('#genReport');
+  if (gen) gen.addEventListener('click', function(){
+    var flagged = $$('[data-sym] input:checked').some(function(i){
+      return i.value === 'chest' || i.value === 'breath' || i.value === 'faint';
+    });
+    if (flagged) { cue('warn'); go('redflag'); return; }
+    state.score = computeScore();
+    $('#bigScore').textContent = state.score;
+    $('#heroScore').textContent = state.score;
+    $('#scoreBadge').textContent = badgeFor(state.score);
+    cue('ok');
+    go('report');
+  });
+
+  /* ---------- plan ---------- */
+  var mark = $('#markDone');
+  if (mark) mark.addEventListener('click', function(){
+    $('#planPct').textContent = '3/3';
+    $('#planBar').style.width = '100%';
+    drawRing('#planRing', 1, [11,110,79]);
+    toast('Nice — today is complete.');
+    cue('ok');
+  });
+
+  /* ---------- map ---------- */
+  var FACS = [
+    {n:'Klinik Kesihatan Subang Jaya', m:'1.2 km · Free · Open until 5:00 pm · Malay, English, Tamil', t:'Verified', c:'green'},
+    {n:'Subang Community Sports Park', m:'2.8 km · Free · Open 6:00 am – 10:00 pm · Outdoor track', t:'Free', c:'green'},
+    {n:'Arena Fitness SS15', m:'4.1 km · RM 12 per visit · Open 7:00 am – 11:00 pm', t:'Paid', c:'amber'},
+    {n:'Klinik Desa Puchong', m:'3.6 km · Free · Open until 4:30 pm · Malay, English', t:'Verified', c:'green'}
+  ];
+  $$('.marker').forEach(function(mk){
+    mk.addEventListener('click', function(){
+      var f = FACS[parseInt(mk.dataset.fac,10)] || FACS[0];
+      $$('.marker').forEach(function(x){ x.classList.remove('on'); });
+      mk.classList.add('on');
+      $('#facName').textContent = f.n;
+      $('#facMeta').textContent = f.m;
+      var tag = $('#facTag'); tag.textContent = f.t; tag.className = 'pill ' + f.c;
+      var ft = $('#facTitle'); if (ft) ft.textContent = f.n;
+      cue('tap');
+    });
+  });
+  $$('[data-filter]').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      $$('[data-filter]').forEach(function(x){ x.classList.remove('on'); });
+      ch.classList.add('on');
+      var f = ch.dataset.filter;
+      $$('.marker').forEach(function(mk){
+        var show = f === 'all' || mk.dataset.kind === f || (f === 'free' && mk.dataset.kind !== 'gym');
+        mk.style.display = show ? '' : 'none';
+      });
+      cue('tap');
+    });
+  });
+
+  /* ---------- nav route overlay ---------- */
+  (function(){
+    var canvas = $('#navgl'); if (!canvas) return;
+    var wrap = canvas.parentNode;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 390 300');
+    svg.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;z-index:4');
+    svg.innerHTML = '<path d="M86 236 L86 168 Q86 148 108 148 L226 148 Q248 148 248 126 L248 74" fill="none" stroke="#0B6E4F" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" opacity=".92"/>'
+      + '<circle cx="86" cy="236" r="7" fill="#0B6E4F" stroke="#fff" stroke-width="3"/>'
+      + '<circle cx="248" cy="74" r="8" fill="#F5A524" stroke="#fff" stroke-width="3"/>';
+    wrap.appendChild(svg);
+  })();
+
+  /* ---------- text size ---------- */
+  $$('#textSize button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#textSize button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var scale = parseFloat(b.dataset.size);
+      var body = $('#readerBody');
+      if (body) body.style.fontSize = (13.5 * scale) + 'px';
+      cue('tap');
+    });
+  });
+
+  /* ---------- settings ---------- */
+  var fs = $('#fsRange');
+  if (fs) fs.addEventListener('input', function(){
+    var v = parseFloat(fs.value);
+    document.documentElement.style.fontSize = (16 * v) + 'px';
+    $$('.screen .sub, .screen .tiny').forEach(function(el){ el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) || 12) + 'px'; });
+    document.body.classList.toggle('bigtext', v > 1.08);
+  });
+  var sc = $('#swContrast');
+  if (sc) sc.addEventListener('click', function(){ document.body.classList.toggle('hc'); });
+  var sm = $('#swMotion');
+  if (sm) sm.addEventListener('click', function(){ document.body.classList.toggle('reduce'); });
+  var ss = $('#swSpeak');
+  if (ss) ss.addEventListener('click', function(){ state.speakDefault = !state.speakDefault; });
+
+  /* ---------- language ---------- */
+  var L = {
+    en:{home:'Home', assess:'Check', plan:'Plan', map:'Map', hub:'Library'},
+    ms:{home:'Utama', assess:'Semak', plan:'Pelan', map:'Peta', hub:'Pustaka'},
+    zh:{home:'首页', assess:'检查', plan:'计划', map:'地图', hub:'资料库'},
+    ta:{home:'முகப்பு', assess:'பரிசோதனை', plan:'திட்டம்', map:'வரைபடம்', hub:'நூலகம்'}
+  };
+  function setLang(lang){
+    state.lang = lang;
+    $$('#tabbar [data-tablabel]').forEach(function(el,i){
+      el.textContent = L[lang][TABS[i].id];
+    });
+    $$('#langList .opt').forEach(function(o){
+      o.classList.toggle('on', o.dataset.lang === lang);
+      var pill = o.querySelector('.pill');
+      if (pill) { pill.textContent = o.dataset.lang === lang ? 'Active' : ''; if (!pill.textContent) pill.remove(); }
+    });
+    $$('#langgrid button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang === lang); });
+    cue('ok');
+    toast(lang === 'ms' ? 'Bahasa Malaysia dipilih (demo: label sahaja).' : lang === 'zh' ? '已切换到中文界面（演示：仅标签）' : 'Interface language set to English.');
+  }
+
+  /* ---------- calm session (FR16) ---------- */
+  var calmTimer = null, calmRAF = null, calmLeft = 180, calmSoundOn = true, calmMinutes = 3;
+
+  function calmClock(){
+    var m = Math.floor(Math.max(0, calmLeft) / 60), s = Math.max(0, calmLeft) % 60;
+    var el = $('#calmTime');
+    if (el) el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function stopCalm(){
+    if (calmTimer) { clearInterval(calmTimer); calmTimer = null; }
+    if (calmRAF) { cancelAnimationFrame(calmRAF); calmRAF = null; }
+  }
+  function startCalm(){
+    stopCalm();
+    calmLeft = calmMinutes * 60;
+    calmClock();
+    var phases = [['Breathe in', 4], ['Hold', 2], ['Breathe out', 6]];
+    var idx = 0, count = phases[0][1];
+    var ph = $('#calmPhase'), cn = $('#calmCount');
+    if (ph) ph.textContent = phases[0][0];
+    if (cn) cn.textContent = count;
+    calmTimer = setInterval(function(){
+      calmLeft--;
+      count--;
+      if (count <= 0) {
+        idx = (idx + 1) % phases.length;
+        count = phases[idx][1];
+        if (ph) ph.textContent = phases[idx][0];
+        if (calmSoundOn && !document.body.classList.contains('reduce')) {
+          tone(idx === 0 ? 392 : (idx === 1 ? 330 : 262), .55, 'sine', .012);
+        }
+      }
+      if (cn) cn.textContent = count;
+      calmClock();
+      if (calmLeft <= 0) { stopCalm(); go('calmDone'); }
+    }, 1000);
+
+    var t0 = performance.now();
+    function frame(t){
+      var el = (t - t0) / 1000, cycle = el % 12, b;
+      if (cycle < 4) b = cycle / 4;
+      else if (cycle < 6) b = 1;
+      else b = 1 - (cycle - 6) / 6;
+      drawCalm(document.body.classList.contains('reduce') ? .62 : b);
+      calmRAF = requestAnimationFrame(frame);
+    }
+    drawCalm(.2);
+    calmRAF = requestAnimationFrame(frame);
+  }
+
+  var csBtn = $('#calmSound');
+  if (csBtn) csBtn.addEventListener('click', function(){
+    calmSoundOn = !calmSoundOn;
+    csBtn.textContent = calmSoundOn ? 'Sound on' : 'Sound off';
+  });
+  $$('#calmDur button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#calmDur button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      calmMinutes = parseInt(b.dataset.min, 10) || 3;
+      cue('tap');
+    });
+  });
+
+  /* ---------- Nielsen coverage panel ---------- */
+  var PRINCIPLES = [
+    ["1", "Visibility of system status",
+     "The step bar and the written position (4 of 12), the selected state that survives the tap, the saved-on-device badge and the 2 of 3 plan ring all tell the user where they are and whether the last action worked."],
+    ["2", "Match between system and the real world",
+     "Glasses of water, stress out of ten, walking minutes, cost bands and a good or fair badge replace clinical vocabulary and percentiles."],
+    ["3", "User control and freedom",
+     "Every screen after the first has a back control, the check can be paused, the plan is editable and the emergency screen offers a genuine way back."],
+    ["4", "Consistency and standards",
+     "One header pattern, one solid primary button per screen, the same five tabs in the same order, and platform controls rather than invented ones."],
+    ["5", "Error prevention",
+     "Checkboxes for symptoms, a bounded stress slider, a plausible-range check on blood pressure and a not-sure option on every question."],
+    ["6", "Recognition rather than recall",
+     "Each finding restates the sleep hours, stress level and reading that produced it, and the facility sheet repeats name, hours and distance beside the action."],
+    ["7", "Flexibility and efficiency of use",
+     "A guest path and a saved path, map plus list, three text-size presets, keyboard control and read-aloud for users who do not read comfortably."],
+    ["8", "Aesthetic and minimalist design",
+     "One headline, one action, no advertisements, banners or carousels; three findings on the report and three actions in the plan."],
+    ["9", "Help users recognise, diagnose and recover from errors",
+     "Messages name the problem and the recovery step in plain language, and a wrong facility record can be reported from the record itself."],
+    ["10", "Help and documentation",
+     "A pre-check briefing states time, privacy and limits, each question carries one line of help, and the library explains the reasoning in text and audio."]
+  ];
+
+  function buildHeur(){
+    var body = document.getElementById("heurBody");
+    if (!body) return;
+    body.innerHTML = PRINCIPLES.map(function(pr){
+      var num = pr[0];
+      var scr = screensEl.filter(function(s){
+        return (" " + (s.dataset.heur || "") + " ").indexOf(" P" + num + " ") > -1;
+      }).map(function(s){
+        var idx = screensEl.indexOf(s) + 1;
+        return String(idx).padStart(2, "0") + " " + s.dataset.name.split("·")[0].trim();
+      }).join("  ·  ");
+      return '<div class="hp-row"><div><b>' + num + ". " + pr[1] + "</b><small>Nielsen heuristic " + num +
+             "</small></div><div><p>" + pr[2] + '</p><span class="scr">' + scr + "</span></div></div>";
+    }).join("");
+  }
+
+  var hp = document.getElementById("heurPanel");
+  var hb = document.getElementById("heurBtn");
+  if (hb) hb.addEventListener("click", function(){ buildHeur(); hp.classList.add("open"); });
+  var hc = document.getElementById("heurClose");
+  if (hc) hc.addEventListener("click", function(){ hp.classList.remove("open"); });
+  if (hp) hp.addEventListener("click", function(e){ if (e.target === hp) hp.classList.remove("open"); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && hp) hp.classList.remove("open"); });
+
+  /* ---------- boot ---------- */
+  function boot(){
+    var start = params.get('screen') || 'home';
+    if (!screenEl(start)) start = 'home';
+    state.score = computeScore();
+    $('#bigScore').textContent = state.score;
+    $('#heroScore').textContent = state.score;
+    $('#scoreBadge').textContent = badgeFor(state.score);
+    screensEl.forEach(function(s){ s.classList.remove('active'); });
+    var el = screenEl(start);
+    el.classList.add('active');
+    phone.dataset.tab = el.dataset.tab === 'on' ? 'on' : 'off';
+    var strip0 = el.dataset.strip || '';
+    var sb0 = document.getElementById('statusbg');
+    if (sb0) sb0.style.background = strip0 || '#F5FAF7';
+    phone.classList.toggle('dark', !!strip0);
+    var sel = el.dataset.tabsel || '';
+    $$('#tabbar button').forEach(function(b){ b.classList.toggle('on', b.dataset.tabbtn === sel); });
+    $$('#docklist button').forEach(function(b){ b.classList.toggle('on', b.dataset.go === start); });
+    state.screen = start;
+    drawMap($('#mapgl'));
+    drawMap($('#navgl'));
+    paint();
+    if (start === 'report') drawRing('#bigRing', state.score / 100, [143,240,196]);
+    if (start === 'exerciseSession') drawRing('#exRing', 0.32, [11,110,79]);
+    if (start === 'calmSession') startCalm();
+    if (params.get('panel') === '1' && hp) { buildHeur(); hp.classList.add('open'); }
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var ids = screensEl.map(function(s){ return s.dataset.id; });
+    var i = ids.indexOf(state.screen);
+    var n = e.key === 'ArrowRight' ? i + 1 : i - 1;
+    if (ids[n]) go(ids[n]);
+  });
+  if (params.get('selftest') === '1') {
+    setTimeout(function(){
+      var log = [];
+      function ok(name, cond){ log.push((cond ? 'PASS ' : 'FAIL ') + name); }
+      ok('dock built', document.querySelectorAll('#docklist button').length >= 24);
+      ok('tabbar built', document.querySelectorAll('#tabbar button').length === 5);
+      go('q1');
+      ok('router q1', document.querySelector('.screen.active').dataset.id === 'q1');
+      go('q4');
+      gen.click();
+      ok('report after generate', document.querySelector('.screen.active').dataset.id === 'report');
+      ok('score 78', document.getElementById('bigScore').textContent === '78');
+      go('q3');
+      var chest = document.querySelector('[data-sym="chest"] input');
+      chest.checked = true;
+      chest.dispatchEvent(new Event('change'));
+      go('q4');
+      gen.click();
+      ok('red flag branch', document.querySelector('.screen.active').dataset.id === 'redflag');
+      go('map');
+      ok('map markers', document.querySelectorAll('.marker').length === 4);
+      go('plan');
+      document.getElementById('markDone').click();
+      ok('plan to 3/3', document.getElementById('planPct').textContent === '3/3');
+      go('language');
+      setLang('ms');
+      ok('language switch', document.getElementById('tabbar').textContent.indexOf('Utama') > -1);
+      document.getElementById('heurBtn').click();
+      ok('nielsen panel', document.querySelectorAll('#heurBody .hp-row').length === 10);
+      ok('every screen tagged', document.querySelectorAll('.screen[data-heur]').length === 32);
+      ok('32 screens', document.querySelectorAll('.screen').length === 32);
+      go('recipes');
+      ok('recipe screen', document.querySelector('.screen.active').dataset.id === 'recipes');
+      go('scanResult');
+      var ch = document.querySelector('#ingredients .chip');
+      ch.click();
+      ok('ingredient chip toggles', !ch.classList.contains('on'));
+      go('exercise');
+      ok('exercise plan', document.querySelector('.screen.active').dataset.id === 'exercise');
+      go('calmSession');
+      ok('calm session starts', !!document.getElementById('calmPhase').textContent);
+      go('calmDone');
+      ok('calm check-out', document.querySelector('.screen.active').dataset.id === 'calmDone');
+      go('home');
+      document.title = log.join(' | ');
+    }, 500);
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
