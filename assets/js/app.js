@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- screen table, generated from the original single file ---------- */
-  var SCREENS = [{"id": "home", "name": "Home dashboard", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "check", "name": "Health check · 12 items", "heur": "P3 P5 P6 P9"}, {"id": "report", "name": "Health report", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Action plan · 7 days", "heur": "P1 P6"}, {"id": "scan", "name": "Recipe · scan and confirm", "heur": "P5 P6 P9"}, {"id": "recipes", "name": "Recipe · generated meals", "heur": "P4 P6 P8"}, {"id": "exercise", "name": "Exercise · plan and session", "heur": "P1 P3 P6"}, {"id": "calm", "name": "Calm · light, video and music", "heur": "P3 P8"}, {"id": "calmSession", "name": "Calm · session", "heur": "P1 P8"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "map", "name": "Resource map (WebGL)", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Turn-by-turn route", "heur": "P1 P8"}, {"id": "hub", "name": "Health literacy hub", "heur": "P4 P6"}, {"id": "article", "name": "Module reader (audio)", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders", "heur": "P3 P5"}, {"id": "profile", "name": "Profile, reports and data", "heur": "P3 P6 P10"}, {"id": "settings", "name": "Settings and language", "heur": "P3 P7"}, {"id": "portal", "name": "Clinic partner portal", "heur": "P3 P7"}, {"id": "about", "name": "About & impact", "heur": "P2 P8"}];
+  var SCREENS = [{"id": "home", "name": "Home", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "check", "name": "Health check · 12 items", "heur": "P3 P5 P6 P9"}, {"id": "report", "name": "Health report", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Today's plan", "heur": "P1 P6"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "activity", "name": "Activity · calories, time, pace", "heur": "P1 P6"}, {"id": "exercise", "name": "Exercise · plan and session", "heur": "P1 P3 P6"}, {"id": "map", "name": "Resource map", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Route", "heur": "P1 P8"}, {"id": "scan", "name": "Food · scan and confirm", "heur": "P5 P6 P9"}, {"id": "recipes", "name": "Food · generated meals", "heur": "P4 P6 P8"}, {"id": "calm", "name": "Mind · breathe or watch", "heur": "P3 P8"}, {"id": "calmSession", "name": "Mind · session", "heur": "P1 P8"}, {"id": "mindChat", "name": "Mind · talk it through", "heur": "P3 P8 P10"}, {"id": "hub", "name": "Library", "heur": "P4 P6"}, {"id": "article", "name": "Reader", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders", "heur": "P3 P5"}, {"id": "profile", "name": "Profile and reports", "heur": "P3 P6 P10"}, {"id": "settings", "name": "Settings and language", "heur": "P3 P7"}, {"id": "portal", "name": "Clinic portal", "heur": "P3 P7"}, {"id": "about", "name": "About and impact", "heur": "P2 P8"}];
   var N = SCREENS.length;
 
   function fileFor(id) { return id === "home" ? "index.html" : id + ".html"; }
@@ -37,17 +37,17 @@
   /* ---------- tabs ---------- */
   var TABS = [
     { id: "home", label: "Home" },
-    { id: "assess", label: "Check" },
-    { id: "plan", label: "Plan" },
-    { id: "map", label: "Map" },
-    { id: "hub", label: "Library" }
+    { id: "check", label: "Check" },
+    { id: "exercise", label: "Exercise" },
+    { id: "eat", label: "Eat" },
+    { id: "mind", label: "Mind" }
   ];
   var ICON = {
     home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
-    assess: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
-    plan: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
-    map: '<path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
-    hub: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+    check: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    exercise: '<path d="M13 2L3 14h7l-1 8 11-13h-7z"/>',
+    eat: '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 20h8"/><path d="M12 3v5"/>',
+    mind: '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>'
   };
   if (tabbar) {
     tabbar.innerHTML = TABS.map(function (t) {
@@ -795,6 +795,30 @@
     var qn = $("#qStepNo"); if (qn) qn.textContent = n;
     var sc = $(".screen"); if (sc) sc.scrollTop = 0;
   }
+
+
+  /* ---------- mind chat: canned replies, each one sourced ---------- */
+  var REPLIES = {
+    fixed: "Keep one wake time for seven days, including the weekend, and move bedtime earlier only after that holds. Waking at three is usually a stress pattern, not a sleep-debt one.<small>Source: Ministry of Health sleep guidance in the reviewed corpus · not a diagnosis</small>",
+    breathe: "The two-minute breathing session is designed for exactly this moment. Open Mind, choose Breathing light, and use the three-minute version before bed.<small>Source: the calm session in this prototype · not a diagnosis</small>",
+    clinic: "There is a free clinic 1.2 km away, open until five. The map shows clinics, parks and activity centres with cost and languages.<small>Source: sample facility data in KKM format · not a live feed</small>"
+  };
+  var chatLog = $("#chatLog");
+  if (chatLog) document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-chat]");
+    if (!b) return;
+    var q = { fixed: "I will try a fixed wind-down time.", breathe: "How does the breathing exercise work?",
+              clinic: "I think I should see someone." }[b.dataset.chat] || "Tell me more.";
+    var u = document.createElement("div");
+    u.className = "msg user";
+    u.innerHTML = '<div class="bubble">' + q + "</div>";
+    var r = document.createElement("div");
+    r.className = "msg bot";
+    r.innerHTML = '<div class="bubble">' + (REPLIES[b.dataset.chat] || "") + "</div>";
+    chatLog.appendChild(u); chatLog.appendChild(r);
+    var sc = $(".screen"); if (sc) sc.scrollTop = sc.scrollHeight;
+    cue("tap");
+  });
 
   /* ---------- boot ---------- */
   function boot() {

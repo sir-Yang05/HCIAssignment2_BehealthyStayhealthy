@@ -477,3 +477,12 @@ body.shot .screen{padding-bottom:0}
 .qstep{display:none}
 .qstep.active{display:block}
 
+
+/* ---------- mind chat ---------- */
+.msg{display:flex;margin-bottom:8px}
+.msg.user{justify-content:flex-end}
+.msg .bubble{max-width:86%;padding:10px 12px;border-radius:14px;font-size:11.5px;line-height:1.55}
+.msg.user .bubble{background:#0B6E4F;color:#fff;border-bottom-right-radius:4px}
+.msg.bot .bubble{background:#fff;border:1px solid #DCE7E1;border-bottom-left-radius:4px;color:#3B5049}
+.msg .bubble small{display:block;margin-top:6px;font-size:9.5px;line-height:1.45;color:#7C8F86}
+
