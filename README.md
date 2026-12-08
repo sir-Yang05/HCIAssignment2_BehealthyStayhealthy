@@ -74,8 +74,6 @@ assets/css/app.css               all styling, shared by every page
 assets/js/app.js                 all behaviour, shared by every page
 assets/media/CalmMusic.mp3       music bed for the calm session, 3 min 04 s
 assets/media/calm-loop.mp4       snow footage, 19 s loop, 640 x 360, 1.4 MB
-archive/StayHealthy_Alpha_Prototype_singlefile.html
-                                 the earlier single-file build, kept only for comparison
 ```
 
 ## The calm screen offers two activities, not one with layers
