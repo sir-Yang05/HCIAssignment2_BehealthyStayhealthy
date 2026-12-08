@@ -1,4 +1,4 @@
-
+﻿
 :root{
   --green:#0B6E4F; --green2:#12946A; --green3:#19B37B;
   --mint:#E8F6EF; --mint2:#D6EFE3;
@@ -362,9 +362,9 @@ body.reduce .vf-scan{display:none}
 .screen.calm{background:#07231A;padding-bottom:0}
 .calmwrap{position:absolute;inset:0;top:-2px;overflow:hidden}
 .calmwrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.calmvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity 1.2s ease}
-.phone.playvideo .calmvideo{opacity:.45}
-.phone.playvideo #calmGl{mix-blend-mode:screen}
+.calmvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:2;mix-blend-mode:screen;transition:opacity 1.2s ease}
+.phone.playvideo .calmvideo{opacity:.75}
+.phone.playvideo #calmGl{filter:saturate(.9)}
 .phone.playvideo .calmcore{text-shadow:0 2px 22px rgba(0,0,0,.75)}
 .calmcredit{margin:10px 0 0;text-align:center;font-size:9.5px;color:#6E9C88;letter-spacing:.02em}
 .calmtop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;z-index:5;color:#DFF6EA;font-size:12px;font-weight:700}

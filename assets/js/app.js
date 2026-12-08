@@ -609,6 +609,8 @@
   }
 
   function initCalmMedia() {
+    var qm = (location.search.match(/[?&]calm=(breath|sound|video)/) || [])[1];
+    if (qm) state.calmMode = qm;
     var mode = state.calmMode || "breath";
     var ph = $("#phone"), v = $("#calmVideo"), a = $("#calmAudio");
 

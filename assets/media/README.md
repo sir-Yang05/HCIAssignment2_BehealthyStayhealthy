@@ -1,42 +1,40 @@
 MEDIA FOR THE CALM SESSION (FR16)
 =================================
 
-calmSession.html uses two optional layers on top of the WebGL breathing ring.
-Both are optional: if a file is missing the session still runs, light only.
+Two files, both committed, both optional at run time.
 
 CalmMusic.mp3
 -------------
-3 min 04 s, 5.4 MB. Plays on a loop, faded in over about a second. Referenced by
-calmSession.html as <audio id="calmAudio" loop preload="none">.
+3 min 04 s, 5.6 MB. Plays on a loop and fades in over about a second. Referenced
+by calmSession.html as <audio id="calmAudio" loop preload="none">.
 
-calm-loop.mp4   <-- NOT IN THE REPOSITORY YET
----------------------------------------------
-The snow footage is not committed yet. Download it from the source page below,
-then drop the file in this folder with this exact name: calm-loop.mp4
+calm-loop.mp4
+-------------
+19.2 s seamless loop, 640 x 360, 1.4 MB, no audio track. Plays muted, on a loop,
+above the WebGL canvas with a screen blend, so the snow only brightens the dark
+green field instead of replacing it.
 
-  Source : https://pixabay.com/videos/snow-winter-forest-4k-4k-video-252149/
-  Licence: Pixabay Content License - free for commercial use, no attribution
-           required. We credit it on the session screen anyway.
+  Source : Mixkit, free stock video (https://mixkit.co/free-stock-video/winter/)
+  Licence: Mixkit Free License - free to use, no attribution required.
+           Credited on the session screen anyway.
 
-Do NOT commit the 4K download. Pick the smallest rendition and keep it small:
+Why this size
+-------------
+GitHub Pages serves the file as-is with no transcode step. 640 x 360 keeps the
+download at 1.4 MB, which matters on the phone this product is designed for. The
+layer sits behind a green glow at 75% opacity, so the softness of the upscale is
+not visible in normal use.
 
-  resolution   1280 x 720 (or 720 x 1280 portrait, whichever the source offers)
-  length       trim to 15-20 s and loop it; a 4K three-minute file is 50 MB+
-  size target  under 5 MB, ideally under 3 MB
-  audio        none - the music is a separate file, so strip the audio track
-  codec        H.264 in an .mp4 container (widest browser support)
+If you want a sharper version later, download the 720p or 1080p rendition of the
+same clip from Mixkit and replace the file; nothing else needs to change. Do not
+go above about 5 MB or the session will start slowly on 4G.
 
-If you have no video editor, the quickest route on Windows is Clipchamp (built
-into Windows 11) or HandBrake: open the 4K file, resize to 720p, trim 20 s,
-remove the audio track, export as MP4.
-
-Why the file is optional
+Both layers are optional
 ------------------------
-GitHub Pages serves the file as-is and there is no transcode step, so an
-oversized video would make the session slow to start on a phone. The code hides
-the video layer and shows a short notice if the file is missing or fails to
-load, which is also what happens on a slow connection.
+If calm-loop.mp4 is missing or cannot be decoded, the video layer hides itself and
+the session continues with light only. Music behaves the same way: if playback is
+blocked, the app asks for one tap and carries on silently.
 
 CREDITS SHOWN IN THE APP
 ------------------------
-calmSession.html prints: "Snow footage: Pixabay · Music: CalmMusic.mp3"
+calmSession.html prints: "Snow footage: Mixkit (free licence) · Music: CalmMusic.mp3"

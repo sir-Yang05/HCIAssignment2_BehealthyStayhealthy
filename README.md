@@ -71,9 +71,10 @@ index.html ... about.html        one page per screen, 32 in total
 assets/css/app.css               all styling, shared by every page
 assets/js/app.js                 all behaviour, shared by every page
 assets/media/CalmMusic.mp3       music bed for the calm session, 3 min 04 s
-assets/media/calm-loop.mp4       snow footage for the calm session - see the note below
+assets/media/calm-loop.mp4       snow footage, 19 s loop, 640 x 360, 1.4 MB
 archive/StayHealthy_Alpha_Prototype_singlefile.html
                                  the earlier single-file build, kept only for comparison
+```
 
 ## The calm session has three layers
 
@@ -81,16 +82,15 @@ On the calm screen the user chooses how the session is guided:
 
 - **Light only** - the WebGL breathing ring, no media, works offline and costs nothing
 - **Light + music** - adds `assets/media/CalmMusic.mp3`, faded in over two seconds
-- **Light + video** - adds snow footage behind the ring, muted and looping
+- **Light + video** - adds a snow loop above the ring, muted, blended into the green field
 
-The video file is **not in the repository yet**. Download the 720p version from the Pixabay
-page, trim it to 15-20 seconds, remove the audio track and save it as
-`assets/media/calm-loop.mp4`. Until then the app falls back to light only and shows a short
-notice, so nothing breaks. Specs and the licence note are in `assets/media/README.md`.
+Both media files are committed. If the video cannot be decoded the session falls back to light
+only; if the browser blocks audio, the app asks for one tap and continues silently. Specs and
+licence: `assets/media/README.md`. Add `?calm=video` or `?calm=sound` to the session URL to
+open a specific layer directly, which is convenient for screenshots and for the demo.
 
-Credits, shown on the session screen: snow footage from Pixabay (Pixabay Content License),
-music file `CalmMusic.mp3` supplied by the group.
-```
+Credits, shown on the session screen: snow footage from Mixkit (Mixkit Free License), music
+file `CalmMusic.mp3` supplied by the group.
 
 ## What the prototype demonstrates
 
