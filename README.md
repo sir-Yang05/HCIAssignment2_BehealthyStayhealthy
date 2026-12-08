@@ -24,50 +24,52 @@ root folder. The site then opens at `https://<user>.github.io/HCIAssignment2_Beh
 
 ## The screens
 
-Every screen is one HTML file. Use the arrows above the phone to step through them in order, or the
+Every screen is one HTML file. The home screen is `index.html` at the root so GitHub Pages serves it directly; the other 24 live in `screens/`. Use the arrows above the phone to step through them in order, or the
 **All screens** button for the full list. The in-app buttons and the five tabs also work.
 
 | # | File | Screen |
 |---|------|--------|
-| 01 | `index.html` | Onboarding & language |
-| 02 | `home.html` | Home dashboard |
-| 03 | `assess.html` | Health check · intro |
+| 01 | `screens/index.html` | Onboarding & language |
+| 02 | `screens/home.html` | Home dashboard |
+| 03 | `screens/assess.html` | Health check · intro |
 | 04 | `q1.html` | Q1–3 · Diet & water |
 | 05 | `q2.html` | Q4–6 · Stress & sleep |
 | 06 | `q3.html` | Q7–9 · Symptoms (red flag) |
 | 07 | `q4.html` | Q10–12 · Vitals |
-| 08 | `report.html` | Health report (score) |
-| 09 | `redflag.html` | Red-flag escalation |
-| 10 | `plan.html` | Action plan · 7 days |
-| 11 | `planDetail.html` | Action detail · one tip |
-| 12 | `scan.html` | Recipe · scan shelf |
-| 13 | `scanResult.html` | Recipe · confirm items |
-| 14 | `recipes.html` | Recipe · generated meals |
-| 15 | `exercise.html` | Exercise · adaptive plan |
-| 16 | `exerciseSession.html` | Exercise · session timer |
-| 17 | `calm.html` | Calm · audio-visual entry |
-| 18 | `calmSession.html` | Calm · guided session |
-| 19 | `calmDone.html` | Calm · check-out |
-| 20 | `vitals.html` | Vitals log & trends |
-| 21 | `map.html` | Resource map (WebGL) |
-| 22 | `facility.html` | Facility detail |
-| 23 | `nav.html` | Turn-by-turn route |
-| 24 | `hub.html` | Health literacy hub |
-| 25 | `article.html` | Module reader (audio) |
-| 26 | `reminders.html` | Reminders · WhatsApp/SMS |
-| 27 | `history.html` | Saved reports & data |
-| 28 | `settings.html` | Accessibility settings |
-| 29 | `language.html` | Language selection |
-| 30 | `profile.html` | Profile & data control |
-| 31 | `portal.html` | Clinic partner portal (FR13) |
-| 32 | `about.html` | About & impact |
+| 08 | `screens/report.html` | Health report (score) |
+| 09 | `screens/redflag.html` | Red-flag escalation |
+| 10 | `screens/plan.html` | Action plan · 7 days |
+| 11 | `screens/planDetail.html` | Action detail · one tip |
+| 12 | `screens/scan.html` | Recipe · scan shelf |
+| 13 | `screens/scanResult.html` | Recipe · confirm items |
+| 14 | `screens/recipes.html` | Recipe · generated meals |
+| 15 | `screens/exercise.html` | Exercise · adaptive plan |
+| 16 | `screens/exerciseSession.html` | Exercise · session timer |
+| 17 | `screens/calm.html` | Calm · audio-visual entry |
+| 18 | `screens/calmSession.html` | Calm · guided session |
+| 19 | `screens/calmDone.html` | Calm · check-out |
+| 20 | `screens/vitals.html` | Vitals log & trends |
+| 21 | `screens/map.html` | Resource map (WebGL) |
+| 22 | `screens/facility.html` | Facility detail |
+| 23 | `screens/nav.html` | Turn-by-turn route |
+| 24 | `screens/hub.html` | Health literacy hub |
+| 25 | `screens/article.html` | Module reader (audio) |
+| 26 | `screens/reminders.html` | Reminders · WhatsApp/SMS |
+| 27 | `screens/history.html` | Saved reports & data |
+| 28 | `screens/settings.html` | Accessibility settings |
+| 29 | `screens/language.html` | Language selection |
+| 30 | `screens/profile.html` | Profile & data control |
+| 31 | `screens/portal.html` | Clinic partner portal (FR13) |
+| 32 | `screens/about.html` | About & impact |
 
 `index.html` is screen 01 because it is the entry point of the app.
 
 ## What is in the folder
 
 ```
-index.html ... about.html        one page per screen, 30 in total
+index.html              the home screen, served from the repo root
+screens/*.html          every other screen, 24 in total
+assets/                 css, js, media
 assets/css/app.css               all styling, shared by every page
 assets/js/app.js                 all behaviour, shared by every page
 assets/media/CalmMusic.mp3       music bed for the calm session, 3 min 04 s

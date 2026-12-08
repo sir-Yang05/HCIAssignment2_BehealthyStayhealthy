@@ -1,19 +1,19 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About & impact · Stay-Healthy</title>
-<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 32 of 32: About & impact.">
-<link rel="stylesheet" href="assets/css/app.css">
+<title>Facility detail · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 22 of 32: Facility detail.">
+<link rel="stylesheet" href="../assets/css/app.css">
 </head>
-<body data-screen="about">
+<body data-screen="facility">
 <div class="apppage">
 
   <nav class="pagebar" aria-label="Screen navigation">
-    <a class="pnav" href="portal.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
-    <div class="pmeta"><b>25<i>/25</i></b><span>About and impact</span></div>
-    <a class="pnav" href="index.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <a class="pnav" href="map.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>12<i>/25</i></b><span>Facility detail</span></div>
+    <a class="pnav" href="nav.html" aria-label="Next screen" title="Next screen">&#8250;</a>
     <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
   </nav>
 
@@ -29,28 +29,34 @@
         </span>
       </div>
       <div class="screens" id="screens">
-<section class="screen active" data-id="about" data-heur="P2 P8" data-name="About & impact" data-tab="off">
+<section class="screen active" data-id="facility" data-heur="P2 P6" data-name="Facility detail" data-tab="off">
           <div class="hdr">
-            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <div><div class="eyebrow">Why this exists</div><h2 class="t">Health for everyone</h2></div>
+            <button class="back" data-go="map" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">Facility record</div><h2 class="t" id="facTitle">Klinik Kesihatan Subang Jaya</h2></div>
           </div>
           <div class="pad">
-            <div class="card" style="background:linear-gradient(150deg,#0E7E5B,#0A5741);color:#fff;border:0">
-              <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#9FE4C6;font-weight:800">SDG 3 · Good health</div>
-              <h3 style="font-size:16px;margin:6px 0 0;line-height:1.35">Built for the people the clinic queue never reaches.</h3>
-              <p style="font-size:11.5px;line-height:1.6;color:#C9E9D9;margin:8px 0 0">Free, no install, 4 languages, works on a RM 500 phone with 4G.</p>
-            </div>
-            <div class="stack" style="margin-top:12px">
-              <div class="card"><div class="kv"><span>Pilot coverage</span><b>Klang Valley · 18+</b></div><div class="kv"><span>Partner</span><b>KKM district office</b></div><div class="kv"><span>Data sources</span><b>data.gov.my, KKM</b></div><div class="kv"><span>Cost to the user</span><b>Free</b></div></div>
-            </div>
-            <div class="card" style="margin-top:12px">
-              <h3 class="t3">What is inside this build</h3>
-              <p class="sub">A progressive web app with an offline cache, a WebGL facility layer, synthesised audio cues and browser speech for read-aloud. No tracker, no advertising, no third-party analytics.</p>
-              <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">
-                <span class="mini">WebGL / OpenGL ES 2.0</span><span class="mini">Web Audio API</span><span class="mini">Speech Synthesis</span><span class="mini">PWA offline</span>
+            <div class="card">
+              <div class="row" style="justify-content:space-between">
+                <span class="pill green">Sample record</span>
+                <span class="tiny">Illustrative date</span>
               </div>
+              <div class="kv" style="margin-top:8px"><span>Distance</span><b>1.2 km · 14 min walk</b></div>
+              <div class="kv"><span>Cost</span><b>Free for citizens</b></div>
+              <div class="kv"><span>Opening hours</span><b>Mon–Fri 8:00–17:00</b></div>
+              <div class="kv"><span>Languages spoken</span><b>Malay, English, Tamil</b></div>
+              <div class="kv"><span>Services</span><b>General, maternal, dental</b></div>
+              <div class="kv"><span>Data source</span><b>Sample dataset (KKM format)</b></div>
             </div>
-            <p class="tiny" style="margin-top:14px">ITS63504 HCI · Assignment 2 · Group 24<br>Alpha prototype, version 2.0 · November 2026</p>
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div>Phone lines are often busy before 9 am. Walking in before 8:30 avoids the longest queue.</div>
+            </div>
+            <div class="stack" style="margin-top:14px">
+              <button class="btn" data-go="nav">Directions · 14 min walk</button>
+              <button class="btn ghost" data-toast="Calling the clinic would start on a real phone.">Call clinic</button>
+              <button class="btn ghost" data-go="portal">Report wrong information</button>
+            </div>
+            <p class="tiny" style="margin-top:12px">This record is maintained by the clinic through the partner portal. Changes go live after admin review.</p>
           </div>
         </section>
       </div>
@@ -92,6 +98,6 @@
   </div>
 </div>
 
-<script src="assets/js/app.js"></script>
+<script src="../assets/js/app.js"></script>
 </body>
 </html>
