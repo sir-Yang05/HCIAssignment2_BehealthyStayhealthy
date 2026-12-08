@@ -32,7 +32,7 @@
 <section class="screen active" data-id="vitals" data-heur="P1 P6" data-name="Vitals log & trends" data-tab="off">
           <div class="hdr">
             <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <div><div class="eyebrow">Last 30 days</div><h2 class="t">Blood pressure trend</h2></div>
+            <div><div class="eyebrow">Last 30 days</div><h2 class="t">Blood pressure trend</h2><span class="demo" style="margin-top:6px">Sample readings</span></div>
           </div>
           <div class="pad">
             <div class="card">
@@ -56,13 +56,22 @@
               <div class="scale" style="padding:0 2px"><span>6 Oct</span><span>21 Oct</span><span>5 Nov</span></div>
               <div class="note" style="margin-top:10px">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-                <div>Recheck in 3 days at the same time. If it stays above 140/90, the app will suggest a clinic visit.</div>
+                <div>Recheck in 3 days at the same time. If it stays above 140/90, the app will suggest a clinic visit. These are example readings, not your medical record.</div>
               </div>
             </div>
 
-            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Recent readings</h3><a data-toast="A new reading would be added here.">Add reading</a></div>
+            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Recent readings</h3><a data-toast="A new reading would be added here: 5 Nov, 08:10, 128/82 mmHg, home cuff.">Add reading</a></div>
             <div class="stack">
-              <div class="card"><div class="kv"><span><b>5 Nov · 08:10</b></span><b>128/82</b></div><div class="kv"><span>3 Nov · 08:05</span><b>131/84</b></div><div class="kv"><span>30 Oct · 07:55</span><b>126/80</b></div></div>
+              <div class="card">
+                <div class="kv"><span><b>5 Nov · 08:10</b><br><span class="tiny">mmHg · home cuff</span></span><b>128/82</b></div>
+                <div class="kv"><span>3 Nov · 08:05 · mmHg</span><b>131/84</b></div>
+                <div class="kv"><span>30 Oct · 07:55 · mmHg</span><b>126/80</b></div>
+                <div class="row" style="gap:6px;margin-top:9px">
+                  <button class="btn ghost sm" style="flex:1" data-toast="This reading would open in an edit form: date, time, systolic, diastolic, unit.">Edit</button>
+                  <button class="btn ghost sm" style="flex:1;color:#B23232;border-color:#E7C4C4" data-toast="Deleted 5 Nov reading. Readings are removed one at a time and can be re-entered.">Delete</button>
+                </div>
+                <p class="tiny" style="margin-top:8px">Changing one reading never changes the others. A trend is a record of change, not a diagnosis from a single number.</p>
+              </div>
             </div>
           </div>
         </section>

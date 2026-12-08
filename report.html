@@ -44,6 +44,7 @@
               <span class="badge" id="scoreBadge">Good · keep going</span>
             </div>
             <p style="text-align:center;font-size:11px;color:#BFE6D3;margin:10px 24px 0;line-height:1.55">Based on 12 answers from 5 November 2026. Your answers are kept for 90 days unless you save them.</p>
+            <p style="text-align:center;font-size:9.5px;color:#9FE4C6;margin:7px 24px 0;letter-spacing:.06em">RULE-BASED WELLNESS SCORE — NOT AI, NOT A DIAGNOSIS</p>
           </div>
 
           <div class="pad" style="margin-top:14px">
@@ -60,6 +61,30 @@
             <div class="note" style="margin-top:12px">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
               <div><b>This is not a diagnosis.</b> If a symptom worries you, book a clinic visit — the summary below can be handed to the doctor.</div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <div class="row" style="justify-content:space-between"><b style="font-size:12.5px">Where the points went</b><span class="tiny">sub-scores, 0–100</span></div>
+              <div class="sublist">
+                <div class="subrow"><span>Sleep</span><div class="subbar"><i style="width:42%"></i></div><b>42</b></div>
+                <div class="subrow"><span>Stress</span><div class="subbar"><i style="width:40%"></i></div><b>40</b></div>
+                <div class="subrow"><span>Nutrition</span><div class="subbar"><i style="width:78%"></i></div><b>78</b></div>
+              </div>
+              <p class="tiny" style="margin-top:10px">Each sub-score is the same rule set applied to one block of answers. None of them is a clinical measure.</p>
+            </div>
+
+            <div class="card" style="margin-top:12px" id="coachCard">
+              <div class="row" style="justify-content:space-between">
+                <b style="font-size:12.5px">Ask the coach</b>
+                <span class="pill grey" style="font-size:8.5px">Prototype simulation</span>
+              </div>
+              <p class="tiny" style="margin-top:4px">Canned answers, not a live model. Each answer names where the guidance comes from.</p>
+              <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:9px">
+                <button class="chip" data-ask="sleep">Why is sleep first?</button>
+                <button class="chip" data-ask="salt">What about salt?</button>
+                <button class="chip" data-ask="walk">Can I just walk?</button>
+              </div>
+              <div class="coach-answer" id="coachAnswer" hidden></div>
             </div>
 
             <div class="stack" style="margin-top:14px">

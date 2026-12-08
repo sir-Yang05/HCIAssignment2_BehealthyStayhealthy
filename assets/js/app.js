@@ -313,7 +313,7 @@
     if (langEl) { setLang(langEl.dataset.lang); return; }
     if (sw) { sw.classList.toggle("on"); cue("tap"); return; }
     var chip = e.target.closest(".chip");
-    if (chip && !chip.closest(".maptop")) { chip.classList.toggle("on"); cue("tap"); return; }
+    if (chip && !chip.closest(".maptop") && !chip.hasAttribute("data-ask")) { chip.classList.toggle("on"); cue("tap"); return; }
     if (goBtn) { cue("tap"); go(goBtn.dataset.go); return; }
     if (toastBtn) { toast(toastBtn.dataset.toast); cue("tap"); return; }
     if (task) {
@@ -740,6 +740,37 @@
   var qp = location.search;
   if (qp.indexOf("panel=all") > -1) { buildAll(); if (ap) ap.classList.add("open"); }
   else if (qp.indexOf("panel=nielsen") > -1) { buildHeur(); if (hp) hp.classList.add("open"); }
+
+  /* ---------- prototype coach: canned answers, source on every reply ---------- */
+  var COACH = {
+    sleep: {
+      a: "Sleep comes first because it is the cheapest thing to change and it feeds the other two. Six hours added about four points, and short sleep tends to raise the stress you report. Pick one fixed wind-down time and keep it for a week instead of trying to catch up at the weekend.",
+      s: "Source: your own answers (6 hours, stress 6 of 10) and the rule set in this prototype. Not a diagnosis."
+    },
+    salt: {
+      a: "128/82 is inside the normal range but on the high side, so the guidance is about salt rather than medicine. The healthy-plate material asks for under one teaspoon of added salt a day, which in practice means fewer packaged sauces and instant noodles. Taste before adding salt for a week, then recheck.",
+      s: "Source: Ministry of Health healthy-plate guidance in the reviewed corpus. Not a diagnosis."
+    },
+    walk: {
+      a: "Yes. Three twelve-minute brisk walks are the plan because they fit a working day, and the evidence for that amount of movement is stronger than for a hard session you will skip. If walking hurts, the plan steps down to eight minutes and asks you to mention it at the next visit.",
+      s: "Source: WHO physical-activity guidance, adapted to the plan on this device. Not a diagnosis."
+    }
+  };
+
+  var coachCard = $("#coachCard");
+  if (coachCard) coachCard.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ask]");
+    if (!b) return;
+    var item = COACH[b.dataset.ask];
+    if (!item) return;
+    $$("[data-ask]", coachCard).forEach(function (x) { x.classList.toggle("on", x === b); });
+    var box = $("#coachAnswer");
+    if (box) {
+      box.hidden = false;
+      box.innerHTML = item.a + "<small>" + item.s + "</small>";
+    }
+    cue("tap");
+  });
 
   /* ---------- boot ---------- */
   function boot() {
