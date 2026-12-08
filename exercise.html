@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise · adaptive plan · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 15 of 32: Exercise · adaptive plan.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-screen="exercise">
+<div class="apppage">
+
+  <nav class="pagebar" aria-label="Screen navigation">
+    <a class="pnav" href="recipes.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>15<i>/32</i></b><span>Exercise · adaptive plan</span></div>
+    <a class="pnav" href="exerciseSession.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
+  </nav>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-tab="on">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+      <div class="screens" id="screens">
+<section class="screen active" data-id="exercise" data-heur="P1 P6" data-name="Exercise · adaptive plan" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">FR15 · adjusted this week</div><h2 class="t">Movement that fits your week</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:linear-gradient(140deg,#EEF9F3,#fff)">
+              <div class="row" style="justify-content:space-between">
+                <div><b style="font-size:22px;letter-spacing:-.03em">3 × 12 min</b><div class="tiny">brisk walk · moderate pace</div></div>
+                <span class="pill amber">+2 min</span>
+              </div>
+              <div class="progress" style="margin-top:10px"><i style="width:71%"></i></div>
+              <p class="tiny" style="margin-top:6px">5 of 7 sessions done last week · 71% of the weekly target</p>
+            </div>
+
+            <div class="card" style="margin-top:10px">
+              <h3 class="t3">Why it changed</h3>
+              <p class="sub">You completed five sessions, rested two days, and your blood pressure stayed at 128/82. The model added two minutes rather than a harder pace, because intensity is the part that carries risk.</p>
+              <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+                <span class="mini">5 of 7 done</span><span class="mini">BP 128/82</span><span class="mini">No pain reported</span>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:10px">
+              <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 class="t3">This week</h3><span class="tiny">target 36 min</span></div>
+              <svg viewBox="0 0 300 96" style="width:100%;height:96px" role="img" aria-label="Weekly minutes">
+                <line x1="0" y1="76" x2="300" y2="76" stroke="#DCE7E1"/>
+                <rect x="14" y="46" width="26" height="30" rx="5" fill="#BFE6D3"/>
+                <rect x="54" y="34" width="26" height="42" rx="5" fill="#8FD2B6"/>
+                <rect x="94" y="58" width="26" height="18" rx="5" fill="#D6EFE3"/>
+                <rect x="134" y="28" width="26" height="48" rx="5" fill="#8FD2B6"/>
+                <rect x="174" y="52" width="26" height="24" rx="5" fill="#BFE6D3"/>
+                <rect x="214" y="40" width="26" height="36" rx="5" fill="#8FD2B6"/>
+                <rect x="254" y="60" width="26" height="16" rx="5" fill="#E8F6EF" stroke="#BFE6D3" stroke-dasharray="3 3"/>
+                <text x="27" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Mon</text>
+                <text x="67" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Tue</text>
+                <text x="107" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Wed</text>
+                <text x="147" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Thu</text>
+                <text x="187" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Fri</text>
+                <text x="227" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Sat</text>
+                <text x="267" y="90" font-size="8" fill="#7C8F86" text-anchor="middle">Sun</text>
+              </svg>
+              <p class="tiny" style="margin-top:4px">Sunday is left open. The plan never fills all seven days.</p>
+            </div>
+
+            <div class="note" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div>Report chest pain, dizziness or breathlessness and the plan stops and asks you to call 999. It never pushes through a warning sign.</div>
+            </div>
+
+            <div class="stack" style="margin-top:12px">
+              <button class="btn" data-go="exerciseSession">Start today's session</button>
+              <button class="btn ghost" data-toast="The plan would drop to 3 × 10 min next week.">This is too hard</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="pagefoot">ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+</div>
+
+<div class="heurpanel" id="heurPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+        <h3>How the ten principles appear in this prototype</h3>
+        <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+      </div>
+      <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="heurBody"></div>
+    <p class="hp-foot">Screen numbers match the PNG renders and Appendix A. Open any screen from the list to check the evidence directly.</p>
+  </div>
+</div>
+
+<div class="allpanel" id="allPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Prototype map · 32 screens</div>
+        <h3>Every screen in this build</h3>
+        <p>Each screen is its own HTML file. Use the arrows on any page to step through them in order.</p>
+      </div>
+      <button class="hp-close" id="allClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="allgrid" id="allGrid"></div>
+    <p class="hp-foot">Keyboard: left and right arrows move between screens. Escape closes this panel.</p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

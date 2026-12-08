@@ -1,0 +1,731 @@
+(function () {
+  "use strict";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- screen table, generated from the original single file ---------- */
+  var SCREENS = [{"id": "splash", "name": "Onboarding & language", "heur": "P2 P6"}, {"id": "home", "name": "Home dashboard", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "q1", "name": "Q1–3 · Diet & water", "heur": "P5 P6 P9"}, {"id": "q2", "name": "Q4–6 · Stress & sleep", "heur": "P3 P5"}, {"id": "q3", "name": "Q7–9 · Symptoms (red flag)", "heur": "P5 P9"}, {"id": "q4", "name": "Q10–12 · Vitals", "heur": "P5 P6"}, {"id": "report", "name": "Health report (score)", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Action plan · 7 days", "heur": "P1 P6"}, {"id": "planDetail", "name": "Action detail · one tip", "heur": "P3 P8"}, {"id": "scan", "name": "Recipe · scan shelf", "heur": "P5 P6 P9"}, {"id": "scanResult", "name": "Recipe · confirm items", "heur": "P5 P6"}, {"id": "recipes", "name": "Recipe · generated meals", "heur": "P4 P6 P8"}, {"id": "exercise", "name": "Exercise · adaptive plan", "heur": "P1 P6"}, {"id": "exerciseSession", "name": "Exercise · session timer", "heur": "P1 P3"}, {"id": "calm", "name": "Calm · audio-visual entry", "heur": "P3 P8"}, {"id": "calmSession", "name": "Calm · guided session", "heur": "P1 P8"}, {"id": "calmDone", "name": "Calm · check-out", "heur": "P1 P9"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "map", "name": "Resource map (WebGL)", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Turn-by-turn route", "heur": "P1 P8"}, {"id": "hub", "name": "Health literacy hub", "heur": "P4 P6"}, {"id": "article", "name": "Module reader (audio)", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders · WhatsApp/SMS", "heur": "P3 P5"}, {"id": "history", "name": "Saved reports & data", "heur": "P3 P6"}, {"id": "settings", "name": "Accessibility settings", "heur": "P3 P7"}, {"id": "language", "name": "Language selection", "heur": "P2 P3"}, {"id": "profile", "name": "Profile & data control", "heur": "P3 P10"}, {"id": "portal", "name": "Clinic partner portal (FR13)", "heur": "P3 P7"}, {"id": "about", "name": "About & impact", "heur": "P2 P8"}];
+  var N = SCREENS.length;
+
+  function fileFor(id) { return id === "splash" ? "index.html" : id + ".html"; }
+  function posOf(id) { for (var i = 0; i < N; i++) { if (SCREENS[i].id === id) return i; } return -1; }
+  function go(id) { if (posOf(id) < 0) return; location.href = fileFor(id); }
+  function goNext() { location.href = fileFor(SCREENS[(posOf(current) + 1) % N].id); }
+  function goPrev() { location.href = fileFor(SCREENS[(posOf(current) - 1 + N) % N].id); }
+
+  var phone = $("#phone");
+  var screenEl = $(".screen");
+  var current = screenEl ? screenEl.dataset.id : "home";
+  var tabbar = $("#tabbar");
+
+  /* ---------- state that survives page changes ---------- */
+  var DEF = { lang: "en", score: 78, diet: "balanced", water: 5, stress: 6, sleep: 6,
+              bpSys: 118, symptoms: [], speakDefault: false, fs: 1, hc: false, reduce: false,
+              planDone: false };
+  var state = loadState();
+  function loadState() {
+    var s = {};
+    try { s = JSON.parse(sessionStorage.getItem("sh.state") || "{}") || {}; } catch (e) { s = {}; }
+    for (var k in DEF) { if (!(k in s)) s[k] = DEF[k]; }
+    return s;
+  }
+  function saveState() {
+    try { sessionStorage.setItem("sh.state", JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------- tabs ---------- */
+  var TABS = [
+    { id: "home", label: "Home" },
+    { id: "assess", label: "Check" },
+    { id: "plan", label: "Plan" },
+    { id: "map", label: "Map" },
+    { id: "hub", label: "Library" }
+  ];
+  var ICON = {
+    home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+    assess: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    plan: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    map: '<path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    hub: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+  };
+  if (tabbar) {
+    tabbar.innerHTML = TABS.map(function (t) {
+      return '<button data-go="' + t.id + '" data-tabbtn="' + t.id + '" aria-label="' + t.label + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICON[t.id] + "</svg>" +
+        "<span data-tablabel>" + t.label + "</span></button>";
+    }).join("");
+  }
+
+  /* ---------- audio ---------- */
+  var actx = null;
+  function ctx() {
+    if (!actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+    }
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  }
+  function tone(freq, dur, type, gain) {
+    var c = ctx(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "triangle";
+    o.frequency.value = freq;
+    g.gain.value = 0;
+    o.connect(g); g.connect(c.destination);
+    var t = c.currentTime;
+    g.gain.linearRampToValueAtTime(gain || 0.045, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.09));
+    o.start(t); o.stop(t + (dur || 0.09) + 0.02);
+  }
+  function cue(kind) {
+    if (document.body.classList.contains("reduce")) return;
+    if (kind === "ok") { tone(660, 0.08, "sine", 0.05); setTimeout(function () { tone(880, 0.12, "sine", 0.045); }, 80); }
+    else if (kind === "warn") { tone(240, 0.16, "sawtooth", 0.035); }
+    else { tone(520, 0.05, "triangle", 0.03); }
+  }
+  function speak(text, el) {
+    if (!("speechSynthesis" in window)) { toast("Read-aloud is not available in this browser."); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = state.lang === "ms" ? "ms-MY" : (state.lang === "zh" ? "zh-CN" : "en-MY");
+    u.rate = 0.98; u.pitch = 1;
+    var wrap = el ? el.closest(".readbar, .partner") : null;
+    var wave = wrap ? wrap.querySelector(".wave") : null;
+    if (wave) wave.classList.add("on");
+    if (el) el.classList.add("playing");
+    u.onend = u.onerror = function () {
+      if (wave) wave.classList.remove("on");
+      if (el) el.classList.remove("playing");
+    };
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $("#toast"), toastT = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove("show"); }, 2300);
+  }
+
+  /* ---------- webgl ---------- */
+  var GLSTORE = new WeakMap();
+  var VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}";
+  function glInit(canvas, frag) {
+    if (!canvas) return null;
+    if (GLSTORE.has(canvas)) return GLSTORE.get(canvas);
+    var gl = null;
+    try { gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false }); } catch (e) { gl = null; }
+    if (!gl) { GLSTORE.set(canvas, null); return null; }
+    function sh(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+      return s;
+    }
+    var vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, frag);
+    if (!vs || !fs) { GLSTORE.set(canvas, null); return null; }
+    var p = gl.createProgram();
+    gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { GLSTORE.set(canvas, null); return null; }
+    gl.useProgram(p);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(p, "a");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    var o = { gl: gl, p: p, u: function (n) { return gl.getUniformLocation(p, n); } };
+    GLSTORE.set(canvas, o);
+    return o;
+  }
+
+  var RING_FRAG = [
+    "precision highp float;",
+    "uniform vec2 uRes;uniform float uP;uniform vec3 uCol;",
+    "void main(){",
+    " vec2 uv=(gl_FragCoord.xy-uRes*0.5)/(min(uRes.x,uRes.y)*0.5);",
+    " float d=length(uv);float r=0.78;",
+    " float a=mod(atan(uv.y,uv.x)+1.5707963+6.2831853,6.2831853);",
+    " float p=clamp(uP,0.0,1.0);",
+    " float on=step(a,p*6.2831853)*step(0.0005,p);",
+    " float ring=smoothstep(0.20,0.13,abs(d-r));",
+    " float glow=smoothstep(0.42,0.0,abs(d-r))*0.40*on;",
+    " float track=smoothstep(0.16,0.11,abs(d-r))*0.16;",
+    " float al=ring*on+glow+track;",
+    " gl_FragColor=vec4(uCol,al);",
+    "}"
+  ].join("\n");
+
+  function ring2D(cv, p, col) {
+    var c = cv.getContext("2d"); if (!c) return;
+    var w = cv.width, h = cv.height, r = Math.min(w, h) / 2 * 0.78, cx = w / 2, cy = h / 2;
+    c.clearRect(0, 0, w, h);
+    c.lineCap = "round";
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2);
+    c.strokeStyle = col.replace("rgb", "rgba").replace(")", ",0.14)");
+    c.lineWidth = Math.max(6, w * 0.032); c.stroke();
+    c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, Math.min(1, p)));
+    c.strokeStyle = col; c.lineWidth = Math.max(7, w * 0.036); c.stroke();
+  }
+  function drawRing(sel, p, rgb) {
+    var cv = typeof sel === "string" ? $(sel) : sel;
+    if (!cv) return;
+    var w = cv.width, h = cv.height;
+    var o = glInit(cv, RING_FRAG);
+    if (!o) { ring2D(cv, p, "rgb(" + rgb.join(",") + ")"); return; }
+    var gl = o.gl;
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(o.p);
+    gl.uniform2f(o.u("uRes"), w, h);
+    gl.uniform1f(o.u("uP"), p);
+    gl.uniform3f(o.u("uCol"), rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  var MAP_FRAG = [
+    "precision highp float;",
+    "uniform vec2 uRes;uniform float uT;",
+    "float ln(float x,float c,float w){return smoothstep(w,0.0,abs(x-c));}",
+    "void main(){",
+    " vec2 uv=gl_FragCoord.xy/uRes;",
+    " vec3 bg=mix(vec3(0.918,0.953,0.929),vec3(0.867,0.922,0.894),uv.y);",
+    " vec2 g=abs(fract(uv*vec2(9.0,14.0))-0.5);",
+    " float blocks=smoothstep(0.42,0.5,max(g.x,g.y))*0.05;",
+    " float r1=ln(uv.y,0.30,0.013)+ln(uv.y,0.71,0.009);",
+    " float r2=ln(uv.x,0.26,0.011)+ln(uv.x,0.64,0.013);",
+    " float r3=ln(uv.y-0.52*uv.x,0.16,0.009);",
+    " float roads=clamp(r1+r2+r3,0.0,1.0);",
+    " vec3 col=bg+blocks*vec3(0.0,0.05,0.03);",
+    " col=mix(col,vec3(0.80,0.87,0.84),roads*0.35);",
+    " col=mix(col,vec3(1.0),roads*0.72);",
+    " float park=step(length((uv-vec2(0.60,0.34))*vec2(1.0,1.45)),0.11);",
+    " col=mix(col,vec3(0.78,0.92,0.82),park*0.95);",
+    " float water=step(length((uv-vec2(0.16,0.86))*vec2(1.0,1.6)),0.09);",
+    " col=mix(col,vec3(0.80,0.90,0.95),water*0.9);",
+    " gl_FragColor=vec4(col,1.0);",
+    "}"
+  ].join("\n");
+
+  function map2D(cv) {
+    var c = cv.getContext("2d"); if (!c) return;
+    var w = cv.width, h = cv.height;
+    var grd = c.createLinearGradient(0, 0, 0, h);
+    grd.addColorStop(0, "#EAF3ED"); grd.addColorStop(1, "#DDECE4");
+    c.fillStyle = grd; c.fillRect(0, 0, w, h);
+    c.fillStyle = "rgba(199,229,211,.85)";
+    c.beginPath(); c.ellipse(w * 0.60, h * 0.34, w * 0.16, h * 0.16 * 1.45, 0, 0, 7); c.fill();
+    c.strokeStyle = "#F7FBF9"; c.lineWidth = Math.max(6, w * 0.028);
+    [[0.30], [0.71]].forEach(function (y) { c.beginPath(); c.moveTo(0, h * y[0]); c.lineTo(w, h * y[0]); c.stroke(); });
+    [[0.26], [0.64]].forEach(function (x) { c.beginPath(); c.moveTo(w * x[0], 0); c.lineTo(w * x[0], h); c.stroke(); });
+    c.strokeStyle = "rgba(214,232,222,.9)"; c.lineWidth = Math.max(3, w * 0.012);
+    c.beginPath(); c.moveTo(0, h * 0.8); c.lineTo(w, h * 0.32); c.stroke();
+  }
+  function drawMap(cv) {
+    if (!cv) return;
+    var o = glInit(cv, MAP_FRAG);
+    if (!o) { map2D(cv); return; }
+    var gl = o.gl;
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.useProgram(o.p);
+    gl.uniform2f(o.u("uRes"), cv.width, cv.height);
+    gl.uniform1f(o.u("uT"), 0.0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  var CALM_FRAG = [
+    "precision mediump float;",
+    "uniform vec2 uRes;uniform float uB;",
+    "void main(){",
+    " vec2 uv=(gl_FragCoord.xy-uRes*0.5)/min(uRes.x,uRes.y);",
+    " float d=length(uv);",
+    " float r=mix(0.16,0.40,uB);",
+    " float body=1.0-smoothstep(r*0.16,r,d);",
+    " vec3 col=mix(vec3(0.027,0.137,0.102),vec3(0.118,0.620,0.443),body);",
+    " float halo=(1.0-smoothstep(r*0.92,r*1.65,d))*0.34;",
+    " col+=vec3(0.25,0.90,0.62)*halo;",
+    " float vig=1.0-smoothstep(0.30,1.05,length(uv));",
+    " vec3 base=vec3(0.027,0.137,0.102);",
+    " gl_FragColor=vec4(mix(base,col,vig),1.0);",
+    "}"
+  ].join("\n");
+
+  function drawCalm(b) {
+    var cv = $("#calmGl"); if (!cv) return;
+    var w = cv.width, h = cv.height;
+    var o = glInit(cv, CALM_FRAG);
+    if (!o) {
+      var c = cv.getContext("2d"); if (!c) return;
+      c.fillStyle = "#07231A"; c.fillRect(0, 0, w, h);
+      var rr = Math.min(w, h) * (0.16 + 0.24 * b) * 1.6;
+      var g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, rr);
+      g.addColorStop(0, "rgba(30,158,113,.95)");
+      g.addColorStop(0.55, "rgba(18,110,79,.50)");
+      g.addColorStop(1, "rgba(7,35,26,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(w / 2, h / 2, rr, 0, 7); c.fill();
+      return;
+    }
+    var gl = o.gl;
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(o.p);
+    gl.uniform2f(o.u("uRes"), w, h);
+    gl.uniform1f(o.u("uB"), b);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- score ---------- */
+  function computeScore() {
+    var dietPen = { balanced: 0, carb: 6, fried: 11, skip: 9, unsure: 2 }[state.diet] || 0;
+    var sleepPen = state.sleep < 7 ? (7 - state.sleep) * 4 : 0;
+    var stressPen = state.stress * 2;
+    var waterPen = Math.max(0, 8 - state.water) * 2;
+    var sys = parseFloat(state.bpSys) || 0;
+    var bpPen = sys >= 140 ? 8 : (sys >= 130 ? 4 : 0);
+    var s = 100 - dietPen - sleepPen - stressPen - waterPen - bpPen;
+    return Math.max(28, Math.min(99, Math.round(s)));
+  }
+  function badgeFor(s) {
+    if (s >= 85) return "Excellent · keep it up";
+    if (s >= 70) return "Good · keep going";
+    if (s >= 55) return "Fair · one change helps";
+    return "Needs attention · see a clinic";
+  }
+
+  /* ---------- delegated clicks ---------- */
+  document.addEventListener("click", function (e) {
+    var goBtn = e.target.closest("[data-go]");
+    var toastBtn = e.target.closest("[data-toast]");
+    var speakBtn = e.target.closest("[data-speak]");
+    var task = e.target.closest("[data-task]");
+    var sw = e.target.closest(".sw");
+    var opt = e.target.closest(".opt");
+    var langEl = e.target.closest("[data-lang]");
+
+    if (speakBtn) { speak(speakBtn.dataset.speak, speakBtn); return; }
+    if (langEl) { setLang(langEl.dataset.lang); return; }
+    if (sw) { sw.classList.toggle("on"); cue("tap"); return; }
+    var chip = e.target.closest(".chip");
+    if (chip && !chip.closest(".maptop")) { chip.classList.toggle("on"); cue("tap"); return; }
+    if (goBtn) { cue("tap"); go(goBtn.dataset.go); return; }
+    if (toastBtn) { toast(toastBtn.dataset.toast); cue("tap"); return; }
+    if (task) {
+      task.classList.toggle("done");
+      task.querySelector(".st").textContent = task.classList.contains("done") ? "Done" : "2 pm";
+      cue("ok");
+      return;
+    }
+    if (opt && opt.hasAttribute("data-lang")) { setLang(opt.dataset.lang); }
+    else if (opt && opt.hasAttribute("data-val")) {
+      $$(".opt", opt.parentNode).forEach(function (o) { o.classList.remove("on"); });
+      opt.classList.add("on");
+      state.diet = opt.dataset.val;
+      saveState();
+      cue("tap");
+      return;
+    }
+    else if (opt) {
+      $$(".opt", opt.parentNode).forEach(function (o) { o.classList.remove("on"); });
+      opt.classList.add("on"); cue("tap");
+    }
+  });
+
+  /* ---------- questionnaire ---------- */
+  $$("[data-water]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = parseInt(b.dataset.water, 10);
+      state.water = Math.max(0, Math.min(12, state.water + d));
+      saveState();
+      var v = $("#waterVal"); if (v) v.textContent = state.water;
+      cue("tap");
+    });
+  });
+  $$("[data-sleep]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = parseInt(b.dataset.sleep, 10);
+      state.sleep = Math.max(3, Math.min(12, state.sleep + d));
+      saveState();
+      var v = $("#sleepVal"); if (v) v.textContent = state.sleep;
+      cue("tap");
+    });
+  });
+  var STRESS_LABELS = ["Calm", "Calm", "Mild", "Mild", "Moderate", "Moderate", "Fairly stressed", "High", "High", "Very high", "Overwhelmed"];
+  var sr = $("#stressRange");
+  if (sr) sr.addEventListener("input", function () {
+    state.stress = parseInt(sr.value, 10);
+    saveState();
+    var v = $("#stressVal"); if (v) v.textContent = state.stress;
+    var l = $("#stressLabel"); if (l) l.textContent = STRESS_LABELS[state.stress];
+  });
+  $$("[data-sym] input").forEach(function (i) {
+    i.addEventListener("change", function () {
+      i.closest(".check").classList.toggle("on", i.checked);
+      state.symptoms = $$("[data-sym] input:checked").map(function (x) { return x.value; });
+      saveState();
+      cue("tap");
+    });
+  });
+  var bp = $("#bpSys");
+  if (bp) bp.addEventListener("input", function () {
+    state.bpSys = parseFloat(bp.value) || 0;
+    saveState();
+  });
+
+  /* ---------- generate report ---------- */
+  var gen = $("#genReport");
+  if (gen) gen.addEventListener("click", function () {
+    state.symptoms = $$("[data-sym] input:checked").map(function (x) { return x.value; });
+    var flagged = state.symptoms.some(function (v) { return v === "chest" || v === "breath" || v === "faint"; });
+    if (flagged) { saveState(); cue("warn"); go("redflag"); return; }
+    state.score = computeScore();
+    saveState();
+    cue("ok");
+    go("report");
+  });
+
+  /* ---------- plan ---------- */
+  var mark = $("#markDone");
+  if (mark) mark.addEventListener("click", function () {
+    state.planDone = true;
+    saveState();
+    toast("Nice — today is complete.");
+    cue("ok");
+    setTimeout(function () { go("plan"); }, 620);
+  });
+
+  /* ---------- map ---------- */
+  var FACS = [
+    { n: "Klinik Kesihatan Subang Jaya", m: "1.2 km · Free · Open until 5:00 pm · Malay, English, Tamil", t: "Verified", c: "green" },
+    { n: "Subang Community Sports Park", m: "2.8 km · Free · Open 6:00 am – 10:00 pm · Outdoor track", t: "Free", c: "green" },
+    { n: "Arena Fitness SS15", m: "4.1 km · RM 12 per visit · Open 7:00 am – 11:00 pm", t: "Paid", c: "amber" },
+    { n: "Klinik Desa Puchong", m: "3.6 km · Free · Open until 4:30 pm · Malay, English", t: "Verified", c: "green" }
+  ];
+  $$(".marker").forEach(function (mk) {
+    mk.addEventListener("click", function () {
+      var f = FACS[parseInt(mk.dataset.fac, 10)] || FACS[0];
+      $$(".marker").forEach(function (x) { x.classList.remove("on"); });
+      mk.classList.add("on");
+      var a = $("#facName"); if (a) a.textContent = f.n;
+      var b2 = $("#facMeta"); if (b2) b2.textContent = f.m;
+      var tag = $("#facTag");
+      if (tag) { tag.textContent = f.t; tag.className = "pill " + f.c; }
+      var ft = $("#facTitle"); if (ft) ft.textContent = f.n;
+      cue("tap");
+    });
+  });
+  $$("[data-filter]").forEach(function (ch) {
+    ch.addEventListener("click", function () {
+      $$("[data-filter]").forEach(function (x) { x.classList.remove("on"); });
+      ch.classList.add("on");
+      var f = ch.dataset.filter;
+      $$(".marker").forEach(function (mk) {
+        var show = f === "all" || mk.dataset.kind === f || (f === "free" && mk.dataset.kind !== "gym");
+        mk.style.display = show ? "" : "none";
+      });
+      cue("tap");
+    });
+  });
+
+  /* ---------- route overlay ---------- */
+  (function () {
+    var canvas = $("#navgl"); if (!canvas) return;
+    var wrap = canvas.parentNode;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 390 300");
+    svg.setAttribute("style", "position:absolute;inset:0;width:100%;height:100%;z-index:4");
+    svg.innerHTML =
+      '<path d="M86 236 L86 168 Q86 148 108 148 L226 148 Q248 148 248 126 L248 74" fill="none" stroke="#0B6E4F" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" opacity=".92"/>' +
+      '<circle cx="86" cy="236" r="7" fill="#0B6E4F" stroke="#fff" stroke-width="3"/>' +
+      '<circle cx="248" cy="74" r="8" fill="#F5A524" stroke="#fff" stroke-width="3"/>';
+    wrap.appendChild(svg);
+  })();
+
+  /* ---------- reader text size ---------- */
+  $$("#textSize button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("#textSize button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      var scale = parseFloat(b.dataset.size);
+      var body = $("#readerBody");
+      if (body) body.style.fontSize = (13.5 * scale) + "px";
+      cue("tap");
+    });
+  });
+
+  /* ---------- accessibility settings ---------- */
+  function applyPrefs() {
+    if (state.fs && state.fs !== 1) {
+      document.documentElement.style.fontSize = (16 * state.fs) + "px";
+      document.body.classList.toggle("bigtext", state.fs > 1.08);
+    }
+    document.body.classList.toggle("hc", !!state.hc);
+    document.body.classList.toggle("reduce", !!state.reduce);
+  }
+  var fsR = $("#fsRange");
+  if (fsR) fsR.addEventListener("input", function () {
+    state.fs = parseFloat(fsR.value);
+    saveState();
+    document.documentElement.style.fontSize = (16 * state.fs) + "px";
+    document.body.classList.toggle("bigtext", state.fs > 1.08);
+  });
+  var sc = $("#swContrast");
+  if (sc) sc.addEventListener("click", function () {
+    state.hc = !state.hc; saveState();
+    document.body.classList.toggle("hc", state.hc);
+  });
+  var sm = $("#swMotion");
+  if (sm) sm.addEventListener("click", function () {
+    state.reduce = !state.reduce; saveState();
+    document.body.classList.toggle("reduce", state.reduce);
+  });
+  var ss = $("#swSpeak");
+  if (ss) ss.addEventListener("click", function () {
+    state.speakDefault = !state.speakDefault; saveState();
+  });
+
+  /* ---------- language ---------- */
+  var L = {
+    en: { home: "Home", assess: "Check", plan: "Plan", map: "Map", hub: "Library" },
+    ms: { home: "Utama", assess: "Semak", plan: "Pelan", map: "Peta", hub: "Pustaka" },
+    zh: { home: "首页", assess: "检查", plan: "计划", map: "地图", hub: "资料库" },
+    ta: { home: "முகப்பு", assess: "பரிசோதனை", plan: "திட்டம்", map: "வரைபடம்", hub: "நூலகம்" }
+  };
+  function setLang(lang, silent) {
+    state.lang = lang;
+    saveState();
+    $$("#tabbar [data-tablabel]").forEach(function (el, i) {
+      el.textContent = L[lang][TABS[i].id];
+    });
+    $$("#langList .opt").forEach(function (o) {
+      o.classList.toggle("on", o.dataset.lang === lang);
+      var pill = o.querySelector(".pill");
+      if (pill) {
+        pill.textContent = o.dataset.lang === lang ? "Active" : "";
+        if (!pill.textContent) pill.remove();
+      }
+    });
+    $$("#langgrid button").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === lang); });
+    if (silent) return;
+    cue("ok");
+    toast(lang === "ms" ? "Bahasa Malaysia dipilih (demo: label sahaja)." :
+          lang === "zh" ? "已切换到中文界面（演示：仅标签）" :
+          "Interface language set to English.");
+  }
+
+  /* ---------- calm session ---------- */
+  var calmTimer = null, calmRAF = null, calmLeft = 180, calmSoundOn = true, calmMinutes = 3;
+
+  function calmClock() {
+    var m = Math.floor(Math.max(0, calmLeft) / 60), s = Math.max(0, calmLeft) % 60;
+    var el = $("#calmTime");
+    if (el) el.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function stopCalm() {
+    if (calmTimer) { clearInterval(calmTimer); calmTimer = null; }
+    if (calmRAF) { cancelAnimationFrame(calmRAF); calmRAF = null; }
+  }
+  function startCalm() {
+    stopCalm();
+    calmLeft = calmMinutes * 60;
+    calmClock();
+    var phases = [["Breathe in", 4], ["Hold", 2], ["Breathe out", 6]];
+    var idx = 0, count = phases[0][1];
+    var ph = $("#calmPhase"), cn = $("#calmCount");
+    if (ph) ph.textContent = phases[0][0];
+    if (cn) cn.textContent = count;
+    calmTimer = setInterval(function () {
+      calmLeft--;
+      count--;
+      if (count <= 0) {
+        idx = (idx + 1) % phases.length;
+        count = phases[idx][1];
+        if (ph) ph.textContent = phases[idx][0];
+        if (calmSoundOn && !document.body.classList.contains("reduce")) {
+          tone(idx === 0 ? 392 : (idx === 1 ? 330 : 262), 0.55, "sine", 0.012);
+        }
+      }
+      if (cn) cn.textContent = count;
+      calmClock();
+      if (calmLeft <= 0) { stopCalm(); go("calmDone"); }
+    }, 1000);
+
+    var t0 = performance.now();
+    function frame(t) {
+      var el2 = (t - t0) / 1000, cycle = el2 % 12, b;
+      if (cycle < 4) b = cycle / 4;
+      else if (cycle < 6) b = 1;
+      else b = 1 - (cycle - 6) / 6;
+      drawCalm(document.body.classList.contains("reduce") ? 0.62 : b);
+      calmRAF = requestAnimationFrame(frame);
+    }
+    drawCalm(0.2);
+    calmRAF = requestAnimationFrame(frame);
+  }
+
+  var csBtn = $("#calmSound");
+  if (csBtn) csBtn.addEventListener("click", function () {
+    calmSoundOn = !calmSoundOn;
+    csBtn.textContent = calmSoundOn ? "Sound on" : "Sound off";
+  });
+  $$("#calmDur button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("#calmDur button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      calmMinutes = parseInt(b.dataset.min, 10) || 3;
+      cue("tap");
+    });
+  });
+
+  /* ---------- Nielsen coverage panel ---------- */
+  var PRINCIPLES = [
+    ["1", "Visibility of system status",
+      "The step bar and the written position (4 of 12), the selected state that survives the tap, the saved-on-device badge and the 2 of 3 plan ring all tell the user where they are and whether the last action worked."],
+    ["2", "Match between system and the real world",
+      "Glasses of water, stress out of ten, walking minutes, cost bands and a good or fair badge replace clinical vocabulary and percentiles."],
+    ["3", "User control and freedom",
+      "Every screen after the first has a back control, the check can be paused, the plan is editable and the emergency screen offers a genuine way back."],
+    ["4", "Consistency and standards",
+      "One header pattern, one solid primary button per screen, the same five tabs in the same order, and platform controls rather than invented ones."],
+    ["5", "Error prevention",
+      "Checkboxes for symptoms, a bounded stress slider, a plausible-range check on blood pressure and a not-sure option on every question."],
+    ["6", "Recognition rather than recall",
+      "Each finding restates the sleep hours, stress level and reading that produced it, and the facility sheet repeats name, hours and distance beside the action."],
+    ["7", "Flexibility and efficiency of use",
+      "A guest path and a saved path, map plus list, three text-size presets, keyboard control and read-aloud for users who do not read comfortably."],
+    ["8", "Aesthetic and minimalist design",
+      "One headline, one action, no advertisements, banners or carousels; three findings on the report and three actions in the plan."],
+    ["9", "Help users recognise, diagnose and recover from errors",
+      "Messages name the problem and the recovery step in plain language, and a wrong facility record can be reported from the record itself."],
+    ["10", "Help and documentation",
+      "A pre-check briefing states time, privacy and limits, each question carries one line of help, and the library explains the reasoning in text and audio."]
+  ];
+
+  function buildHeur() {
+    var body = $("#heurBody");
+    if (!body) return;
+    body.innerHTML = PRINCIPLES.map(function (pr) {
+      var num = pr[0];
+      var scr = SCREENS.filter(function (s) {
+        return (" " + (s.heur || "") + " ").indexOf(" P" + num + " ") > -1;
+      }).map(function (s) {
+        var i = posOf(s.id);
+        return String(i + 1).padStart(2, "0") + " " + (s.name.split("·")[0] || "").trim();
+      }).join("  ·  ");
+      return '<div class="hp-row"><div><b>' + num + ". " + pr[1] + "</b><small>Nielsen heuristic " + num +
+        '</small></div><div><p>' + pr[2] + '</p><span class="scr">' + scr + "</span></div></div>";
+    }).join("");
+  }
+
+  var hp = $("#heurPanel");
+  var hb = $("#heurBtn");
+  if (hb) hb.addEventListener("click", function () { buildHeur(); hp.classList.add("open"); });
+  var hc = $("#heurClose");
+  if (hc) hc.addEventListener("click", function () { hp.classList.remove("open"); });
+  if (hp) hp.addEventListener("click", function (e) { if (e.target === hp) hp.classList.remove("open"); });
+
+  /* ---------- all screens panel ---------- */
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function buildAll() {
+    var grid = $("#allGrid");
+    if (!grid || grid.dataset.built) return;
+    grid.innerHTML = SCREENS.map(function (s, i) {
+      return '<a href="' + fileFor(s.id) + '"' + (s.id === current ? ' class="on"' : "") + ">" +
+        "<b>" + String(i + 1).padStart(2, "0") + "</b><span>" + esc(s.name) + "</span></a>";
+    }).join("");
+    grid.dataset.built = "1";
+  }
+  var ap = $("#allPanel");
+  var ab = $("#allBtn");
+  if (ab) ab.addEventListener("click", function () { buildAll(); ap.classList.add("open"); });
+  var ac = $("#allClose");
+  if (ac) ac.addEventListener("click", function () { ap.classList.remove("open"); });
+  if (ap) ap.addEventListener("click", function (e) { if (e.target === ap) ap.classList.remove("open"); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (hp) hp.classList.remove("open");
+      if (ap) ap.classList.remove("open");
+      return;
+    }
+    if (e.key === "ArrowRight") goNext();
+    if (e.key === "ArrowLeft") goPrev();
+  });
+
+  /* deep link used for screenshots and for linking straight to a panel */
+  var qp = location.search;
+  if (qp.indexOf("panel=all") > -1) { buildAll(); if (ap) ap.classList.add("open"); }
+  else if (qp.indexOf("panel=nielsen") > -1) { buildHeur(); if (hp) hp.classList.add("open"); }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    if (!screenEl) return;
+
+    var strip = screenEl.dataset.strip || "";
+    var sb = $("#statusbg");
+    if (sb) sb.style.background = strip || "#F5FAF7";
+    if (phone) {
+      phone.dataset.tab = screenEl.dataset.tab === "on" ? "on" : "off";
+      phone.classList.toggle("dark", !!strip);
+    }
+    var sel = screenEl.dataset.tabsel || "";
+    $$("#tabbar button").forEach(function (b) { b.classList.toggle("on", b.dataset.tabbtn === sel); });
+
+    applyPrefs();
+    if (state.lang !== "en") setLang(state.lang, true);
+
+    /* restore any control that belongs to this page */
+    if (current === "q1") { var wv = $("#waterVal"); if (wv) wv.textContent = state.water; }
+    if (current === "q2") {
+      var sl = $("#sleepVal"); if (sl) sl.textContent = state.sleep;
+      var rb = $("#stressRange"); if (rb) rb.value = state.stress;
+      var sv = $("#stressVal"); if (sv) sv.textContent = state.stress;
+      var slab = $("#stressLabel"); if (slab) slab.textContent = STRESS_LABELS[state.stress];
+    }
+    if (current === "q3") {
+      $$("[data-sym] input").forEach(function (i) {
+        i.checked = state.symptoms.indexOf(i.value) > -1;
+        i.closest(".check").classList.toggle("on", i.checked);
+      });
+    }
+    if (current === "q4") { var b4 = $("#bpSys"); if (b4) b4.value = state.bpSys; }
+    if (current === "settings") {
+      if (fsR) fsR.value = state.fs;
+      if (sc) sc.classList.toggle("on", !!state.hc);
+      if (sm) sm.classList.toggle("on", !!state.reduce);
+      if (ss) ss.classList.toggle("on", !!state.speakDefault);
+    }
+
+    if (current === "home") {
+      var hs = $("#heroScore"); if (hs) hs.textContent = state.score;
+      drawRing("#heroRing", state.score / 100, [143, 240, 196]);
+    }
+    if (current === "report") {
+      if (!state.score) state.score = computeScore();
+      var bs = $("#bigScore"); if (bs) bs.textContent = state.score;
+      var bg = $("#scoreBadge"); if (bg) bg.textContent = badgeFor(state.score);
+      drawRing("#bigRing", state.score / 100, [143, 240, 196]);
+    }
+    if (current === "plan") {
+      if (state.planDone) {
+        var pct = $("#planPct"); if (pct) pct.textContent = "3/3";
+        var bar = $("#planBar"); if (bar) bar.style.width = "100%";
+        drawRing("#planRing", 1, [11, 110, 79]);
+      } else {
+        drawRing("#planRing", 2 / 3, [11, 110, 79]);
+      }
+    }
+    if (current === "exerciseSession") drawRing("#exRing", 0.32, [11, 110, 79]);
+
+    if (current === "calmSession") startCalm();
+    drawMap($("#mapgl"));
+  }
+
+  boot();
+})();

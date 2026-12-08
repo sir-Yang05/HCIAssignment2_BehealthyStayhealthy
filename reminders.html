@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reminders · WhatsApp/SMS · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 26 of 32: Reminders · WhatsApp/SMS.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-screen="reminders">
+<div class="apppage">
+
+  <nav class="pagebar" aria-label="Screen navigation">
+    <a class="pnav" href="article.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>26<i>/32</i></b><span>Reminders · WhatsApp/SMS</span></div>
+    <a class="pnav" href="history.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
+  </nav>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-tab="off">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+      <div class="screens" id="screens">
+<section class="screen active" data-id="reminders" data-heur="P3 P5" data-name="Reminders · WhatsApp/SMS" data-tab="off">
+          <div class="hdr">
+            <button class="back" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">No app install needed</div><h2 class="t">Reminders</h2></div>
+          </div>
+          <div class="pad">
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="srow"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-9A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><b>WhatsApp messages</b><small>Main channel</small></div><button class="sw on" style="margin-left:auto" data-sw aria-label="WhatsApp reminders"><i></i></button></div>
+              <div class="srow"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>SMS fallback</b><small>If WhatsApp is not installed</small></div><span class="pill grey">On</span></div>
+              <div class="srow"><div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><div><b>Quiet hours</b><small>Nothing between these times</small></div><span class="right">10 pm – 7 am</span></div>
+            </div>
+
+            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Scheduled</h3><a data-toast="Reminder added for 8:00 pm.">Add</a></div>
+            <div class="stack">
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12.5px">Drink water</b><div class="tiny">Daily · 9:00 am, 1 pm, 4 pm</div></div><button class="sw on" data-sw aria-label="Water reminder"><i></i></button></div>
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12.5px">Post-lunch walk</b><div class="tiny">Mon–Fri · 1:30 pm</div></div><button class="sw on" data-sw aria-label="Walk reminder"><i></i></button></div>
+              <div class="card row" style="justify-content:space-between"><div><b style="font-size:12.5px">Wind down</b><div class="tiny">Daily · 10:30 pm</div></div><button class="sw" data-sw aria-label="Sleep reminder"><i></i></button></div>
+            </div>
+            <button class="btn ghost" style="margin-top:12px" data-toast="Test message sent to WhatsApp.">Send a test message</button>
+            <p class="tiny" style="margin-top:10px">Messages never contain your score. They only remind you, so a shared phone does not leak health data.</p>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="pagefoot">ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+</div>
+
+<div class="heurpanel" id="heurPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+        <h3>How the ten principles appear in this prototype</h3>
+        <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+      </div>
+      <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="heurBody"></div>
+    <p class="hp-foot">Screen numbers match the PNG renders and Appendix A. Open any screen from the list to check the evidence directly.</p>
+  </div>
+</div>
+
+<div class="allpanel" id="allPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Prototype map · 32 screens</div>
+        <h3>Every screen in this build</h3>
+        <p>Each screen is its own HTML file. Use the arrows on any page to step through them in order.</p>
+      </div>
+      <button class="hp-close" id="allClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="allgrid" id="allGrid"></div>
+    <p class="hp-foot">Keyboard: left and right arrows move between screens. Escape closes this panel.</p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

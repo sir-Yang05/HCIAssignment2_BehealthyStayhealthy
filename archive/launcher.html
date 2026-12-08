@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stay-Healthy · ITS63504 HCI Assignment 2 · Group 24</title>
+<style>
+  :root{
+    --green:#0B6E4F; --green2:#12946A; --mint:#E8F6EF;
+    --ink:#0E1B16; --muted:#5D6E67; --line:#DCE7E1;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:radial-gradient(900px 520px at 15% -10%,#123a2c,#0a1712 55%,#08120e 100%);
+    display:grid; place-items:center; padding:36px 22px;
+  }
+  .card{
+    width:min(980px,100%); background:#F7FBF8; border-radius:22px; overflow:hidden;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.8); border:1px solid rgba(255,255,255,.08);
+  }
+  header{
+    padding:26px 30px 24px; color:#fff;
+    background:linear-gradient(150deg,#0E7E5B,#0A5741 70%);
+    display:flex; align-items:center; gap:16px;
+  }
+  .mark{
+    width:52px; height:52px; border-radius:16px; flex:0 0 auto;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.24);
+    display:grid; place-items:center;
+  }
+  header h1{margin:0; font-size:22px; letter-spacing:-.02em}
+  header p{margin:5px 0 0; font-size:12px; color:#BFE6D3}
+  main{padding:26px 30px 30px}
+  .primary{
+    display:flex; align-items:center; gap:14px; text-decoration:none;
+    background:var(--green); color:#fff; border-radius:16px; padding:18px 20px;
+    box-shadow:0 18px 30px -20px rgba(11,110,79,.95); transition:.15s;
+  }
+  .primary:hover{background:#0a6146; transform:translateY(-1px)}
+  .primary b{font-size:15px; display:block}
+  .primary small{display:block; font-size:11.5px; color:#C9E9D9; margin-top:3px}
+  .primary span{margin-left:auto; font-size:12px; font-weight:700; color:#C9E9D9}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:16px}
+  a.tile{
+    display:block; text-decoration:none; color:inherit; background:#fff;
+    border:1px solid var(--line); border-radius:14px; padding:14px 15px; transition:.15s;
+  }
+  a.tile:hover{border-color:#AEDDC7; background:#FBFEFC; transform:translateY(-1px)}
+  .tile b{font-size:12.5px; display:block}
+  .tile small{display:block; font-size:10.5px; color:var(--muted); margin-top:4px; line-height:1.45}
+  .tag{
+    display:inline-block; font-size:9px; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase; padding:3px 7px; border-radius:6px;
+    background:var(--mint); color:var(--green); margin-bottom:8px;
+  }
+  .note{
+    margin-top:18px; padding:12px 14px; border-radius:12px;
+    background:#FFF8E9; border:1px solid #F2DFB4; font-size:11.5px; line-height:1.6; color:#7A5A12;
+  }
+  .note b{color:#5E450D}
+  footer{
+    padding:14px 30px 20px; border-top:1px solid var(--line);
+    font-size:10.5px; color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <div class="mark">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>
+        <path d="M9 11.5l2 2 4-4"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Stay-Healthy</h1>
+      <p>ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+    </div>
+  </header>
+
+  <main>
+    <a class="primary" href="prototype/StayHealthy_Alpha_Prototype.html">
+      <div>
+        <b>Open the interactive prototype</b>
+        <small>32 screens · WebGL map and breathing light · read-aloud audio · no server needed</small>
+      </div>
+      <span>Open &rarr;</span>
+    </a>
+
+    <div class="grid">
+      <a class="tile" href="report/ITS63504_HCI_Assignment2_G24.pdf">
+        <span class="tag">Report</span>
+        <b>Assignment 2 report (PDF)</b>
+        <small>21 pages: vision, advanced functions, architecture, requirements, Nielsen rationale.</small>
+      </a>
+      <a class="tile" href="report/figures/fig_screens_overview.png">
+        <span class="tag">Screens</span>
+        <b>All 32 screens, one sheet</b>
+        <small>Every screen of the prototype at 1:1, in journey order.</small>
+      </a>
+      <a class="tile" href="svg/wireframes/_board.svg">
+        <span class="tag">Wireframes</span>
+        <b>Wireframe board (SVG)</b>
+        <small>11 low-fidelity screens, vector, opens in the browser or Figma.</small>
+      </a>
+      <a class="tile" href="StayHealthy_Wireframes_Storyboard.drawio">
+        <span class="tag">Storyboard</span>
+        <b>Storyboard file (.drawio)</b>
+        <small>Navigation map, 8 wireframes and a screen index. Open with diagrams.net.</small>
+      </a>
+      <a class="tile" href="prototype/screens/01_splash.png">
+        <span class="tag">Renders</span>
+        <b>Screen renders (PNG)</b>
+        <small>32 files, 780 × 1688, numbered 01 to 32. This link opens the first one.</small>
+      </a>
+      <a class="tile" href="README.txt">
+        <span class="tag">Read me</span>
+        <b>What is in this folder</b>
+        <small>File list, how to open each deliverable, what the prototype can do.</small>
+      </a>
+    </div>
+
+    <div class="note">
+      <b>If a link shows “cannot be found”, the page is open without a server.</b>
+      In VS Code open the folder <b>Assignment 2</b>, then right-click this file and choose
+      <b>Open with Live Server</b>. The prototype itself also runs by double-clicking the HTML file;
+      only this launcher page needs a server, because browsers block local folder access.
+    </div>
+  </main>
+
+  <footer>
+    <span>Fan Linxiang · Yang ShuRui · Yang ShuHao · Joanna Jeba Rani A/P Arol Raja</span>
+    <span>Alpha prototype · November 2026</span>
+  </footer>
+</div>
+</body>
+</html>

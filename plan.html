@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action plan · 7 days · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 10 of 32: Action plan · 7 days.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-screen="plan">
+<div class="apppage">
+
+  <nav class="pagebar" aria-label="Screen navigation">
+    <a class="pnav" href="redflag.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>10<i>/32</i></b><span>Action plan · 7 days</span></div>
+    <a class="pnav" href="planDetail.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
+  </nav>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-tab="on">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+      <div class="screens" id="screens">
+<section class="screen active" data-id="plan" data-heur="P1 P6" data-name="Action plan · 7 days" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <div><div class="eyebrow">Your plan · week of 5 Nov</div><h2 class="t">Three small changes</h2></div>
+            <button class="btn ghost sm" style="margin-left:auto;padding:7px 10px" data-go="settings">Edit</button>
+          </div>
+          <div class="planhead">
+            <div class="row" style="gap:12px">
+              <div class="ring"><canvas id="planRing" width="112" height="112"></canvas><b id="planPct">2/3</b></div>
+              <div style="flex:1">
+                <b style="font-size:12.5px">You are 2 of 3 through today</b>
+                <p class="tiny" style="margin-top:3px">Keep going — the plan resets at midnight, and nothing is lost if you miss a day.</p>
+                <div class="progress" style="margin-top:8px"><i id="planBar" style="width:66%"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pad stack" style="margin-top:12px">
+            <div class="pcard adv" data-go="recipes">
+              <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.3 2 7.7L12 16.8 5.5 21l2-7.7L2 9h7z"/></svg></div>
+              <div style="flex:1">
+                <div class="row" style="gap:6px"><b>Meals from what you already have</b><span class="pill green" style="font-size:8px;padding:2px 6px;letter-spacing:.08em">AI</span></div>
+                <p>Photograph the shelf, get three recipes that fit RM10, halal and low sodium.</p>
+                <div class="meta"><span class="mini">FR14</span><span class="mini">3 recipes</span><span class="mini done">2 of 7 done</span></div>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="pcard adv" data-go="exercise">
+              <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h7l-1 8 11-13h-7z"/></svg></div>
+              <div style="flex:1">
+                <div class="row" style="gap:6px"><b>Movement that adjusts to you</b><span class="pill green" style="font-size:8px;padding:2px 6px;letter-spacing:.08em">AI</span></div>
+                <p>Last week you did 5 of 7, so this week adds two minutes. Any pain and it steps back.</p>
+                <div class="meta"><span class="mini">FR15</span><span class="mini">12 min</span><span class="mini">Adjusted weekly</span></div>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="pcard adv" data-go="calm">
+              <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></div>
+              <div style="flex:1">
+                <div class="row" style="gap:6px"><b>Two minutes to settle</b><span class="pill green" style="font-size:8px;padding:2px 6px;letter-spacing:.08em">AI</span></div>
+                <p>Breathing, light and sound that follow your pace — no video to sit through.</p>
+                <div class="meta"><span class="mini">FR16</span><span class="mini">3 / 5 / 10 min</span><span class="mini">Sound on</span></div>
+              </div>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <button class="btn ghost" data-go="planDetail">Open today's tip</button>
+            <div class="card" style="background:#F7FCF9">
+              <h3 class="t3">Why only three?</h3>
+              <p class="sub">Plans with more than three daily actions are abandoned within a week in the pilot data. These three cover food, stress and movement — the three things the health check scored.</p>
+              <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">
+                <span class="mini">7-day review</span><span class="mini">Editable</span><span class="mini">No streaks</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="pagefoot">ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+</div>
+
+<div class="heurpanel" id="heurPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+        <h3>How the ten principles appear in this prototype</h3>
+        <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+      </div>
+      <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="heurBody"></div>
+    <p class="hp-foot">Screen numbers match the PNG renders and Appendix A. Open any screen from the list to check the evidence directly.</p>
+  </div>
+</div>
+
+<div class="allpanel" id="allPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Prototype map · 32 screens</div>
+        <h3>Every screen in this build</h3>
+        <p>Each screen is its own HTML file. Use the arrows on any page to step through them in order.</p>
+      </div>
+      <button class="hp-close" id="allClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="allgrid" id="allGrid"></div>
+    <p class="hp-foot">Keyboard: left and right arrows move between screens. Escape closes this panel.</p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

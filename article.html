@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module reader (audio) · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 25 of 32: Module reader (audio).">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-screen="article">
+<div class="apppage">
+
+  <nav class="pagebar" aria-label="Screen navigation">
+    <a class="pnav" href="hub.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>25<i>/32</i></b><span>Module reader (audio)</span></div>
+    <a class="pnav" href="reminders.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
+  </nav>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-tab="on">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+      <div class="screens" id="screens">
+<section class="screen active" data-id="article" data-heur="P3 P7 P8" data-name="Module reader (audio)" data-tab="on" data-tabsel="hub">
+          <div class="hdr">
+            <button class="back" data-go="hub" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div style="flex:1"><div class="eyebrow">Module 1 of 4 · 3 min</div></div>
+            <div class="seg" id="textSize"><button data-size="0.95">A</button><button class="on" data-size="1">A</button><button data-size="1.12">A</button></div>
+          </div>
+          <div class="pad">
+            <h2 class="t" style="font-size:22px">Healthy eating on a budget</h2>
+            <p class="sub">Rice, vegetables and protein — the KKM healthy plate, priced for a student.</p>
+
+            <div class="readbar" style="margin:12px 0">
+              <button class="audio-btn" style="margin:0;border:0;background:none;padding:0" data-speak="Half your plate vegetables, a quarter rice, a quarter protein. Frozen vegetables and eggs are cheap and just as good.">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play audio
+              </button>
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+              <span style="margin-left:auto;font-weight:600;color:#5D6E67">2:41 · EN</span>
+            </div>
+
+            <div class="reader" id="readerBody">
+              <h4>1. Start with the plate, not the calories</h4>
+              <p>Half the plate vegetables, a quarter rice, a quarter protein. This is the same guidance a clinic gives, without needing to weigh anything.</p>
+              <h4>2. Cheap does not mean fried</h4>
+              <p>Eggs, tofu, sardines and frozen vegetables cost less per serving than most packaged snacks. They also keep you full for longer, because they contain fibre and protein.</p>
+              <h4>3. Watch the drinks</h4>
+              <p>A sweetened drink with every meal adds up quietly. Water, or tea with less sugar, is the easiest swap and needs no planning.</p>
+              <h4>4. What to do tomorrow</h4>
+              <ul>
+                <li>Buy one bag of frozen vegetables for the week.</li>
+                <li>Keep eggs at home for a fast meal.</li>
+                <li>Choose water once a day instead of a sweet drink.</li>
+              </ul>
+            </div>
+
+            <div class="note green" style="margin-top:14px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              <div>Reading age 12 · reviewed by KKM health educators · updated 1 Oct 2026</div>
+            </div>
+            <div class="row" style="margin-top:12px;gap:8px">
+              <button class="btn" style="flex:1" data-toast="Module marked complete.">Mark complete</button>
+              <button class="btn ghost" style="flex:1" data-go="plan">Add to plan</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="pagefoot">ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+</div>
+
+<div class="heurpanel" id="heurPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+        <h3>How the ten principles appear in this prototype</h3>
+        <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+      </div>
+      <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="heurBody"></div>
+    <p class="hp-foot">Screen numbers match the PNG renders and Appendix A. Open any screen from the list to check the evidence directly.</p>
+  </div>
+</div>
+
+<div class="allpanel" id="allPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Prototype map · 32 screens</div>
+        <h3>Every screen in this build</h3>
+        <p>Each screen is its own HTML file. Use the arrows on any page to step through them in order.</p>
+      </div>
+      <button class="hp-close" id="allClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="allgrid" id="allGrid"></div>
+    <p class="hp-foot">Keyboard: left and right arrows move between screens. Escape closes this panel.</p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

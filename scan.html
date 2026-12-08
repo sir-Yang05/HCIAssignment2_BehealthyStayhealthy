@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe · scan shelf · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 12 of 32: Recipe · scan shelf.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-screen="scan">
+<div class="apppage">
+
+  <nav class="pagebar" aria-label="Screen navigation">
+    <a class="pnav" href="planDetail.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>12<i>/32</i></b><span>Recipe · scan shelf</span></div>
+    <a class="pnav" href="scanResult.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
+  </nav>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-tab="on">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+      <div class="screens" id="screens">
+<section class="screen active" data-id="scan" data-heur="P5 P6 P9" data-name="Recipe · scan shelf" data-tab="on" data-tabsel="plan">
+          <div class="hdr">
+            <button class="back" data-go="plan" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div><div class="eyebrow">FR14 · Scan-to-Cook</div><h2 class="t">What is in your kitchen?</h2></div>
+          </div>
+          <div class="pad">
+            <div class="viewfinder">
+              <div class="vf-grid"></div>
+              <div class="vf-frame"></div>
+              <div class="vf-hint">Point at a shelf, a fridge drawer or a plate</div>
+              <div class="vf-scan"></div>
+              <div class="vf-badge">Camera preview</div>
+            </div>
+            <div class="row" style="margin-top:12px;gap:8px">
+              <button class="btn" style="flex:1" data-go="scanResult">Capture</button>
+              <button class="btn ghost" style="flex:1" data-go="scanResult">Pick manually</button>
+            </div>
+            <div class="note blue">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div>The photo is read on the phone and discarded once you confirm the list. Nothing is uploaded.</div>
+            </div>
+            <div class="card" style="margin-top:12px">
+              <h3 class="t3">What it can read</h3>
+              <p class="sub">Packaged food labels, raw ingredients and a plated meal. It does not estimate portions of mixed dishes — you confirm every item before anything is used.</p>
+              <div class="row" style="gap:6px;margin-top:9px;flex-wrap:wrap">
+                <span class="mini">Labels</span><span class="mini">Raw ingredients</span><span class="mini">Plated meals</span>
+              </div>
+            </div>
+            <div class="near" style="margin-top:10px" data-go="recipes">
+              <div class="dot"></div>
+              <div style="flex:1"><b style="font-size:12px">Last scan · 2 days ago</b><small style="display:block;font-size:10.5px;color:#7C8F86;margin-top:2px">6 items · 3 recipes saved</small></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9A93" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="pagefoot">ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+</div>
+
+<div class="heurpanel" id="heurPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+        <h3>How the ten principles appear in this prototype</h3>
+        <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+      </div>
+      <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="heurBody"></div>
+    <p class="hp-foot">Screen numbers match the PNG renders and Appendix A. Open any screen from the list to check the evidence directly.</p>
+  </div>
+</div>
+
+<div class="allpanel" id="allPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Prototype map · 32 screens</div>
+        <h3>Every screen in this build</h3>
+        <p>Each screen is its own HTML file. Use the arrows on any page to step through them in order.</p>
+      </div>
+      <button class="hp-close" id="allClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="allgrid" id="allGrid"></div>
+    <p class="hp-foot">Keyboard: left and right arrows move between screens. Escape closes this panel.</p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

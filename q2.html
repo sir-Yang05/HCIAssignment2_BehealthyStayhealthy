@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q4–6 · Stress & sleep · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 5 of 32: Q4–6 · Stress & sleep.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-screen="q2">
+<div class="apppage">
+
+  <nav class="pagebar" aria-label="Screen navigation">
+    <a class="pnav" href="q1.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>05<i>/32</i></b><span>Q4–6 · Stress & sleep</span></div>
+    <a class="pnav" href="q3.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
+  </nav>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-tab="on">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+      <div class="screens" id="screens">
+<section class="screen active" data-id="q2" data-heur="P3 P5" data-name="Q4–6 · Stress & sleep" data-tab="on" data-tabsel="assess">
+          <div class="hdr">
+            <button class="back" data-go="q1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div style="flex:1"><div class="eyebrow">Step 3 of 4 · Mind &amp; rest</div></div>
+            <button class="btn ghost sm" data-go="home" style="padding:7px 10px">Save &amp; exit</button>
+          </div>
+          <div class="stepbar"><div class="dots"><i class="on"></i><i class="on"></i><i class="now"></i><i></i></div><small>7 / 12</small></div>
+          <div class="pad">
+            <h3 class="bigq">How stressed have you felt this week?</h3>
+            <p class="sub">Slide to the number that fits. There is no wrong answer.</p>
+            <div class="sliderbox">
+              <div class="val"><span id="stressVal">6</span><small> / 10</small></div>
+              <div style="font-size:11px;color:#5D6E67;font-weight:700;margin-top:6px" id="stressLabel">Fairly stressed</div>
+              <input type="range" id="stressRange" min="0" max="10" step="1" value="6" aria-label="Stress level">
+              <div class="scale"><span>Calm</span><span>Overwhelmed</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <label>Hours of sleep on a normal night</label>
+              <div class="row" style="justify-content:space-between;margin-top:4px">
+                <span style="font-size:22px;font-weight:800;letter-spacing:-.03em"><span id="sleepVal">6</span> h</span>
+                <div class="row" style="gap:8px">
+                  <button class="back" data-sleep="-1" aria-label="Less sleep">−</button>
+                  <button class="back" data-sleep="1" aria-label="More sleep">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="note blue">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <div>Sleep below 7 hours is linked to higher stress scores. We will suggest one small change, not a full routine.</div>
+            </div>
+            <div class="actionbar">
+              <button class="btn" data-go="q3">Next question</button>
+              <button class="btn ghost" style="margin-top:8px" data-go="q1">Back</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="pagefoot">ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+</div>
+
+<div class="heurpanel" id="heurPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+        <h3>How the ten principles appear in this prototype</h3>
+        <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+      </div>
+      <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="heurBody"></div>
+    <p class="hp-foot">Screen numbers match the PNG renders and Appendix A. Open any screen from the list to check the evidence directly.</p>
+  </div>
+</div>
+
+<div class="allpanel" id="allPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Prototype map · 32 screens</div>
+        <h3>Every screen in this build</h3>
+        <p>Each screen is its own HTML file. Use the arrows on any page to step through them in order.</p>
+      </div>
+      <button class="hp-close" id="allClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="allgrid" id="allGrid"></div>
+    <p class="hp-foot">Keyboard: left and right arrows move between screens. Escape closes this panel.</p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

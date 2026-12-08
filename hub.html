@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health literacy hub · Stay-Healthy</title>
+<meta name="description" content="ITS63504 HCI Assignment 2, Group 24. Stay-Healthy alpha prototype, screen 24 of 32: Health literacy hub.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-screen="hub">
+<div class="apppage">
+
+  <nav class="pagebar" aria-label="Screen navigation">
+    <a class="pnav" href="nav.html" aria-label="Previous screen" title="Previous screen">&#8249;</a>
+    <div class="pmeta"><b>24<i>/32</i></b><span>Health literacy hub</span></div>
+    <a class="pnav" href="article.html" aria-label="Next screen" title="Next screen">&#8250;</a>
+    <button class="pall" id="allBtn" type="button" aria-haspopup="dialog">All screens</button>
+  </nav>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-tab="on">
+      <div class="island"></div>
+      <div class="statusbg" id="statusbg"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 8.5a9 9 0 0 1 14 0" stroke="#0E1B16" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="9.4" r="1.4" fill="#0E1B16"/></svg>
+          <svg width="24" height="11" viewBox="0 0 24 11"><rect x="1" y="1" width="19" height="9" rx="2.6" stroke="#0E1B16" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="5" rx="1.2" fill="#0E1B16"/><rect x="21" y="4" width="2" height="3" rx="1" fill="#0E1B16"/></svg>
+        </span>
+      </div>
+      <div class="screens" id="screens">
+<section class="screen active" data-id="hub" data-heur="P4 P6" data-name="Health literacy hub" data-tab="on" data-tabsel="hub">
+          <div class="hdr">
+            <div><div class="eyebrow">4 modules · audio on every page</div><h2 class="t">Health library</h2></div>
+            <button class="btn ghost sm" style="margin-left:auto;padding:7px 10px" data-go="settings">A‑A</button>
+          </div>
+          <div class="pad">
+            <div class="card" style="background:linear-gradient(140deg,#EEF9F3,#FFF);display:flex;gap:11px;align-items:center">
+              <div style="width:38px;height:38px;border-radius:11px;background:#0B6E4F;display:grid;place-items:center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+              </div>
+              <div style="flex:1">
+                <b style="font-size:12px">Listen to any page</b>
+                <p class="tiny" style="margin-top:2px">Every module has a read-aloud button and plain-language captions.</p>
+              </div>
+            </div>
+
+            <div class="sechead" style="padding-left:0;padding-right:0"><h3>Start where it matters</h3><span class="tiny">2 of 4 started</span></div>
+            <div class="stack">
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#22C98B,#0B6E4F)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.3 2 7.7L12 16.8 5.5 21l2-7.7L2 9h7z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Healthy eating on a budget</b>
+                  <small>3 min read · Bahasa, English</small>
+                  <div class="bar"><i style="width:66%"></i></div>
+                </div>
+                <span class="pill grey">2/3</span>
+              </div>
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#4FB3D9,#2C6E8F)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h7l-1 8 11-13h-7z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Exercise in 10-minute blocks</b>
+                  <small>4 min read · audio</small>
+                  <div class="bar"><i style="width:0%"></i></div>
+                </div>
+                <span class="pill grey">New</span>
+              </div>
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#8A5AC2,#5B3A82)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Sleep: what six hours costs</b>
+                  <small>5 min read · audio</small>
+                  <div class="bar"><i style="width:33%"></i></div>
+                </div>
+                <span class="pill grey">1/3</span>
+              </div>
+              <div class="mod" data-go="article">
+                <div class="thumb" style="background:linear-gradient(140deg,#F5A524,#C77A05)">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>
+                </div>
+                <div style="flex:1">
+                  <b>Stress at work: 3 quick resets</b>
+                  <small>4 min read · audio</small>
+                  <div class="bar"><i style="width:0%"></i></div>
+                </div>
+                <span class="pill grey">New</span>
+              </div>
+            </div>
+            <div class="note blue" style="margin-top:12px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/><circle cx="12" cy="12" r="10"/></svg>
+              <div>Modules are reviewed by KKM health educators and rewritten at a reading age of 12.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <p class="pagefoot">ITS63504 Human Computer Interaction · Assignment 2 · Group 24</p>
+</div>
+
+<div class="heurpanel" id="heurPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Design evidence · Nielsen 1994 / 2020</div>
+        <h3>How the ten principles appear in this prototype</h3>
+        <p>Each principle is linked to the screens that demonstrate it. The same mapping appears as Table 5.1 and Appendix A in the report.</p>
+      </div>
+      <button class="hp-close" id="heurClose" aria-label="Close">&times;</button>
+    </div>
+    <div id="heurBody"></div>
+    <p class="hp-foot">Screen numbers match the PNG renders and Appendix A. Open any screen from the list to check the evidence directly.</p>
+  </div>
+</div>
+
+<div class="allpanel" id="allPanel" role="dialog" aria-modal="true">
+  <div class="hp-card">
+    <div class="hp-head">
+      <div>
+        <div class="eyebrow">Prototype map · 32 screens</div>
+        <h3>Every screen in this build</h3>
+        <p>Each screen is its own HTML file. Use the arrows on any page to step through them in order.</p>
+      </div>
+      <button class="hp-close" id="allClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="allgrid" id="allGrid"></div>
+    <p class="hp-foot">Keyboard: left and right arrows move between screens. Escape closes this panel.</p>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
