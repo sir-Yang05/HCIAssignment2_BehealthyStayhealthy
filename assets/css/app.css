@@ -367,6 +367,24 @@ body.reduce .vf-scan{display:none}
 .phone.playvideo #calmGl{filter:saturate(.9)}
 .phone.playvideo .calmcore{text-shadow:0 2px 22px rgba(0,0,0,.75)}
 .calmcredit{margin:10px 0 0;text-align:center;font-size:9.5px;color:#6E9C88;letter-spacing:.02em}
+
+/* video + music player, a separate mode from the breathing light */
+.calmmedia{position:absolute;inset:0;top:-2px;display:none;flex-direction:column;background:#06110D;padding-bottom:10px}
+.calmmedia.on{display:flex}
+.calmmedia[hidden]{display:none}
+.mmtitle{font-size:12px;letter-spacing:.06em;color:#DFF6EA;font-weight:700}
+.mmstage{position:relative;flex:1;display:grid;place-items:center;padding:8px 16px 4px}
+.mmvideo{width:100%;aspect-ratio:16/9;max-height:100%;object-fit:contain;border-radius:14px;background:#000;
+  box-shadow:0 24px 48px -28px rgba(0,0,0,.95)}
+.mmfallback{position:absolute;inset:16px;border-radius:14px;display:none;place-items:center;text-align:center;
+  font-size:11px;line-height:1.5;color:#8FBFA9;padding:24px;
+  background:linear-gradient(160deg,#0B2A20,#06110D);border:1px dashed rgba(143,240,196,.28)}
+.calmmedia.novideo .mmfallback{display:grid}
+.calmmedia.novideo .mmvideo{opacity:0}
+.mmmeta{padding:6px 20px 12px;display:flex;flex-direction:column;gap:3px}
+.mmmeta b{font-size:12.5px;color:#DFF6EA}
+.mmmeta span{font-size:10.5px;color:#7FB29B}
+.mmfoot{padding:0 18px}
 .calmtop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;z-index:5;color:#DFF6EA;font-size:12px;font-weight:700}
 .calmtop .audio-btn{margin:0}
 .calmcore{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;z-index:4;color:#EAFBF2;pointer-events:none;padding-bottom:40px}

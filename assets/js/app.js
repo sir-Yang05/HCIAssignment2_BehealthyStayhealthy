@@ -574,11 +574,6 @@
     calmSoundOn = !calmSoundOn;
     state.calmSound = calmSoundOn; saveState();
     csBtn.textContent = calmSoundOn ? "Sound on" : "Sound off";
-    var a = $("#calmAudio");
-    if (a) {
-      if (calmSoundOn) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); fadeAudio(a, 0.55); }
-      else { a.pause(); }
-    }
   });
   $$("#calmDur button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -596,6 +591,8 @@
     if (!o) return;
     state.calmMode = o.dataset.mode || "breath";
     saveState();
+    var dw = $("#calmDurWrap");
+    if (dw) dw.hidden = state.calmMode === "media";
   });
 
   function fadeAudio(a, target) {
@@ -608,31 +605,39 @@
     }, 70);
   }
 
-  function initCalmMedia() {
-    var qm = (location.search.match(/[?&]calm=(breath|sound|video)/) || [])[1];
+  function initCalmSession() {
+    var qm = (location.search.match(/[?&]calm=(breath|media)/) || [])[1];
     if (qm) state.calmMode = qm;
-    var mode = state.calmMode || "breath";
-    var ph = $("#phone"), v = $("#calmVideo"), a = $("#calmAudio");
+    if (state.calmMode === "video" || state.calmMode === "sound") state.calmMode = "media";
+    var mode = state.calmMode === "media" ? "media" : "breath";
 
-    if (mode === "video" && v) {
+    var breath = $("#calmBreath"), media = $("#calmMedia");
+    if (mode === "media") {
+      if (breath) breath.hidden = true;
+      if (media) { media.hidden = false; media.classList.add("on"); }
+      playMedia();
+    } else {
+      if (media) { media.hidden = true; media.classList.remove("on"); }
+      if (breath) breath.hidden = false;
+      startCalm();
+    }
+  }
+
+  function playMedia() {
+    var v = $("#calmVideo"), a = $("#calmAudio"), box = $("#calmMedia");
+    if (v) {
       v.addEventListener("error", function () {
-        if (ph) ph.classList.remove("playvideo");
-        toast("Snow video not added yet - light only.");
+        if (box) box.classList.add("novideo");
       });
       var pv = v.play();
-      if (pv && pv.then) {
-        pv.then(function () { if (ph) ph.classList.add("playvideo"); })
-          .catch(function () { if (ph) ph.classList.remove("playvideo"); });
-      }
+      if (pv && pv.catch) pv.catch(function () { if (box) box.classList.add("novideo"); });
     }
-
-    if ((mode === "sound" || mode === "video") && a) {
+    if (a) {
       a.volume = 0;
       var startAudio = function () {
         var p = a.play();
         if (p && p.catch) p.catch(function () {});
         fadeAudio(a, 0.55);
-        document.removeEventListener("pointerdown", startAudio);
       };
       var p0 = a.play();
       if (p0 && p0.catch) {
@@ -640,7 +645,14 @@
           toast("Tap once to allow music.");
           document.addEventListener("pointerdown", startAudio, { once: true });
         });
+      } else {
+        fadeAudio(a, 0.55);
       }
+      var mb = $("#mediaSound");
+      if (mb) mb.addEventListener("click", function () {
+        if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); fadeAudio(a, 0.55); mb.textContent = "Music on"; }
+        else { a.pause(); mb.textContent = "Music off"; }
+      });
     }
   }
 
@@ -759,6 +771,8 @@
       $$("#calmModes .opt").forEach(function (o) {
         o.classList.toggle("on", o.dataset.mode === (state.calmMode || "breath"));
       });
+      var dw0 = $("#calmDurWrap");
+      if (dw0) dw0.hidden = state.calmMode === "media";
     }
     if (current === "q4") { var b4 = $("#bpSys"); if (b4) b4.value = state.bpSys; }
     if (current === "settings") {
@@ -789,7 +803,7 @@
     }
     if (current === "exerciseSession") drawRing("#exRing", 0.32, [11, 110, 79]);
 
-    if (current === "calmSession") { startCalm(); initCalmMedia(); }
+    if (current === "calmSession") initCalmSession();
     drawMap($("#mapgl"));
   }
 

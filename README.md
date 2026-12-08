@@ -76,21 +76,20 @@ archive/StayHealthy_Alpha_Prototype_singlefile.html
                                  the earlier single-file build, kept only for comparison
 ```
 
-## The calm session has three layers
+## The calm screen offers two activities, not one with layers
 
-On the calm screen the user chooses how the session is guided:
+- **Breathing light** - the WebGL ring, with 3, 5 or 10 minute sessions and phase cues
+- **Watch the snow with music** - a player: the 19-second snow loop with `CalmMusic.mp3`,
+  no breathing cues, nothing to follow
 
-- **Light only** - the WebGL breathing ring, no media, works offline and costs nothing
-- **Light + music** - adds `assets/media/CalmMusic.mp3`, faded in over two seconds
-- **Light + video** - adds a snow loop above the ring, muted, blended into the green field
+They are separate modes. The breathing mode loads no media; the player mode draws no ring.
+Both media files are committed. If the video cannot be decoded the player shows a still
+notice and keeps the music going; if the browser blocks audio, it asks for one tap. Specs
+and licence: `assets/media/README.md`. Add `?calm=media` or `?calm=breath` to the session
+URL to open a specific mode directly.
 
-Both media files are committed. If the video cannot be decoded the session falls back to light
-only; if the browser blocks audio, the app asks for one tap and continues silently. Specs and
-licence: `assets/media/README.md`. Add `?calm=video` or `?calm=sound` to the session URL to
-open a specific layer directly, which is convenient for screenshots and for the demo.
-
-Credits, shown on the session screen: snow footage from Mixkit (Mixkit Free License), music
-file `CalmMusic.mp3` supplied by the group.
+Credits, shown on both screens: snow footage from Mixkit (Mixkit Free License), music file
+`CalmMusic.mp3` supplied by the group.
 
 ## What the prototype demonstrates
 

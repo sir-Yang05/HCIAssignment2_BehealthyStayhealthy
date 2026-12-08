@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -35,7 +35,7 @@
             <div><div class="eyebrow">FR16 · light and sound</div><h2 class="t">A quieter three minutes</h2></div>
           </div>
           <div class="pad">
-            <p class="sub">A slow breath and a soft light, with music or falling snow if you want it. No streak to keep.</p>
+            <p class="sub">Two ways to settle: follow the breathing light, or watch the snow with music. No streak to keep.</p>
 
             <h3 class="t3" style="margin-top:16px">How do you feel right now?</h3>
             <div class="row" style="gap:7px;margin-top:8px;flex-wrap:wrap">
@@ -44,26 +44,24 @@
               <button class="chip" data-mood="okay">Okay</button>
             </div>
 
-            <h3 class="t3" style="margin-top:18px">For how long?</h3>
-            <div class="seg" id="calmDur" style="margin-top:8px;width:fit-content">
-              <button class="on" data-min="3">3 min</button>
-              <button data-min="5">5 min</button>
-              <button data-min="10">10 min</button>
+            <div id="calmDurWrap">
+              <h3 class="t3" style="margin-top:18px">For how long?</h3>
+              <div class="seg" id="calmDur" style="margin-top:8px;width:fit-content">
+                <button class="on" data-min="3">3 min</button>
+                <button data-min="5">5 min</button>
+                <button data-min="10">10 min</button>
+              </div>
             </div>
 
             <h3 class="t3" style="margin-top:18px">What should guide you?</h3>
             <div class="stack" style="margin-top:8px" id="calmModes">
               <div class="opt on" data-mode="breath">
                 <div class="radio"><i></i></div>
-                <div class="txt">Light only<small>A WebGL ring opens as you breathe in, closes as you breathe out</small></div>
+                <div class="txt">Breathing light<small>A WebGL ring opens as you breathe in and closes as you breathe out. No media.</small></div>
               </div>
-              <div class="opt" data-mode="sound">
+              <div class="opt" data-mode="media">
                 <div class="radio"><i></i></div>
-                <div class="txt">Light + music<small>The same ring with a calm music bed, faded in over two seconds</small></div>
-              </div>
-              <div class="opt" data-mode="video">
-                <div class="radio"><i></i></div>
-                <div class="txt">Light + video<small>Falling snow behind the breathing ring, muted, on a loop</small></div>
+                <div class="txt">Watch the snow with music<small>A 19-second snow loop with CalmMusic.mp3. No breathing cues, nothing to follow.</small></div>
               </div>
             </div>
 

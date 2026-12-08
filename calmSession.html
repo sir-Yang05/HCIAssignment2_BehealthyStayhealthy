@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,12 +30,8 @@
       </div>
       <div class="screens" id="screens">
 <section class="screen calm active" data-id="calmSession" data-strip="#07231A" data-heur="P1 P8" data-name="Calm · guided session" data-tab="off">
-          <div class="calmwrap">
-            <video id="calmVideo" class="calmvideo" muted loop playsinline preload="none" aria-hidden="true">
-              <source src="assets/media/calm-loop.mp4" type="video/mp4">
-            </video>
+          <div class="calmwrap" id="calmBreath">
             <canvas id="calmGl" width="780" height="1690"></canvas>
-            <audio id="calmAudio" loop preload="none" src="assets/media/CalmMusic.mp3"></audio>
             <div class="calmtop">
               <button class="back" data-go="calm" aria-label="End" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.30);color:#DFF6EA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
               <span id="calmTime">3:00</span>
@@ -48,8 +44,31 @@
             </div>
             <div class="calmfoot">
               <button class="btn" style="background:#DFF6EA;color:#07231A;box-shadow:none" data-go="calmDone">End session</button>
+              <p class="calmcredit">Breathing light rendered with WebGL</p>
+            </div>
+          </div>
+
+          <div class="calmmedia" id="calmMedia" hidden>
+            <div class="calmtop">
+              <button class="back" data-go="calm" aria-label="Close" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.30);color:#DFF6EA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <span class="mmtitle">Snowfall</span>
+              <button class="audio-btn" id="mediaSound" style="border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#DFF6EA">Music on</button>
+            </div>
+            <div class="mmstage">
+              <video id="calmVideo" class="mmvideo" muted loop playsinline preload="none" poster="">
+                <source src="assets/media/calm-loop.mp4" type="video/mp4">
+              </video>
+              <div class="mmfallback" id="mmFallback">Video file not available — showing a still frame</div>
+            </div>
+            <div class="mmmeta">
+              <b>Snowfall, 19 seconds, on a loop</b>
+              <span>Music: CalmMusic.mp3 · 3 min 04 s · fades in</span>
+            </div>
+            <div class="mmfoot">
+              <button class="btn" data-go="calmDone">End and check in</button>
               <p class="calmcredit">Snow footage: Mixkit (free licence) · Music: CalmMusic.mp3</p>
             </div>
+            <audio id="calmAudio" loop preload="none" src="assets/media/CalmMusic.mp3"></audio>
           </div>
         </section>
       </div>
