@@ -433,10 +433,8 @@
 
   /* ---------- map ---------- */
   var FACS = [
-    { n: "Klinik Kesihatan Subang Jaya", m: "1.2 km · Free · Open until 5:00 pm · Malay, English, Tamil", t: "Verified", c: "green" },
-    { n: "Subang Community Sports Park", m: "2.8 km · Free · Open 6:00 am – 10:00 pm · Outdoor track", t: "Free", c: "green" },
-    { n: "Arena Fitness SS15", m: "4.1 km · RM 12 per visit · Open 7:00 am – 11:00 pm", t: "Paid", c: "amber" },
-    { n: "Klinik Desa Puchong", m: "3.6 km · Free · Open until 4:30 pm · Malay, English", t: "Verified", c: "green" }
+    { n: "Klinik Kesihatan Subang Jaya", m: "1.2 km · Free · Open until 5:00 pm · Malay, English, Tamil", t: "Sample", c: "green" },
+    { n: "Klinik Desa Puchong", m: "3.6 km · Free · Open until 4:30 pm · Malay, English", t: "Sample", c: "green" }
   ];
   $$(".marker").forEach(function (mk) {
     mk.addEventListener("click", function () {
@@ -820,7 +818,7 @@
   var REPLIES = {
     fixed: "Keep one wake time for seven days, including the weekend, and move bedtime earlier only after that holds. Waking at three is usually a stress pattern, not a sleep-debt one.<small>Source: Ministry of Health sleep guidance in the reviewed corpus · not a diagnosis</small>",
     breathe: "The two-minute breathing session is designed for exactly this moment. Open Mind, choose Breathing light, and use the three-minute version before bed.<small>Source: the calm session in this prototype · not a diagnosis</small>",
-    clinic: "There is a free clinic 1.2 km away, open until five. The map shows clinics, parks and activity centres with cost and languages.<small>Source: sample facility data in KKM format · not a live feed</small>"
+    clinic: "There is a free clinic 1.2 km away, open until five. The map shows clinics with cost and the languages spoken.<small>Source: sample facility data in KKM format · not a live feed</small>"
   };
   var chatLog = $("#chatLog");
   if (chatLog) document.addEventListener("click", function (e) {
@@ -891,7 +889,7 @@
     }
     if (current === "walk") startWalk();
     if (current === "map") {
-      var mf = (location.search.match(/[?&]filter=(clinic|park|gym|free)/) || [])[1];
+      var mf = (location.search.match(/[?&]filter=(clinic|free)/) || [])[1];
       if (mf) { var chip = document.querySelector('[data-filter="' + mf + '"]'); if (chip) chip.click(); }
     }
     if (current === "calm" && location.search.indexOf("done=1") > -1) {
