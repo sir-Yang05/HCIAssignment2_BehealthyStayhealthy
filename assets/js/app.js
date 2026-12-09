@@ -16,7 +16,6 @@
   function posOf(id) { for (var i = 0; i < N; i++) { if (SCREENS[i].id === id) return i; } return -1; }
   var ALIAS = { eat: "eatHub", mind: "mindHub", exercise: "exerciseHub" };
   function go(id, from, filter) {
-    id = ALIAS[id] || id;
     if (posOf(id) < 0) return;
     var q = [];
     if (from) q.push("from=" + from);
@@ -49,10 +48,10 @@
   /* ---------- tabs ---------- */
   var TABS = [
     { id: "home", label: "Home" },
-    { id: "checkHub", label: "Check" },
-    { id: "exercise", label: "Exercise" },
-    { id: "eat", label: "Eat" },
-    { id: "mind", label: "Mind" }
+    { id: "checkHub", hub: "checkHub", label: "Check" },
+    { id: "exercise", hub: "exerciseHub", label: "Exercise" },
+    { id: "eat", hub: "eatHub", label: "Eat" },
+    { id: "mind", hub: "mindHub", label: "Mind" }
   ];
   var ICON = {
     home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
@@ -64,7 +63,7 @@
   };
   if (tabbar) {
     tabbar.innerHTML = TABS.map(function (t) {
-      return '<button data-go="' + t.id + '" data-tabbtn="' + t.id + '" aria-label="' + t.label + '">' +
+      return '<button data-go="' + (t.hub || t.id) + '" data-tabbtn="' + t.id + '" aria-label="' + t.label + '">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICON[t.id] + "</svg>" +
         "<span data-tablabel>" + t.label + "</span></button>";
     }).join("");
