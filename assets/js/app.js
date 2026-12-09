@@ -787,6 +787,7 @@
   });
 
   /* deep link used for screenshots and for linking straight to a panel */
+  if (/[?&]shot=1/.test(location.search)) document.body.classList.add("shot");
   var qp = location.search;
   if (qp.indexOf("panel=all") > -1) { buildAll(); if (ap) ap.classList.add("open"); }
   else if (qp.indexOf("panel=nielsen") > -1) { buildHeur(); if (hp) hp.classList.add("open"); }

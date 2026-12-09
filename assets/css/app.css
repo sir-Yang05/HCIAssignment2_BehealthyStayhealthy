@@ -406,7 +406,8 @@ body.shot{background:#fff;overflow:hidden}
 body.shot .dock,body.shot .dock-foot{display:none}
 body.shot .shell{display:block;min-height:0}
 body.shot .stage{padding:0;display:block;margin:0}
-body.shot .phone{position:absolute;top:0;left:0;width:390px;height:844px;border:0;border-radius:0;box-shadow:none;margin:0}
+body.shot .phone{position:absolute;top:0;left:0;width:390px;height:844px;border:0;border-radius:0;box-shadow:none;margin:0;zoom:1 !important}
+body.shot .pagebar,body.shot .pagefoot,body.shot .heurbox{display:none !important}
 body.shot .island{display:none}
 body.shot .sheetnote{display:none}
 body.shot .screen{padding-bottom:0}
