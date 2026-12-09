@@ -366,7 +366,7 @@
       else sayIn("Walk straight for one hundred metres, then turn right at the corridor. Registration is counter two.", AR_LANG);
       return;
     }
-    if (goBtn) { cue("tap"); go(goBtn.dataset.go, goBtn.dataset.from, goBtn.dataset.filter, goBtn.dataset.m); return; }
+    if (goBtn) { cue("tap"); go(goBtn.dataset.go, goBtn.dataset.from, goBtn.dataset.filter); return; }
     if (toastBtn) { toast(toastBtn.dataset.toast); cue("tap"); return; }
     if (task) {
       task.classList.toggle("done");
@@ -942,66 +942,10 @@
     });
   }
 
-
-  /* ---------- library reader content ---------- */
-  var MODULES = {
-    check: {
-      n: "Module 1 of 4", mins: "3 min", title: "What your score actually measures",
-      sub: "Twelve answers turned into one number — and what that number cannot tell you.",
-      audio: "The twelve items cover food and water, stress and sleep, symptoms, and one optional reading. The score is a rule-based sum, not a diagnosis.",
-      body: '<h4>1. What the twelve items cover</h4><p>Four blocks: what you ate and drank, how stressed and how rested you are, warning symptoms, and one optional blood pressure reading. Nothing is measured by a sensor.</p>' +
-            '<h4>2. What the number is not</h4><p>It is a rule-based sum, not a diagnosis and not a prediction. It cannot detect an illness, and a good score does not mean nothing is wrong.</p>' +
-            '<h4>3. How to read a sub-score</h4><p>Sleep, stress and nutrition are scored separately. A high total with a low sleep score means the sleep block is the one to change first.</p>' +
-            '<h4>4. When to stop reading</h4><p>Chest pain, fainting or breathlessness are not score questions. Call 999 or go to the nearest emergency department.</p>'
-    },
-    exercise: {
-      n: "Module 2 of 4", mins: "4 min", title: "Movement in 10-minute blocks",
-      sub: "Why a short walk still counts, and why the plan adds time before speed.",
-      audio: "Ten minutes of walking already gives most of the benefit a sedentary person can get. Add minutes first and speed last.",
-      body: '<h4>1. Ten minutes counts</h4><p>For someone who currently walks nothing, ten minutes a day is the largest single improvement available. The benefit comes from starting, not from the length.</p>' +
-            '<h4>2. Time before intensity</h4><p>The plan adds two minutes a week, not two kilometres an hour. Intensity raises the risk of injury and chest symptoms; duration mostly raises the benefit.</p>' +
-            '<h4>3. Rest days are part of the plan</h4><p>Rest days are drawn as dashes, not as empty bars. A week with two rest days is a completed week, not a failed one.</p>' +
-            '<h4>4. Stop signals</h4><p>Chest pain, dizziness or breathlessness mean stop and seek help. A walk is never worth pushing through a warning sign.</p>'
-    },
-    eat: {
-      n: "Module 3 of 4", mins: "3 min", title: "Eating well on a budget",
-      sub: "Rice, vegetables and protein — the KKM healthy plate, priced for a student.",
-      audio: "Half your plate vegetables, a quarter rice, a quarter protein. Frozen vegetables and eggs are cheap and just as good.",
-      body: '<h4>1. Start with the plate, not the calories</h4><p>Half the plate vegetables, a quarter rice, a quarter protein. This is the same guidance a clinic gives, without needing to weigh anything.</p>' +
-            '<h4>2. Cheap does not mean fried</h4><p>Eggs, tofu, sardines and frozen vegetables cost less per serving than most packaged snacks. They also keep you full for longer, because they contain fibre and protein.</p>' +
-            '<h4>3. Watch the drinks</h4><p>A sweetened drink with every meal adds up quietly. Water, or tea with less sugar, is the easiest swap and needs no planning.</p>' +
-            '<h4>4. What to do tomorrow</h4><ul><li>Buy one bag of frozen vegetables for the week.</li><li>Keep eggs at home for a fast meal.</li><li>Choose water once a day instead of a sweet drink.</li></ul>'
-    },
-    mind: {
-      n: "Module 4 of 4", mins: "5 min", title: "Sleep and stress: what six hours costs",
-      sub: "What short sleep does to stress, and the two things that reliably help.",
-      audio: "Most adults need between seven and nine hours. Below six, stress rises and appetite changes. A fixed wake time helps more than an early bedtime.",
-      body: '<h4>1. Six hours is the line</h4><p>Most adults need seven to nine hours. Below six, reported stress rises, appetite changes and concentration drops — the pattern the check usually finds first.</p>' +
-            '<h4>2. A fixed wake time beats an early bedtime</h4><p>Choose one wake time and keep it for a week, including the weekend. Move bedtime earlier only after the wake time holds.</p>' +
-            '<h4>3. Two ways to settle</h4><p>Follow a rhythm with the breathing light, or watch the snow with music and follow nothing at all. Both are allowed; neither is a streak.</p>' +
-            '<h4>4. When it is more than stress</h4><p>Two weeks of low mood, or any thought of harming yourself, is a reason to talk to someone today. Befrienders KL 03-7627 2929 · Talian HEAL 15555.</p>'
-    }
-  };
-  function renderModule() {
-    var body = $("#readerBody");
-    if (!body) return;
-    var key = (location.search.match(/[?&]m=(check|exercise|eat|mind)/) || [])[1] || "eat";
-    var mod = MODULES[key] || MODULES.eat;
-    body.innerHTML = mod.body;
-    body.dataset.module = key;
-    var t = $("#modTitle"), s = $("#modSub"), meta = $("#modMeta"), aud = $("#modAudio");
-    if (t) t.textContent = mod.title;
-    if (s) s.textContent = mod.sub;
-    if (meta) meta.textContent = mod.n + " of 4 · " + mod.mins;
-    if (meta) meta.textContent = mod.n + " · " + mod.mins;
-    if (aud) { aud.dataset.speak = mod.audio; }
-  }
-
   /* ---------- boot ---------- */
   function boot() {
     if (!screenEl) return;
     markTappable();
-    if ($("#readerBody")) renderModule();
 
     var strip = screenEl.dataset.strip || "";
     var sb = $("#statusbg");
