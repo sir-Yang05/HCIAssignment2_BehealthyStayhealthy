@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- screen table, generated from the original single file ---------- */
-  var SCREENS = [{"id": "home", "name": "Home", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "check", "name": "Health check · 12 items", "heur": "P3 P5 P6 P9"}, {"id": "report", "name": "Health report", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Today's plan", "heur": "P1 P6"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "activity", "name": "Exercise · Run & Walk", "heur": "P1 P6"}, {"id": "walk", "name": "Exercise · walk in progress", "heur": "P1 P3"}, {"id": "exercise", "name": "Exercise · adaptive plan", "heur": "P1 P3 P6"}, {"id": "map", "name": "Resource map", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Route", "heur": "P1 P8"}, {"id": "scan", "name": "Food · scan and confirm", "heur": "P5 P6 P9"}, {"id": "recipes", "name": "Food · generated meals", "heur": "P4 P6 P8"}, {"id": "calm", "name": "Mind · breathe or watch", "heur": "P3 P8"}, {"id": "calmSession", "name": "Mind · session", "heur": "P1 P8"}, {"id": "mindChat", "name": "Mind · talk it through", "heur": "P3 P8 P10"}, {"id": "hub", "name": "Library", "heur": "P4 P6"}, {"id": "article", "name": "Reader", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders", "heur": "P3 P5"}, {"id": "profile", "name": "Profile and reports", "heur": "P3 P6 P10"}, {"id": "settings", "name": "Settings and language", "heur": "P3 P7"}, {"id": "portal", "name": "Clinic portal", "heur": "P3 P7"}, {"id": "about", "name": "About and impact", "heur": "P2 P8"}];
+  var SCREENS = [{"id": "home", "name": "Home", "heur": "P1 P8"}, {"id": "assess", "name": "Health check · intro", "heur": "P5 P10"}, {"id": "check", "name": "Health check · 12 items", "heur": "P3 P5 P6 P9"}, {"id": "report", "name": "Health report", "heur": "P1 P4 P6"}, {"id": "redflag", "name": "Red-flag escalation", "heur": "P1 P5"}, {"id": "plan", "name": "Today's plan", "heur": "P1 P6"}, {"id": "vitals", "name": "Vitals log & trends", "heur": "P1 P6"}, {"id": "activity", "name": "Exercise · Run & Walk", "heur": "P1 P6"}, {"id": "walk", "name": "Exercise · walk in progress", "heur": "P1 P3"}, {"id": "exercise", "name": "Exercise · adaptive plan", "heur": "P1 P3 P6"}, {"id": "map", "name": "Resource map", "heur": "P1 P6"}, {"id": "facility", "name": "Facility detail", "heur": "P2 P6"}, {"id": "nav", "name": "Route", "heur": "P1 P8"}, {"id": "arClinic", "name": "Mind · AR clinic guide", "heur": "P1 P5 P7"}, {"id": "scan", "name": "Food · scan and confirm", "heur": "P5 P6 P9"}, {"id": "recipes", "name": "Food · generated meals", "heur": "P4 P6 P8"}, {"id": "calm", "name": "Mind · breathe or watch", "heur": "P3 P8"}, {"id": "calmSession", "name": "Mind · session", "heur": "P1 P8"}, {"id": "mindChat", "name": "Mind · talk it through", "heur": "P3 P8 P10"}, {"id": "hub", "name": "Library", "heur": "P4 P6"}, {"id": "article", "name": "Reader", "heur": "P3 P7 P8"}, {"id": "reminders", "name": "Reminders", "heur": "P3 P5"}, {"id": "profile", "name": "Profile and reports", "heur": "P3 P6 P10"}, {"id": "settings", "name": "Settings and language", "heur": "P3 P7"}, {"id": "portal", "name": "Clinic portal", "heur": "P3 P7"}, {"id": "about", "name": "About and impact", "heur": "P2 P8"}];
   var N = SCREENS.length;
 
   function fileFor(id) {
@@ -337,12 +337,33 @@
     if (stepBtn) { showStep(parseInt(stepBtn.dataset.gotoStep, 10)); cue("tap"); return; }
     if (sw) { sw.classList.toggle("on"); cue("tap"); return; }
     var chip = e.target.closest(".chip");
-    if (chip && !chip.closest(".maptop") && !chip.hasAttribute("data-ask")) { chip.classList.toggle("on"); cue("tap"); return; }
+    if (chip && !chip.closest(".maptop") && !chip.hasAttribute("data-ask") && !chip.hasAttribute("data-arlang")) { chip.classList.toggle("on"); cue("tap"); return; }
     var histBtn = e.target.closest("[data-histback]");
     if (histBtn) {
       cue("tap");
       if (history.length > 1) history.back();
       else location.href = fileFor("home");
+      return;
+    }
+    var arSeg = e.target.closest("[data-ar]");
+    if (arSeg) {
+      $$(".seg").forEach(function (s) { s.classList.toggle("on", s === arSeg); });
+      $$(".arpane").forEach(function (p) { p.classList.toggle("on", p.dataset.pane === arSeg.dataset.ar); });
+      cue("tap"); return;
+    }
+    var arLang = e.target.closest("[data-arlang]");
+    if (arLang) {
+      AR_LANG = arLang.dataset.arlang;
+      $$("[data-arlang]").forEach(function (c) { c.classList.toggle("on", c === arLang); });
+      renderAR(); sayIn(AR_SIGNS[0][AR_LANG] || AR_SIGNS[0].en, AR_LANG); return;
+    }
+    var sayBtn = e.target.closest("[data-say]");
+    if (sayBtn) {
+      var idx = parseInt(sayBtn.dataset.sayIndex || "0", 10);
+      if (sayBtn.dataset.say === "sign") sayIn(AR_SIGNS[idx][AR_LANG] || AR_SIGNS[idx].en, AR_LANG);
+      else if (sayBtn.dataset.say === "step") sayIn((AR_STEPS[AR_LANG] || AR_STEPS.en)[idx], AR_LANG);
+      else if (sayBtn.dataset.say === "all") sayIn((AR_STEPS[AR_LANG] || AR_STEPS.en).join(" "), AR_LANG);
+      else sayIn("Walk straight for one hundred metres, then turn right at the corridor. Registration is counter two.", AR_LANG);
       return;
     }
     if (goBtn) { cue("tap"); go(goBtn.dataset.go, goBtn.dataset.from, goBtn.dataset.filter); return; }
@@ -855,6 +876,55 @@
     }, 1000);
   }
 
+
+  /* ---------- AR clinic guide ---------- */
+  var AR_LANG = "en";
+  var AR_SIGNS = [
+    { code: "PENDAFTARAN", en: "Registration", ms: "Pendaftaran", zh: "挂号处", ta: "பதிவு" },
+    { code: "RAWATAN", en: "Treatment room", ms: "Bilik rawatan", zh: "诊室", ta: "சிகிச்சை அறை" },
+    { code: "FARMASI", en: "Pharmacy", ms: "Farmasi", zh: "药房", ta: "மருந்தகம்" }
+  ];
+  var AR_STEPS = {
+    en: ["Take a number from the machine by the door.", "Wait for your number on the screen.",
+         "Give your IC or passport at counter two.", "Tell the nurse your symptoms and how long you have had them."],
+    ms: ["Ambil nombor dari mesin di pintu.", "Tunggu nombor anda di skrin.",
+         "Serahkan kad pengenalan atau pasport di kaunter dua.", "Beritahu jururawat simptom dan berapa lama anda mengalaminya."],
+    zh: ["在门口的取号机取一个号码。", "看屏幕等待你的号码。", "在二号柜台出示身份证或护照。", "告诉护士你的症状和持续了多久。"],
+    ta: ["கதவருகில் உள்ள இயந்திரத்தில் இருந்து ஒரு எண்ணை எடுக்கவும்.", "திரையில் உங்கள் எண்ணுக்காக காத்திருங்கள்.",
+         "இரண்டாம் கவுண்டரில் உங்கள் அடையாள அட்டையைக் காட்டுங்கள்.", "உங்கள் அறிகுறிகளையும் எவ்வளவு காலமாக உள்ளது என்பதையும் செவிலியரிடம் சொல்லுங்கள்."]
+  };
+  function sayIn(text, lang) {
+    if (!("speechSynthesis" in window)) { toast("Read-aloud is not available in this browser."); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "ms" ? "ms-MY" : (lang === "zh" ? "zh-CN" : (lang === "ta" ? "ta-IN" : "en-MY"));
+    u.rate = 0.95; u.pitch = 1;
+    window.speechSynthesis.speak(u);
+    cue("tap");
+  }
+  function renderAR() {
+    var signs = $("#arSigns"), steps = $("#arSteps");
+    if (signs) {
+      signs.innerHTML = AR_SIGNS.map(function (s, i) {
+        var tr = AR_LANG === "en" ? s.en : s[AR_LANG];
+        return '<div class="arsign"><div><b>' + s.code + '</b><div class="tr">' + tr + '</div></div>' +
+          '<button class="btn ghost sm" data-say="sign" data-say-index="' + i + '">Read</button></div>';
+      }).join("");
+      $$("[data-sign]").forEach(function (b) {
+        var i = parseInt(b.dataset.sign, 10);
+        b.textContent = AR_SIGNS[i].code;
+        var t = document.querySelector('[data-sign-en="' + i + '"]');
+        if (t) t.textContent = AR_LANG === "en" ? AR_SIGNS[i].en : AR_SIGNS[i][AR_LANG];
+      });
+    }
+    if (steps) {
+      steps.innerHTML = (AR_STEPS[AR_LANG] || AR_STEPS.en).map(function (t, i) {
+        return '<div class="arsign"><div class="tr" style="font-weight:700;font-size:11.5px">' + (i + 1) + ". " + t + "</div>" +
+          '<button class="btn ghost sm" data-say="step" data-say-index="' + i + '">Play</button></div>';
+      }).join("");
+    }
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     if (!screenEl) return;
@@ -888,6 +958,7 @@
       showStep(state.qStep || 1);
     }
     if (current === "walk") startWalk();
+    if ($("#arSigns")) { renderAR(); }
     if (current === "map") {
       var mf = (location.search.match(/[?&]filter=(clinic|free)/) || [])[1];
       if (mf) { var chip = document.querySelector('[data-filter="' + mf + '"]'); if (chip) chip.click(); }

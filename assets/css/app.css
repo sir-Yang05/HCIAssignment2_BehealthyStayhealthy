@@ -512,3 +512,25 @@ body.shot .screen{padding-bottom:0}
 @media (prefers-reduced-motion: reduce){.apppage{animation:none}}
 
 .backfloat{position:absolute;left:12px;top:12px;z-index:8;background:rgba(255,255,255,.94);border-color:#DCE7E1;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+
+/* ---------- AR clinic guide ---------- */
+.arview{position:relative;height:260px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#0b2a21,#123f31 60%,#0a241c);box-shadow:inset 0 0 60px rgba(0,0,0,.55)}
+.argrid{position:absolute;inset:-40% -20% -10%;background:
+  repeating-linear-gradient(90deg,rgba(143,240,196,.16) 0 1px,transparent 1px 46px),
+  repeating-linear-gradient(0deg,rgba(143,240,196,.10) 0 1px,transparent 1px 38px);
+  transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;opacity:.9}
+.arlabel{position:absolute;padding:6px 9px;border-radius:10px;background:rgba(6,20,15,.72);border:1px solid rgba(143,240,196,.35);backdrop-filter:blur(6px);line-height:1.15}
+.arlabel b{display:block;font-size:9.5px;letter-spacing:.10em;color:#9FE4C6}
+.arlabel span{display:block;margin-top:2px;font-size:11.5px;font-weight:800;color:#fff}
+.ararrow{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:64px;color:#DFF6EA;text-shadow:0 0 26px rgba(143,240,196,.75);animation:arpulse 1.8s ease-in-out infinite}
+@keyframes arpulse{0%,100%{opacity:.55;transform:translate(-50%,-42%)}50%{opacity:1;transform:translate(-50%,-52%)}}
+.ardist{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:10.5px;font-weight:700;color:#9FE4C6;letter-spacing:.04em}
+.segrow{display:flex;gap:6px;margin:12px 0 10px}
+.seg{flex:1;padding:8px 6px;border-radius:10px;border:1px solid #DCE7E1;background:#fff;font-size:10.5px;font-weight:800;color:#5D6E67;font-family:inherit}
+.seg.on{background:#0B6E4F;border-color:#0B6E4F;color:#fff}
+.arpane{display:none}
+.arpane.on{display:block}
+.arsign{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #DCE7E1;border-radius:12px;background:#fff}
+.arsign b{font-size:9.5px;letter-spacing:.10em;color:#7C8F86}
+.arsign .tr{font-size:12.5px;font-weight:800}
+.arsign button{margin-left:auto}
