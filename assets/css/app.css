@@ -572,3 +572,6 @@ body.shot .screen{padding-bottom:0}
 .taphost>.tapchev{position:absolute;right:12px;top:50%;transform:translateY(-50%);
   color:#8A9A93;font-size:17px;line-height:1;pointer-events:none}
 .taphost{padding-right:30px}
+
+.srow .right{white-space:nowrap;flex:0 0 auto}
+
