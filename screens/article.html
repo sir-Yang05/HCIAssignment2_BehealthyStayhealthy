@@ -32,22 +32,22 @@
 <section class="screen active" data-id="article" data-heur="P3 P7 P8" data-name="Module reader (audio)" data-tab="on" data-tabsel="home">
           <div class="hdr">
             <button class="back" data-go="hub" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <div style="flex:1"><div class="eyebrow">Module 1 of 4 · 3 min</div></div>
+            <div style="flex:1"><div class="eyebrow" id="modMeta">Module 1 of 4 · 3 min</div></div>
             <div class="seg" id="textSize"><button data-size="0.95">A</button><button class="on" data-size="1">A</button><button data-size="1.12">A</button></div>
           </div>
           <div class="pad">
-            <h2 class="t" style="font-size:22px">Healthy eating on a budget</h2>
-            <p class="sub">Rice, vegetables and protein — the KKM healthy plate, priced for a student.</p>
+            <h2 class="t" style="font-size:22px" id="modTitle">Healthy eating on a budget</h2>
+            <p class="sub" id="modSub">Rice, vegetables and protein — the KKM healthy plate, priced for a student.</p>
 
             <div class="readbar" style="margin:12px 0">
-              <button class="audio-btn" style="margin:0;border:0;background:none;padding:0" data-speak="Half your plate vegetables, a quarter rice, a quarter protein. Frozen vegetables and eggs are cheap and just as good.">
+              <button class="audio-btn" style="margin:0;border:0;background:none;padding:0" data-speak="Half your plate vegetables, a quarter rice, a quarter protein. Frozen vegetables and eggs are cheap and just as good." id="modAudio">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play audio
               </button>
               <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
               <span style="margin-left:auto;font-weight:600;color:#5D6E67">2:41 · EN</span>
             </div>
 
-            <div class="reader" id="readerBody">
+            <div class="reader" id="readerBody" data-module="eat">
               <h4>1. Start with the plate, not the calories</h4>
               <p>Half the plate vegetables, a quarter rice, a quarter protein. This is the same guidance a clinic gives, without needing to weigh anything.</p>
               <h4>2. Cheap does not mean fried</h4>
