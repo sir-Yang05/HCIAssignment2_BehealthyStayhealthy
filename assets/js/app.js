@@ -927,9 +927,25 @@
     }
   }
 
+
+  /* give every card-as-button a visible chevron */
+  function markTappable() {
+    var sel = "div.card[data-go],div.card[data-show],div.mod[data-go],div.near[data-go],div.srow[data-go],div.pcard[data-go],div.tile[data-go]";
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+      if (el.querySelector(".chev, .tapchev, button, a")) return;
+      el.classList.add("taphost");
+      var s = document.createElement("span");
+      s.className = "tapchev";
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = "\u203A";
+      el.appendChild(s);
+    });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     if (!screenEl) return;
+    markTappable();
 
     var strip = screenEl.dataset.strip || "";
     var sb = $("#statusbg");

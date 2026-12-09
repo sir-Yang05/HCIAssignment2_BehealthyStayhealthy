@@ -566,3 +566,9 @@ body.shot .screen{padding-bottom:0}
 @media (prefers-reduced-motion: reduce){.micring,.vwave i{animation:none}}
 
 .pcard .pbtn{margin-top:9px;width:100%;font-size:10.5px;padding:9px 10px;font-weight:800}
+
+/* card-as-button affordance */
+.taphost{position:relative}
+.taphost>.tapchev{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  color:#8A9A93;font-size:17px;line-height:1;pointer-events:none}
+.taphost{padding-right:30px}
