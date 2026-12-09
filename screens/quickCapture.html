@@ -53,9 +53,33 @@
 
               <div class="row" style="gap:8px;margin-top:10px">
                 <button class="btn" style="flex:1" data-show="#capConfirm" data-hide="#capCapture">Simulate scan</button>
-                <button class="btn ghost" style="flex:1" data-show="#capConfirm" data-hide="#capCapture">Simulate voice</button>
+                <button class="btn ghost" style="flex:1" data-show="#capVoice" data-hide="#capCapture">Simulate voice</button>
               </div>
               <p class="tiny" style="margin-top:8px">The camera and microphone are not opened in this alpha. The reading below is fixed so the confirmation step can be tested.</p>
+            </div>
+          </div>
+
+
+          <div id="capVoice" hidden>
+            <div class="pad">
+              <p class="sub">Hold the phone and describe how you have felt this week. Release when you are done.</p>
+
+              <div class="voicewrap">
+                <div class="micring"></div>
+                <div class="micring d2"></div>
+                <div class="micbtn">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+                </div>
+                <div class="vwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="vstate">Listening · 0:06</div>
+                <div class="vtranscript">"…I keep waking up around three, maybe four hours of sleep, and I feel tense before exams…"</div>
+              </div>
+
+              <div class="row" style="gap:8px;margin-top:14px">
+                <button class="btn ghost" style="flex:1" data-show="#capCapture" data-hide="#capVoice">Cancel</button>
+                <button class="btn" style="flex:1" data-show="#capConfirm" data-hide="#capVoice">Stop and read it back</button>
+              </div>
+              <p class="tiny" style="margin-top:8px">Simulated: the microphone is not opened in this alpha. The transcript above is fixed so the next step can be tested.</p>
             </div>
           </div>
 
