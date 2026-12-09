@@ -932,6 +932,7 @@
     var sel = "div.card[data-go],div.card[data-show],div.mod[data-go],div.near[data-go],div.srow[data-go],div.pcard[data-go],div.tile[data-go]";
     Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
       if (el.querySelector(".chev, .tapchev, button, a")) return;
+      if (el.innerHTML.indexOf("M9 18l6-6") > -1) return;
       el.classList.add("taphost");
       var s = document.createElement("span");
       s.className = "tapchev";
